@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استودیو توسعه نرم‌افزار اطلس | مهندسی نرم‌افزار با استانداردهای جهانی</title>
+    <!-- Vazirmatn Font for beautiful Persian typography -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['peyda', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            primary: '#0C66E4', // Atlassian Blue (B400)
+                            hover: '#0055CC',   // Darker Blue
+                            subtle: '#E9F2FF',  // Light Blue (B50)
+                            text: '#172B4D',    // N800 Slate
+                            subtleText: '#6B778C', // N500 Grey
+                            border: '#DCDFE4',  // N40 Border
+                            success: '#1F845A', // G300 Green
+                            successSubtle: '#D2F5E3', // G50 Light Green
+                            warning: '#B35900', // Y300 Yellow
+                            danger: '#C13515',  // R300 Red
+                            bgSubtle: '#F7F8F9', // N10 Off-white
+                            bgNeutral: '#F1F2F4' // N20 Light Grey
+                        }
+                    },
+                    borderRadius: {
+                        'xs': '2px',
+                        'sm': '4px',
+                        'md': '8px',
+                        'lg': '12px'
+                    },
+                    boxShadow: {
+                        'card': '0 1px 3px rgba(9, 30, 66, 0.12), 0 1px 2px rgba(9, 30, 66, 0.08)',
+                        'modal': '0 20px 32px -8px rgba(9, 30, 66, 0.25), 0 0 1px rgba(9, 30, 66, 0.31)',
+                        'navigation': '0 1px 0px rgba(9, 30, 66, 0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'peyda', system-ui, -apple-system, sans-serif;
+            background-color: #FFFFFF;
+            color: #172B4D;
+        }
+        /* Custom scrollbar matching Atlassian UI */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F8F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DCDFE4;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A5ADBA;
+        }
+        /* Focus styles for accessibility */
+        *:focus-visible {
+            outline: 2px solid #0C66E4;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="antialiased text-brand-text">
+
+    <!-- NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 bg-white border-b border-brand-border/80 backdrop-blur-md bg-white/95 transition-all shadow-navigation">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Right Side: Logo & Brand Name -->
+                <div class="flex items-center gap-8">
+                    <a href="#" class="flex items-center gap-3 group">
+                        <div class="w-8 h-8 bg-brand-primary rounded-sm flex items-center justify-center text-white font-bold text-lg transform group-hover:rotate-12 transition-transform">
+                            ▲
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-lg tracking-tight text-brand-text">آتلاس تلنت</span>
+                            <span class="text-[10px] text-brand-subtleText -mt-1 font-medium">استودیو توسعه نرم‌افزار</span>
+                        </div>
+                    </a>
+
+                    <!-- Desktop Navigation (RTL layout) -->
+                    <nav class="hidden md:flex items-center gap-6">
+                        <a href="#about" class="text-sm font-medium text-brand-subtleText hover:text-brand-primary transition-colors py-2 px-1">درباره ما</a>
+                        <a href="#services" class="text-sm font-medium text-brand-subtleText hover:text-brand-primary transition-colors py-2 px-1">خدمات</a>
+                        <a href="#projects" class="text-sm font-medium text-brand-subtleText hover:text-brand-primary transition-colors py-2 px-1">پروژه‌ها</a>
+                        <a href="#process" class="text-sm font-medium text-brand-subtleText hover:text-brand-primary transition-colors py-2 px-1">فرآیند توسعه</a>
+                        <a href="#testimonials" class="text-sm font-medium text-brand-subtleText hover:text-brand-primary transition-colors py-2 px-1">نظرات مشتریان</a>
+                    </nav>
+                </div>
+
+                <!-- Left Side: CTAs -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#projects" class="text-sm font-medium text-brand-primary hover:bg-brand-subtle px-4 py-2 rounded-sm transition-all">مشاهده نمونه کارها</a>
+                    <a href="#contact" class="bg-brand-primary text-white text-sm font-semibold px-5 py-2 rounded-sm hover:bg-brand-hover active:bg-brand-primary transition-all shadow-sm">شروع پروژه جدید</a>
+                </div>
+
+                <!-- Hamburger menu button (Mobile) -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="p-2 rounded-sm text-brand-text hover:bg-brand-bgNeutral transition-all" aria-label="منو">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Overlay & Menu -->
+        <div id="mobile-drawer" class="hidden fixed inset-0 z-40 bg-black/50 transition-opacity"></div>
+        <div id="mobile-menu" class="hidden fixed top-0 right-0 bottom-0 left-1/4 z-50 bg-white p-6 shadow-modal flex flex-col justify-between transition-transform transform translate-x-full">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-brand-border">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-brand-primary rounded-sm flex items-center justify-center text-white font-bold">▲</div>
+                        <span class="font-bold text-md text-brand-text">آتلاس تلنت</span>
+                    </div>
+                    <button id="close-drawer-btn" class="p-2 rounded-sm hover:bg-brand-bgNeutral transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <nav class="flex flex-col gap-4 mt-6">
+                    <a href="#about" class="mobile-nav-link text-base font-medium text-brand-text hover:text-brand-primary transition-colors py-2">درباره ما</a>
+                    <a href="#services" class="mobile-nav-link text-base font-medium text-brand-text hover:text-brand-primary transition-colors py-2">خدمات</a>
+                    <a href="#projects" class="mobile-nav-link text-base font-medium text-brand-text hover:text-brand-primary transition-colors py-2">پروژه‌ها</a>
+                    <a href="#process" class="mobile-nav-link text-base font-medium text-brand-text hover:text-brand-primary transition-colors py-2">فرآیند توسعه</a>
+                    <a href="#testimonials" class="mobile-nav-link text-base font-medium text-brand-text hover:text-brand-primary transition-colors py-2">نظرات مشتریان</a>
+                </nav>
+            </div>
+            <div class="flex flex-col gap-3 pb-6 border-t border-brand-border pt-6">
+                <a href="#projects" class="mobile-nav-link text-center border border-brand-primary text-brand-primary text-sm font-semibold py-2.5 rounded-sm hover:bg-brand-subtle transition-all">مشاهده نمونه کارها</a>
+                <a href="#contact" class="mobile-nav-link text-center bg-brand-primary text-white text-sm font-semibold py-2.5 rounded-sm hover:bg-brand-hover transition-all">شروع پروژه جدید</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative bg-gradient-to-br from-white via-white to-brand-subtle/40 pt-12 pb-20 md:py-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+                <!-- Text Content (Right column on desktop RTL) -->
+                <div class="lg:col-span-7 space-y-6 text-right order-1 lg:order-1">
+                    <!-- Premium Atlassian Lozenge Badge -->
+                    <div class="inline-flex items-center gap-2 bg-brand-subtle text-brand-primary text-xs font-semibold px-3 py-1.5 rounded-sm tracking-wider shadow-sm uppercase">
+                        <span class="flex h-2 w-2 relative">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-primary opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-primary"></span>
+                        </span>
+                        فراخوان همکاری پاییز ۱۴۰۳ پذیرفته می‌شود
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-text leading-tight sm:leading-snug lg:leading-normal">
+                        طراحی و مهندسی <span class="text-brand-primary underline decoration-brand-primary/30 decoration-4 underline-offset-8">نرم‌افزارهای سازمانی</span> و پلتفرم‌های ابری مقیاس‌پذیر
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-brand-subtleText leading-relaxed max-w-2xl">
+                        ما تیمی از مهندسان ارشد نرم‌افزار، معماران سیستم و طراحان محصول هستیم. با تکیه بر استانداردهای مهندسی طراز اول جهانی و چارچوب‌های محصولی اثبات‌شده، ایده‌های پیچیده شما را به محصولات دیجیتال چابک، با امنیت بالا و مقیاس‌پذیر تبدیل می‌کنیم.
+                    </p>
+
+                    <!-- CTAs with absolute clarity -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4 justify-start">
+                        <a href="#contact" class="flex items-center justify-center gap-2 bg-brand-primary text-white text-base font-semibold px-8 py-4 rounded-sm hover:bg-brand-hover transition-all shadow-md transform hover:-translate-y-0.5">
+                            <span>شروع پروژه جدید</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                        <a href="#projects" class="flex items-center justify-center gap-2 bg-white border border-brand-border text-brand-text text-base font-semibold px-8 py-4 rounded-sm hover:bg-brand-bgSubtle transition-all">
+                            <span>مشاهده پروژه‌ها</span>
+                            <svg class="w-5 h-5 text-brand-subtleText" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Trust-building metrics / badges -->
+                    <div class="pt-8 border-t border-brand-border/80 grid grid-cols-3 gap-4">
+                        <div>
+                            <span class="block text-xl sm:text-2xl font-bold text-brand-text">+۱۵</span>
+                            <span class="text-xs sm:text-sm text-brand-subtleText">محصول سازمانی موفق</span>
+                        </div>
+                        <div>
+                            <span class="block text-xl sm:text-2xl font-bold text-brand-text">٪۱۰۰</span>
+                            <span class="text-xs sm:text-sm text-brand-subtleText">رضایت و کیفیت مهندسی</span>
+                        </div>
+                        <div>
+                            <span class="block text-xl sm:text-2xl font-bold text-brand-text">۷+</span>
+                            <span class="text-xs sm:text-sm text-brand-subtleText">سال سابقه تیم محوری</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Mockup (Left column on desktop RTL) -->
+                <div class="lg:col-span-5 order-2 lg:order-2 flex justify-center relative">
+                    <div class="absolute -top-12 -left-12 w-64 h-64 bg-brand-subtle rounded-full filter blur-3xl opacity-60"></div>
+                    <div class="absolute bottom-12 right-12 w-48 h-48 bg-emerald-50 rounded-full filter blur-2xl opacity-50"></div>
+
+                    <!-- Atlassian Jira-style dashboard visual representation -->
+                    <div class="relative w-full max-w-md bg-white rounded-md border border-brand-border shadow-modal p-5 space-y-4">
+                        <!-- IDE & System Mockup Header -->
+                        <div class="flex items-center justify-between border-b border-brand-border pb-3">
+                            <div class="flex gap-1.5">
+                                <span class="w-3 w-3 h-3 rounded-full bg-brand-danger opacity-80 inline-block"></span>
+                                <span class="w-3 w-3 h-3 rounded-full bg-brand-warning opacity-80 inline-block"></span>
+                                <span class="w-3 w-3 h-3 rounded-full bg-brand-success opacity-80 inline-block"></span>
+                            </div>
+                            <span class="text-xs font-mono text-brand-subtleText text-left tracking-wide">atlas-prod-cluster.ts</span>
+                        </div>
+
+                        <!-- System metrics component -->
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center bg-brand-bgSubtle p-2.5 rounded-sm border border-brand-border/40">
+                                <span class="text-xs font-medium">سرویس API اصلی</span>
+                                <span class="bg-brand-successSubtle text-brand-success text-[10px] font-bold px-2 py-0.5 rounded-xs">فعال (۹۹.۹٪)</span>
+                            </div>
+                            <!-- Live Terminal Code Simulator -->
+                            <div class="bg-slate-900 text-slate-100 font-mono text-[11px] p-3 rounded-sm leading-relaxed text-left space-y-1 overflow-x-auto">
+                                <p class="text-emerald-400">$ yarn build:production</p>
+                                <p class="text-slate-400">✓ Compiling atlas-core components...</p>
+                                <p class="text-slate-400">✓ Optimization and bundle split verified.</p>
+                                <p class="text-emerald-400">✓ Deployment succeeded to Cloudflare edge.</p>
+                            </div>
+                            <!-- Micro board simulation -->
+                            <div class="border border-brand-border p-3 rounded-sm space-y-2 bg-white shadow-sm">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-bold text-brand-text">اسپرینت فعلی (توسعه محصول)</span>
+                                    <span class="text-xs text-brand-primary bg-brand-subtle px-2 py-0.5 rounded-xs">تکمیل ۶ از ۸</span>
+                                </div>
+                                <div class="w-full bg-brand-bgNeutral h-2 rounded-full overflow-hidden">
+                                    <div class="bg-brand-primary h-2 w-3/4 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT OUR TEAM SECTION -->
+    <section id="about" class="py-16 md:py-24 bg-white border-t border-brand-border/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <span class="text-xs font-bold text-brand-primary tracking-widest uppercase">مهندسان با انگیزه، کدهای باکیفیت</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-text">فرهنگ مهندسی و ارزش‌های محوری ما</h2>
+                <p class="text-base text-brand-subtleText leading-relaxed">
+                    ما به تولید کدهایی معتقدیم که نه‌تنها درست کار می‌کنند، بلکه خوانا، مقیاس‌پذیر و قابل‌نگهداری در درازمدت هستند. کیفیت، هسته مرکزی تفکر ماست.
+                </p>
+            </div>
+
+            <!-- Team profiles and skills -->
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Mindset Card 1: Technical Excellence -->
+                <div class="bg-brand-bgSubtle border border-brand-border hover:border-brand-primary/40 transition-all rounded-md p-6 space-y-4 flex flex-col justify-between shadow-sm">
+                    <div class="space-y-3">
+                        <div class="w-10 h-10 bg-brand-subtle text-brand-primary rounded-sm flex items-center justify-center text-xl font-bold">⚙</div>
+                        <h3 class="text-lg font-bold text-brand-text">تعالی فنی و استاندارد اطلس</h3>
+                        <p class="text-sm text-brand-subtleText leading-relaxed">
+                            استفاده از آخرین فریمورک‌های پایدار، آزمون‌های خودکار سراسری (TDD)، و مستندسازی دقیق به روش معماری سازمان‌های پیشرو.
+                        </p>
+                    </div>
+                    <!-- Technologies tags -->
+                    <div class="flex flex-wrap gap-1.5 pt-4 border-t border-brand-border/50">
+                        <span class="bg-brand-bgNeutral text-brand-text text-[11px] font-medium px-2 py-0.5 rounded-xs">TypeScript</span>
+                        <span class="bg-brand-bgNeutral text-brand-text text-[11px] font-medium px-2 py-0.5 rounded-xs">PostgreSQL</span>
+                        <span class="bg-brand-bgNeutral text-brand-text text-[11px] font-medium px-2 py-0.5 rounded-xs">Kubernetes</span>
+                    </div>
+                </div>
+
+                <!-- Mindset Card 2: Product Mindset -->
+                <div class="bg-brand-bgSubtle border border-brand-border hover:border-brand-primary/40 transition-all rounded-md p-6 space-y-4 flex flex-col justify-between shadow-sm">
+                    <div class="space-y-3">
+                        <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-sm flex items-center justify-center text-xl font-bold">👁</div>
+                        <h3 class="text-lg font-bold text-brand-text">طراحی تفکر محصولی</h3>
+                        <p class="text-sm text-brand-subtleText leading-relaxed">
+                            ما صرفا توسعه‌دهنده نیستیم؛ ما به ابعاد تجاری و تجربه کاربری (UX) محصول شما می‌اندیشیم تا نرخ تبدیل کاربرانتان را به حداکثر برسانیم.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-4 border-t border-brand-border/50">
+                        <span class="bg-brand-bgNeutral text-brand-text text-[11px] font-medium px-2 py-0.5 rounded-xs">Atlassian Design</span>
+                        <span class="bg-brand-bgNeutral text-brand-text text-[11px] font-medium px-2 py-0.5 rounded-xs">Figma</span>
+                        <span class="bg-brand-bgNeutral text-brand-text text-[11px] font-medium px-2 py-0.5 rounded-xs">Interactions</span>
+                    </div>
+                </div>
+
+                <!-- Mindset Card 3: Agile Transparency -->
+                <div class="bg-brand-bgSubtle border border-brand-border hover:border-brand-primary/40 transition-all rounded-md p-6 space-y-4 flex flex-col justify-between shadow-sm">
+                    <div class="space-y-3">
+                        <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-sm flex items-center justify-center text-xl font-bold">⏱</div>
+                        <h3 class="text-lg font-bold text-brand-text">شفافیت مطلق در فرآیند</h3>
+                        <p class="text-sm text-brand-subtleText leading-relaxed">
+                            بهره‌گیری از بورد چابک (Kanban/Scrum)، گزارش‌های زمان‌بندی منظم و دسترسی مستقیم شما به مخزن کدها در طول فرآیند توسعه.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-4 border-t border-brand-border/50">
+                        <span class="bg-brand-bgNeutral text-brand-text text-[11px] font-medium px-2 py-0.5 rounded-xs">Scrum</span>
+                        <span class="bg-brand-bgNeutral text-brand-text text-[11px] font-medium px-2 py-0.5 rounded-xs">GitLab CI</span>
+                        <span class="bg-brand-bgNeutral text-brand-text text-[11px] font-medium px-2 py-0.5 rounded-xs">Jira Align</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Profile Showcase -->
+            <div class="mt-16 bg-brand-bgSubtle rounded-lg p-6 md:p-8 border border-brand-border">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                    <div class="space-y-3">
+                        <span class="bg-brand-successSubtle text-brand-success text-[11px] font-bold px-2 py-1 rounded-xs uppercase">تیم فنی هسته</span>
+                        <h3 class="text-xl font-extrabold text-brand-text">دیدار با تیمی که پروژه شما را زنده می‌کند</h3>
+                        <p class="text-xs sm:text-sm text-brand-subtleText leading-relaxed">
+                            تلفیق دانش معماران سیستم با تخصص طراحان محصول ارشد برای خلق بهترین تجربه وب و موبایل.
+                        </p>
+                    </div>
+
+                    <!-- Profiles Column 1 -->
+                    <div class="flex items-center gap-4 bg-white p-4 rounded-md border border-brand-border shadow-xs">
+                        <div class="w-12 h-12 rounded-full bg-brand-primary text-white flex items-center justify-center text-lg font-bold shadow-sm">س</div>
+                        <div class="space-y-1">
+                            <h4 class="text-sm font-bold text-brand-text">سینا رضایی</h4>
+                            <p class="text-xs text-brand-subtleText">معمار ارشد نرم‌افزار و زیرساخت ابری</p>
+                            <span class="inline-block text-[10px] text-brand-primary bg-brand-subtle px-1.5 py-0.5 rounded-xs">سابق اسنپ و علی‌بابا</span>
+                        </div>
+                    </div>
+
+                    <!-- Profiles Column 2 -->
+                    <div class="flex items-center gap-4 bg-white p-4 rounded-md border border-brand-border shadow-xs">
+                        <div class="w-12 h-12 rounded-full bg-brand-success text-white flex items-center justify-center text-lg font-bold shadow-sm">م</div>
+                        <div class="space-y-1">
+                            <h4 class="text-sm font-bold text-brand-text">مریم کریمی</h4>
+                            <p class="text-xs text-brand-subtleText">طراح ارشد محصول و معمار سیستم طراحی</p>
+                            <span class="inline-block text-[10px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-xs">متخصص فیگما و Atlassian DS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SERVICES SECTION -->
+    <section id="services" class="py-16 md:py-24 bg-brand-bgSubtle border-t border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <span class="text-xs font-bold text-brand-primary tracking-widest uppercase">خدمات ممتاز مهندسی نرم‌افزار</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-text">تخصص‌های ما در مقیاس صنعتی</h2>
+                <p class="text-base text-brand-subtleText leading-relaxed">
+                    ما خدمات صفر تا صد مهندسی نرم‌افزار را با ساختار شفاف و تمرکز بر چالش‌های تجاری شما ارائه می‌دهیم.
+                </p>
+            </div>
+
+            <!-- Services Grid with Atlassian Cards style -->
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Service Card 1 -->
+                <div class="bg-white border border-brand-border hover:shadow-card hover:-translate-y-1 transition-all rounded-md p-6 space-y-4 flex flex-col justify-between cursor-pointer" onclick="openServiceModal('web-app')">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-start">
+                            <span class="text-3xl">💻</span>
+                            <span class="bg-brand-subtle text-brand-primary text-[10px] font-bold px-2 py-0.5 rounded-xs">محبوب‌ترین</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-text">توسعه اپلیکیشن‌های تحت وب</h3>
+                        <p class="text-sm text-brand-subtleText leading-relaxed">
+                            ساخت وب‌سایت‌های داینامیک و اپلیکیشن‌های تک‌صفحه‌ای (SPA) با عملکرد و سرعت بسیار بالا، کاملاً بهینه‌شده برای موتورهای جستجو.
+                        </p>
+                    </div>
+                    <span class="text-xs font-bold text-brand-primary flex items-center gap-1 mt-4">
+                        مشاهده جزئیات و پشته فنی ←
+                    </span>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-white border border-brand-border hover:shadow-card hover:-translate-y-1 transition-all rounded-md p-6 space-y-4 flex flex-col justify-between cursor-pointer" onclick="openServiceModal('saas')">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-start">
+                            <span class="text-3xl">☁️</span>
+                            <span class="bg-emerald-50 text-emerald-600 text-[10px] font-bold px-2 py-0.5 rounded-xs">پیشرفته</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-text">توسعه پلتفرم‌های SaaS</h3>
+                        <p class="text-sm text-brand-subtleText leading-relaxed">
+                            طراحی و توسعه پلتفرم‌های اشتراک ماهیانه ابری (SaaS) با معماری چندمستأجری (Multi-tenant)، امنیت لایه‌بندی شده و اتصال آسان به درگاه‌ها.
+                        </p>
+                    </div>
+                    <span class="text-xs font-bold text-brand-primary flex items-center gap-1 mt-4">
+                        مشاهده جزئیات و پشته فنی ←
+                    </span>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="bg-white border border-brand-border hover:shadow-card hover:-translate-y-1 transition-all rounded-md p-6 space-y-4 flex flex-col justify-between cursor-pointer" onclick="openServiceModal('frontend')">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-start">
+                            <span class="text-3xl">⚛️</span>
+                            <span class="bg-indigo-50 text-indigo-600 text-[10px] font-bold px-2 py-0.5 rounded-xs">رابط کاربری</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-text">مهندسی فرانت‌اند (React & Next.js)</h3>
+                        <p class="text-sm text-brand-subtleText leading-relaxed">
+                            خلق رابط‌های کاربری بسیار پویا، روان با رعایت دقیق مفاهیم استانداردهای دسترس‌پذیری وب (A11y) و وب اپلیکیشن‌های پیش‌رونده (PWA).
+                        </p>
+                    </div>
+                    <span class="text-xs font-bold text-brand-primary flex items-center gap-1 mt-4">
+                        مشاهده جزئیات و پشته فنی ←
+                    </span>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="bg-white border border-brand-border hover:shadow-card hover:-translate-y-1 transition-all rounded-md p-6 space-y-4 flex flex-col justify-between cursor-pointer" onclick="openServiceModal('backend')">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-start">
+                            <span class="text-3xl">🛡️</span>
+                            <span class="bg-slate-100 text-slate-700 text-[10px] font-bold px-2 py-0.5 rounded-xs">زیرساخت</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-text">طراحی و توسعه بک‌اند و پایگاه‌داده</h3>
+                        <p class="text-sm text-brand-subtleText leading-relaxed">
+                            معماری میکروسرویس‌های فوق سریع با Node.js و Go، پیاده‌سازی کوئری‌های بهینه پایگاه‌داده و امنیت بی‌نظیر APIها با استانداردهای نظامی.
+                        </p>
+                    </div>
+                    <span class="text-xs font-bold text-brand-primary flex items-center gap-1 mt-4">
+                        مشاهده جزئیات و پشته فنی ←
+                    </span>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="bg-white border border-brand-border hover:shadow-card hover:-translate-y-1 transition-all rounded-md p-6 space-y-4 flex flex-col justify-between cursor-pointer" onclick="openServiceModal('design')">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-start">
+                            <span class="text-3xl">🎨</span>
+                            <span class="bg-rose-50 text-rose-600 text-[10px] font-bold px-2 py-0.5 rounded-xs">تجربه کاربری</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-text">طراحی پیشرفته UI/UX و سیستم‌سازی</h3>
+                        <p class="text-sm text-brand-subtleText leading-relaxed">
+                            پیاده‌سازی سیستم‌های طراحی (Design Systems) با ابزارهای نوین، ساخت جریان‌های روان کاربران برای کمینه‌سازی خطاهای تعاملی.
+                        </p>
+                    </div>
+                    <span class="text-xs font-bold text-brand-primary flex items-center gap-1 mt-4">
+                        مشاهده جزئیات و پشته فنی ←
+                    </span>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="bg-white border border-brand-border hover:shadow-card hover:-translate-y-1 transition-all rounded-md p-6 space-y-4 flex flex-col justify-between cursor-pointer" onclick="openServiceModal('consulting')">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-start">
+                            <span class="text-3xl">🧠</span>
+                            <span class="bg-amber-50 text-amber-600 text-[10px] font-bold px-2 py-0.5 rounded-xs">مشاوره فنی</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-text">مشاوره فنی و ممیزی معماری</h3>
+                        <p class="text-sm text-brand-subtleText leading-relaxed">
+                            تحلیل کدهای ارث‌برده قدیمی، ممیزی امنیت سرورها و مشاوره انتقال به فناوری‌های نوین ابری برای کاهش هزینه‌های سالانه سازمان.
+                        </p>
+                    </div>
+                    <span class="text-xs font-bold text-brand-primary flex items-center gap-1 mt-4">
+                        مشاهده جزئیات و پشته فنی ←
+                    </span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FEATURED PROJECTS / CASE STUDIES SECTION -->
+    <section id="projects" class="py-16 md:py-24 bg-white border-t border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div class="max-w-xl space-y-3 text-right">
+                    <span class="text-xs font-bold text-brand-primary tracking-widest uppercase">مهندسی در عمل</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-text">پروژه‌های شاخص و مطالعات موردی ما</h2>
+                    <p class="text-sm text-brand-subtleText">
+                        هر پروژه نشان‌دهنده یک چالش فنی سخت، راه‌حل خلاقانه و نتایج درخشان تجاری برای مشتریان ماست.
+                    </p>
+                </div>
+
+                <!-- Interactive Tab Filter (Atlassian inspired) -->
+                <div class="flex flex-wrap gap-2 border-b border-brand-border pb-1">
+                    <button class="project-tab active text-sm font-semibold px-4 py-2 border-b-2 border-brand-primary text-brand-primary" onclick="filterProjects('all', this)">همه پروژه‌ها</button>
+                    <button class="project-tab text-sm font-semibold px-4 py-2 text-brand-subtleText hover:text-brand-primary border-b-2 border-transparent" onclick="filterProjects('fintech', this)">فین‌تک</button>
+                    <button class="project-tab text-sm font-semibold px-4 py-2 text-brand-subtleText hover:text-brand-primary border-b-2 border-transparent" onclick="filterProjects('saas', this)">پلتفرم‌های SaaS</button>
+                    <button class="project-tab text-sm font-semibold px-4 py-2 text-brand-subtleText hover:text-brand-primary border-b-2 border-transparent" onclick="filterProjects('ecommerce', this)">فروشگاهی</button>
+                </div>
+            </div>
+
+            <!-- Case Studies Grid -->
+            <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8" id="projects-grid">
+
+                <!-- Project 1 (Fintech) -->
+                <div class="project-card bg-white border border-brand-border rounded-lg overflow-hidden flex flex-col justify-between hover:shadow-card transition-all" data-category="fintech">
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-brand-primary bg-brand-subtle px-2.5 py-1 rounded-xs">صنعت: خدمات مالی و کریپتو</span>
+                            <span class="text-xs text-brand-success bg-brand-successSubtle font-bold px-2 py-0.5 rounded-xs">تکمیل موفق</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-text">درگاه پرداخت یکپارچه ریال-ارز دیجیتال پارس</h3>
+                        <p class="text-sm text-brand-subtleText leading-relaxed">
+                            <strong>چالش:</strong> تأخیرهای بالا در پردازش تراکنش‌ها و نیاز به همگام‌سازی بلاکچین به صورت بی‌درنگ (Real-time) با امنیت فوق‌العاده بالا.
+                        </p>
+                        <p class="text-sm text-brand-subtleText leading-relaxed">
+                            <strong>راه‌حل:</strong> توسعه با الگوی میکروسرویس با استفاده از Go و gRPC، یکپارچه‌سازی پایگاه داده چند لایه Redis برای حافظه موقت و پایش پیوسته شبکه برای کاهش تأخیر لود داده‌ها به کمتر از ۵۰ میلی‌ثانیه.
+                        </p>
+                        <div class="bg-brand-bgSubtle p-4 rounded-md border border-brand-border/60">
+                            <span class="block text-xs font-bold text-brand-text mb-1">💡 نتایج تجاری:</span>
+                            <p class="text-xs text-brand-success font-semibold leading-relaxed">
+                                افزایش ۲۸۰ درصدی پایداری تراکنش‌ها و پردازش موفقیت‌آمیز بیش از ۲ میلیون درخواست روزانه بدون هیچ‌گونه زمان قطعی (Downtime).
+                            </p>
+                        </div>
+                    </div>
+                    <div class="bg-brand-bgSubtle px-6 py-4 border-t border-brand-border flex justify-between items-center">
+                        <div class="flex gap-1.5 flex-wrap">
+                            <span class="text-[10px] bg-brand-bgNeutral text-brand-text px-2 py-0.5 rounded-xs font-medium">Golang</span>
+                            <span class="text-[10px] bg-brand-bgNeutral text-brand-text px-2 py-0.5 rounded-xs font-medium">Redis</span>
+                            <span class="text-[10px] bg-brand-bgNeutral text-brand-text px-2 py-0.5 rounded-xs font-medium">Docker</span>
+                        </div>
+                        <button class="text-xs font-bold text-brand-primary hover:underline" onclick="openProjectModal('project-1')">مطالعه کامل کیس استادی ←</button>
+                    </div>
+                </div>
+
+                <!-- Project 2 (SaaS) -->
+                <div class="project-card bg-white border border-brand-border rounded-lg overflow-hidden flex flex-col justify-between hover:shadow-card transition-all" data-category="saas">
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-xs">صنعت: مدیریت فرآیندهای سازمانی</span>
+                            <span class="text-xs text-brand-success bg-brand-successSubtle font-bold px-2 py-0.5 rounded-xs">تکمیل موفق</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-text">پلتفرم مدیریت پروژه چابک هم‌مسیر (SaaS)</h3>
+                        <p class="text-sm text-brand-subtleText leading-relaxed">
+                            <strong>چالش:</strong> نیاز به پنل کاربری پرسرعت، همگام‌سازی لحظه‌ای بوردها بین اعضای تیم و قابلیت گزارش‌گیری پیشرفته با فیلترهای پویا.
+                        </p>
+                        <p class="text-sm text-brand-subtleText leading-relaxed">
+                            <strong>راه‌حل:</strong> پیاده‌سازی کامل فرانت‌اند با React و Tailwind بر اساس اصول سیستم طراحی اختصاصی، همگام‌سازی پکت‌های وب‌سوکت با استفاده از Node.js و کش پایگاه‌داده PostgreSQL.
+                        </p>
+                        <div class="bg-brand-bgSubtle p-4 rounded-md border border-brand-border/60">
+                            <span class="block text-xs font-bold text-brand-text mb-1">💡 نتایج تجاری:</span>
+                            <p class="text-xs text-brand-success font-semibold leading-relaxed">
+                                استفاده فعال توسط ۵۰+ شرکت متوسط و بزرگ با بیش از ۴۰ هزار کاربر همزمان و لود اولیه زیر ۱.۲ ثانیه در سراسر کشور.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="bg-brand-bgSubtle px-6 py-4 border-t border-brand-border flex justify-between items-center">
+                        <div class="flex gap-1.5 flex-wrap">
+                            <span class="text-[10px] bg-brand-bgNeutral text-brand-text px-2 py-0.5 rounded-xs font-medium">React</span>
+                            <span class="text-[10px] bg-brand-bgNeutral text-brand-text px-2 py-0.5 rounded-xs font-medium">WebSocket</span>
+                            <span class="text-[10px] bg-brand-bgNeutral text-brand-text px-2 py-0.5 rounded-xs font-medium">PostgreSQL</span>
+                        </div>
+                        <button class="text-xs font-bold text-brand-primary hover:underline" onclick="openProjectModal('project-2')">مطالعه کامل کیس استادی ←</button>
+                    </div>
+                </div>
+
+                <!-- Project 3 (Ecommerce) -->
+                <div class="project-card bg-white border border-brand-border rounded-lg overflow-hidden flex flex-col justify-between hover:shadow-card transition-all" data-category="ecommerce">
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-xs">صنعت: فروشگاه آنلاین زنجیره‌ای</span>
+                            <span class="text-xs text-brand-success bg-brand-successSubtle font-bold px-2 py-0.5 rounded-xs">تکمیل موفق</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-text">توسعه نسل جدید پلتفرم فروشگاهی تارا شاپ</h3>
+                        <p class="text-sm text-brand-subtleText leading-relaxed">
+                            <strong>چالش:</strong> ریزش بالای کاربران در صفحات خرید به علت تاخیر زیاد بارگذاری تصاویر روی بستر موبایل و عدم کارایی فیلتر محصولات.
+                        </p>
+                        <p class="text-sm text-brand-subtleText leading-relaxed">
+                            <strong>راه‌حل:</strong> بازنویسی کامل با فریمورک Next.js با قابلیت SSR و بهینه‌سازی پیشرفته تصاویر هوشمند با الگوریتم‌های مدرن، ارتقای موتور جستجوی درونی سایت با استفاده از ElasticSearch.
+                        </p>
+                        <div class="bg-brand-bgSubtle p-4 rounded-md border border-brand-border/60">
+                            <span class="block text-xs font-bold text-brand-text mb-1">💡 نتایج تجاری:</span>
+                            <p class="text-xs text-brand-success font-semibold leading-relaxed">
+                                بهبود ۶۸ درصدی نرخ تبدیل خریدها و افزایش میانگین زمان حضور مشتری در صفحات به علت لود آنی تصاویر و فیلترهای لحظه‌ای.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="bg-brand-bgSubtle px-6 py-4 border-t border-brand-border flex justify-between items-center">
+                        <div class="flex gap-1.5 flex-wrap">
+                            <span class="text-[10px] bg-brand-bgNeutral text-brand-text px-2 py-0.5 rounded-xs font-medium">Next.js</span>
+                            <span class="text-[10px] bg-brand-bgNeutral text-brand-text px-2 py-0.5 rounded-xs font-medium">Tailwind CSS</span>
+                            <span class="text-[10px] bg-brand-bgNeutral text-brand-text px-2 py-0.5 rounded-xs font-medium">ElasticSearch</span>
+                        </div>
+                        <button class="text-xs font-bold text-brand-primary hover:underline" onclick="openProjectModal('project-3')">مطالعه کامل کیس استادی ←</button>
+                    </div>
+                </div>
+
+                <!-- Project 4 (SaaS) -->
+                <div class="project-card bg-white border border-brand-border rounded-lg overflow-hidden flex flex-col justify-between hover:shadow-card transition-all" data-category="saas">
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-xs">صنعت: هوش تجاری و داده‌کاوی</span>
+                            <span class="text-xs text-brand-success bg-brand-successSubtle font-bold px-2 py-0.5 rounded-xs">تکمیل موفق</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-text">داشبورد یکپارچه تحلیل هوش تجاری رادین</h3>
+                        <p class="text-sm text-brand-subtleText leading-relaxed">
+                            <strong>چالش:</strong> حجم عظیم داده‌های رفتاری مشتریان و تاخیر در رسم نمودارهای آماری آنلاین.
+                        </p>
+                        <p class="text-sm text-brand-subtleText leading-relaxed">
+                            <strong>راه‌حل:</strong> بازسازی خط لوله استریم داده‌ها با Apache Kafka، استفاده از ClickHouse برای پایش و انبارش داده‌های حجیم و کتابخانه پیشرفته نمودارهای تعاملی D3.js با لایه‌های بهینه‌شده.
+                        </p>
+                        <div class="bg-brand-bgSubtle p-4 rounded-md border border-brand-border/60">
+                            <span class="block text-xs font-bold text-brand-text mb-1">💡 نتایج تجاری:</span>
+                            <p class="text-xs text-brand-success font-semibold leading-relaxed">
+                                زمان رندر گزارش‌های پیچیده سالانه از ۱۲ ثانیه به کمتر از ۶۰۰ میلی‌ثانیه کاهش یافت.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="bg-brand-bgSubtle px-6 py-4 border-t border-brand-border flex justify-between items-center">
+                        <div class="flex gap-1.5 flex-wrap">
+                            <span class="text-[10px] bg-brand-bgNeutral text-brand-text px-2 py-0.5 rounded-xs font-medium">Apache Kafka</span>
+                            <span class="text-[10px] bg-brand-bgNeutral text-brand-text px-2 py-0.5 rounded-xs font-medium">ClickHouse</span>
+                            <span class="text-[10px] bg-brand-bgNeutral text-brand-text px-2 py-0.5 rounded-xs font-medium">D3.js</span>
+                        </div>
+                        <button class="text-xs font-bold text-brand-primary hover:underline" onclick="openProjectModal('project-4')">مطالعه کامل کیس استادی ←</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. DEVELOPMENT PROCESS SECTION -->
+    <section id="process" class="py-16 md:py-24 bg-brand-bgSubtle border-t border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <span class="text-xs font-bold text-brand-primary tracking-widest uppercase">مسیر شفاف و مطمئن تا تحویل محصول</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-text">چرخه حیات توسعه نرم‌افزار در آتلاس تلنت</h2>
+                <p class="text-base text-brand-subtleText leading-relaxed">
+                    فرآیند توسعه نرم‌افزار برای ما یک راز سر به مهر نیست؛ ما در تمامی مراحل با متدولوژی‌های شفاف و استانداردهای چابک در کنار شما هستیم.
+                </p>
+            </div>
+
+            <!-- Visual Timeline Process Pattern -->
+            <div class="mt-16 relative">
+                <!-- Vertical line for mobile, horizontal grid for desktop -->
+                <div class="hidden lg:block absolute top-[44px] left-0 right-0 h-[3px] bg-brand-border"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-8 relative z-10">
+
+                    <!-- Step 1 -->
+                    <div class="bg-white border border-brand-border rounded-md p-5 text-right relative space-y-3 shadow-xs">
+                        <div class="w-12 h-12 rounded-sm bg-brand-primary text-white flex items-center justify-center font-bold text-lg mx-auto lg:mx-0 shadow-sm">
+                            ۱
+                        </div>
+                        <h4 class="text-base font-bold text-brand-text">کشف (Discovery)</h4>
+                        <p class="text-xs text-brand-subtleText leading-relaxed">
+                            شنیدن دقیق نیازهای تجاری شما، مشخص کردن نیازمندی‌های پایه و تخمین دامنه کار.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-white border border-brand-border rounded-md p-5 text-right relative space-y-3 shadow-xs">
+                        <div class="w-12 h-12 rounded-sm bg-brand-primary/90 text-white flex items-center justify-center font-bold text-lg mx-auto lg:mx-0 shadow-sm">
+                            ۲
+                        </div>
+                        <h4 class="text-base font-bold text-brand-text">استراتژی (Strategy)</h4>
+                        <p class="text-xs text-brand-subtleText leading-relaxed">
+                            ترسیم معماری فنی پروژه، انتخاب پشته تکنولوژی و زمان‌بندی دقیق فازها.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-white border border-brand-border rounded-md p-5 text-right relative space-y-3 shadow-xs">
+                        <div class="w-12 h-12 rounded-sm bg-brand-primary/80 text-white flex items-center justify-center font-bold text-lg mx-auto lg:mx-0 shadow-sm">
+                            ۳
+                        </div>
+                        <h4 class="text-base font-bold text-brand-text">طراحی (Design)</h4>
+                        <p class="text-xs text-brand-subtleText leading-relaxed">
+                            طراحی وایرفریم‌ها، تجربه کاربری روان و در نهایت نمونه‌های رابط کاربری در فیگما.
+                        </p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="bg-white border border-brand-primary/40 rounded-md p-5 text-right relative space-y-3 shadow-sm ring-2 ring-brand-primary/10">
+                        <div class="w-12 h-12 rounded-sm bg-brand-primary text-white flex items-center justify-center font-bold text-lg mx-auto lg:mx-0 shadow-sm">
+                            ۴
+                        </div>
+                        <h4 class="text-base font-bold text-brand-text">توسعه (Development)</h4>
+                        <p class="text-xs text-brand-subtleText leading-relaxed">
+                            کدنویسی تمیز فرانت‌اند و بک‌اند با بازبینی مستمر در قالب اسپرینت‌های دوهفته‌ای.
+                        </p>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="bg-white border border-brand-border rounded-md p-5 text-right relative space-y-3 shadow-xs">
+                        <div class="w-12 h-12 rounded-sm bg-brand-primary/70 text-white flex items-center justify-center font-bold text-lg mx-auto lg:mx-0 shadow-sm">
+                            ۵
+                        </div>
+                        <h4 class="text-base font-bold text-brand-text">تست (Testing)</h4>
+                        <p class="text-xs text-brand-subtleText leading-relaxed">
+                            انجام آزمون‌های اتوماتیک، دستیابی به امنیت بالا و بررسی کارایی بارگذاری محصول.
+                        </p>
+                    </div>
+
+                    <!-- Step 6 -->
+                    <div class="bg-white border border-brand-border rounded-md p-5 text-right relative space-y-3 shadow-xs">
+                        <div class="w-12 h-12 rounded-sm bg-brand-primary/60 text-white flex items-center justify-center font-bold text-lg mx-auto lg:mx-0 shadow-sm">
+                            ۶
+                        </div>
+                        <h4 class="text-base font-bold text-brand-text">استقرار (Deployment)</h4>
+                        <p class="text-xs text-brand-subtleText leading-relaxed">
+                            راه‌اندازی امن روی هاست یا کلاستر ابری با استفاده از خطوط لوله‌ کشی اتوماتیک CI/CD.
+                        </p>
+                    </div>
+
+                    <!-- Step 7 -->
+                    <div class="bg-white border border-brand-border rounded-md p-5 text-right relative space-y-3 shadow-xs">
+                        <div class="w-12 h-12 rounded-sm bg-brand-primary/50 text-white flex items-center justify-center font-bold text-lg mx-auto lg:mx-0 shadow-sm">
+                            ۷
+                        </div>
+                        <h4 class="text-base font-bold text-brand-text">پشتیبانی (Support)</h4>
+                        <p class="text-xs text-brand-subtleText leading-relaxed">
+                            مانیتورینگ مداوم، رفع خطاهای احتمالی، به‌روزرسانی‌های امنیتی مستمر.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CLIENT TRUST SECTION (METRICS & TESTIMONIALS) -->
+    <section id="testimonials" class="py-16 md:py-24 bg-white border-t border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Right column: Trust details and customer satisfaction (RTL) -->
+                <div class="lg:col-span-5 space-y-6 text-right">
+                    <span class="text-xs font-bold text-brand-primary tracking-widest uppercase">شرکای مورد اعتماد</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-text leading-tight">پاسخگویی به نیازهای نرم‌افزاری رهبران بازار</h2>
+                    <p class="text-sm sm:text-base text-brand-subtleText leading-relaxed">
+                        بزرگترین افتخار ما همراهی با سازمان‌های پیشرو برای تسریع در روند دیجیتالی شدن کارهای بزرگ است. ما صرفاً خدمات نمی‌دهیم؛ ما با ساختارهای مهندسی دقیق، شریک تجاری استراتژیک شما هستیم.
+                    </p>
+
+                    <!-- Logos mockup list -->
+                    <div class="pt-6 border-t border-brand-border space-y-4">
+                        <span class="block text-xs font-semibold text-brand-subtleText">برخی از شرکای تجاری و مشتریان ما:</span>
+                        <div class="flex flex-wrap gap-6 items-center opacity-70">
+                            <span class="font-bold text-brand-text text-sm">اسنپ‌دکت</span>
+                            <span class="font-bold text-brand-text text-sm">هم‌رو</span>
+                            <span class="font-bold text-brand-text text-sm">تپسی فود</span>
+                            <span class="font-bold text-brand-text text-sm">ابر آروان</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Left column: Testimonial carousel-like grid -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                        <!-- Testimonial 1 -->
+                        <div class="bg-brand-bgSubtle border border-brand-border p-6 rounded-md space-y-4 relative flex flex-col justify-between shadow-xs">
+                            <p class="text-sm text-brand-text leading-relaxed italic">
+                                «تیم آتلاس کدهای بسیار تمیز و مستنداتی در قالب استانداردهای جهانی به ما تحویل داد. پایداری درگاه ما پس از بازنویسی با سیستم آن‌ها به طرز خیره‌کننده‌ای افزایش یافت.»
+                            </p>
+                            <div class="flex items-center gap-3 pt-4 border-t border-brand-border/60">
+                                <div class="w-10 h-10 rounded-full bg-brand-primary text-white flex items-center justify-center text-xs font-bold">هـ</div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-brand-text">مهندس هادی علوی</h4>
+                                    <p class="text-[10px] text-brand-subtleText">مدیر فنی ارشد هلدینگ مالی پارس</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="bg-brand-bgSubtle border border-brand-border p-6 rounded-md space-y-4 relative flex flex-col justify-between shadow-xs">
+                            <p class="text-sm text-brand-text leading-relaxed italic">
+                                «تجربه همکاری با این استودیو فراتر از یک توسعه ساده بود. آن‌ها با تفکر محصولی خود به بهبود جریان خرید ما کمک کردند و تحویل پروژه‌شان کاملا سر زمان مقرر بود.»
+                            </p>
+                            <div class="flex items-center gap-3 pt-4 border-t border-brand-border/60">
+                                <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">نـ</div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-brand-text">خانم نیلوفر یزدانی</h4>
+                                    <p class="text-[10px] text-brand-subtleText">مدیر ارشد محصول تارا شاپ</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FINAL CONVERSION SECTION (INQUIRY FORM) -->
+    <section id="contact" class="py-16 md:py-24 bg-brand-bgSubtle border-t border-b border-brand-border relative overflow-hidden">
+        <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-brand-subtle rounded-full filter blur-3xl opacity-50"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+                <!-- Right Side Information -->
+                <div class="lg:col-span-5 space-y-6 text-right">
+                    <span class="text-xs font-bold text-brand-primary tracking-widest uppercase">امروز شروع کنید</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-text leading-tight">آماده‌اید ایده‌تان را به کدهای سطح بالای مهندسی تبدیل کنید؟</h2>
+                    <p class="text-sm sm:text-base text-brand-subtleText leading-relaxed">
+                        فرم مقابل را پر کنید تا کارشناسان ارشد فنی ما پس از بررسی دقیق چالش‌ها، ظرف کمتر از ۲۴ ساعت کاری با شما تماس گرفته و پروپوزال فنی اولیه را ارسال کنند.
+                    </p>
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-brand-primary/10 text-brand-primary flex items-center justify-center text-sm font-bold">✓</span>
+                            <span class="text-sm font-semibold text-brand-text">جلسه اول مشاوره کاملا رایگان است.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-brand-primary/10 text-brand-primary flex items-center justify-center text-sm font-bold">✓</span>
+                            <span class="text-sm font-semibold text-brand-text">امضای موافقت‌نامه عدم افشای اطلاعات (NDA) پیش از دریافت جزییات پروژه.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Left Side Form Wrapper (Atlassian Form Styles) -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white border border-brand-border rounded-lg shadow-modal p-6 md:p-8">
+                        <h3 class="text-xl font-bold text-brand-text mb-6 pb-3 border-b border-brand-border">فرم درخواست پروژه جدید</h3>
+
+                        <form id="project-inquiry-form" class="space-y-5" onsubmit="handleFormSubmit(event)">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <!-- First Name / Company -->
+                                <div class="space-y-1.5 text-right">
+                                    <label for="client-name" class="text-xs font-bold text-brand-text block">نام و نام خانوادگی <span class="text-brand-danger">*</span></label>
+                                    <input type="text" id="client-name" name="name" class="w-full bg-brand-bgSubtle border border-brand-border rounded-sm py-2 px-3 text-sm focus:bg-white focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all outline-none" placeholder="مثال: آرش علیزاده" required>
+                                    <span class="text-[10px] text-brand-danger hidden error-msg" id="name-error">پر کردن نام الزامی است.</span>
+                                </div>
+                                <!-- Email Address -->
+                                <div class="space-y-1.5 text-right">
+                                    <label for="client-email" class="text-xs font-bold text-brand-text block">آدرس ایمیل سازمانی یا شخصی <span class="text-brand-danger">*</span></label>
+                                    <input type="email" id="client-email" name="email" class="w-full bg-brand-bgSubtle border border-brand-border rounded-sm py-2 px-3 text-sm focus:bg-white focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all outline-none" placeholder="arash@company.com" required>
+                                    <span class="text-[10px] text-brand-danger hidden error-msg" id="email-error">فرمت ایمیل نامعتبر است.</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <!-- Mobile Number -->
+                                <div class="space-y-1.5 text-right">
+                                    <label for="client-phone" class="text-xs font-bold text-brand-text block">شماره تماس (ترجیحاً همراه) <span class="text-brand-danger">*</span></label>
+                                    <input type="tel" id="client-phone" name="phone" class="w-full bg-brand-bgSubtle border border-brand-border rounded-sm py-2 px-3 text-sm focus:bg-white focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all outline-none" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required>
+                                    <span class="text-[10px] text-brand-danger hidden error-msg" id="phone-error">شماره تماس باید ۱۱ رقمی و معتبر باشد.</span>
+                                </div>
+                                <!-- Project Budget -->
+                                <div class="space-y-1.5 text-right">
+                                    <label for="project-budget" class="text-xs font-bold text-brand-text block">حدود بودجه در نظر گرفته شده <span class="text-brand-danger">*</span></label>
+                                    <select id="project-budget" name="budget" class="w-full bg-brand-bgSubtle border border-brand-border rounded-sm py-2 px-3 text-sm focus:bg-white focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all outline-none cursor-pointer" required>
+                                        <option value="" disabled selected>انتخاب محدوده بودجه...</option>
+                                        <option value="budget-1">کمتر از ۱۰۰ میلیون تومان</option>
+                                        <option value="budget-2">بین ۱۰۰ تا ۳۰۰ میلیون تومان</option>
+                                        <option value="budget-3">بین ۳۰۰ تا ۶۰۰ میلیون تومان</option>
+                                        <option value="budget-4">بیش از ۶۰۰ میلیون تومان</option>
+                                    </select>
+                                    <span class="text-[10px] text-brand-danger hidden error-msg" id="budget-error">انتخاب یکی از گزینه‌ها الزامی است.</span>
+                                </div>
+                            </div>
+
+                            <!-- Project Details -->
+                            <div class="space-y-1.5 text-right">
+                                <label for="project-description" class="text-xs font-bold text-brand-text block">خلاصه چالش‌ها و نیازمندی‌های پروژه <span class="text-brand-danger">*</span></label>
+                                <textarea id="project-description" name="description" rows="4" class="w-full bg-brand-bgSubtle border border-brand-border rounded-sm py-2 px-3 text-sm focus:bg-white focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all outline-none" placeholder="در چند جمله بفرمایید قصد توسعه چه محصولی را دارید و به چه ویژگی‌های فنی نیاز دارید..." required></textarea>
+                                <span class="text-[10px] text-brand-danger hidden error-msg" id="description-error">توضیح حداقل باید ۱۵ کلمه باشد.</span>
+                            </div>
+
+                            <!-- Action button -->
+                            <div class="pt-4">
+                                <button type="submit" class="w-full bg-brand-primary hover:bg-brand-hover text-white text-base font-semibold py-3.5 rounded-sm transition-all shadow-md">
+                                    ثبت درخواست و هماهنگی جلسه مشاوره
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer class="bg-brand-text text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+                <!-- Col 1: Brand details -->
+                <div class="space-y-4 text-right">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-brand-primary rounded-sm flex items-center justify-center text-white font-bold text-lg">▲</div>
+                        <span class="font-bold text-lg text-white">آتلاس تلنت</span>
+                    </div>
+                    <p class="text-xs text-brand-subtleText leading-relaxed">
+                        ما تیمی متمرکز بر ساخت محصولات با تکیه بر استانداردهای پیشرو مهندسی برای ارتقای توانایی‌های کسب‌وکار شما هستیم.
+                    </p>
+                    <div class="pt-2 text-xs text-brand-subtleText">
+                        © ۱۴۰۳ استودیو توسعه نرم‌افزار آتلاس تلنت. تمامی حقوق مادی و معنوی محفوظ است.
+                    </div>
+                </div>
+
+                <!-- Col 2: Services Links -->
+                <div class="space-y-4 text-right">
+                    <h4 class="text-sm font-bold text-white tracking-widest uppercase">خدمات اصلی ما</h4>
+                    <ul class="space-y-2 text-xs text-brand-subtleText">
+                        <li><a href="#services" class="hover:text-white transition-colors">توسعه اپلیکیشن وب و موبایل</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">پلتفرم‌های SaaS و ابری</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">مهندسی دقیق فرانت‌اند و React</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">توسعه زیرساخت و پایگاه‌داده</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Company Links -->
+                <div class="space-y-4 text-right">
+                    <h4 class="text-sm font-bold text-white tracking-widest uppercase">بخش‌های وب‌سایت</h4>
+                    <ul class="space-y-2 text-xs text-brand-subtleText">
+                        <li><a href="#about" class="hover:text-white transition-colors">درباره فرهنگ مهندسی ما</a></li>
+                        <li><a href="#projects" class="hover:text-white transition-colors">مطالعات موردی و نمونه کارها</a></li>
+                        <li><a href="#process" class="hover:text-white transition-colors">فرآیند ۷ مرحله‌ای توسعه چابک</a></li>
+                        <li><a href="#testimonials" class="hover:text-white transition-colors">رضایت‌نامه کارفرمایان سابق</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Contact Information -->
+                <div class="space-y-4 text-right">
+                    <h4 class="text-sm font-bold text-white tracking-widest uppercase">ارتباط با استودیو اطلس</h4>
+                    <ul class="space-y-2 text-xs text-brand-subtleText">
+                        <li>ایمیل: <span class="text-white hover:underline">hello@atlastalent.ir</span></li>
+                        <li>تلفن: <span class="text-white hover:underline">۰۲۱-۸۸۸۸۴۳۲۱</span></li>
+                        <li>دفتر مرکزی: تهران، کارخانه نوآوری آزادی، سوله اول</li>
+                    </ul>
+                    <!-- Social Media Links -->
+                    <div class="flex gap-4 pt-2">
+                        <a href="#" class="text-brand-subtleText hover:text-white transition-colors" aria-label="گیت‌هاب">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        </a>
+                        <a href="#" class="text-brand-subtleText hover:text-white transition-colors" aria-label="لینکدین">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- SERVICE DETAIL INTERACTIVE MODAL (Atlassian inspired) -->
+    <div id="service-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 transition-opacity">
+        <div class="bg-white rounded-md max-w-lg w-full shadow-modal overflow-hidden transform scale-95 transition-transform">
+            <div class="flex justify-between items-center p-6 border-b border-brand-border bg-brand-bgSubtle">
+                <h3 id="service-modal-title" class="text-lg font-bold text-brand-text">عنوان تخصص</h3>
+                <button onclick="closeServiceModal()" class="p-2 rounded-sm text-brand-subtleText hover:bg-brand-bgNeutral hover:text-brand-text transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p id="service-modal-desc" class="text-sm text-brand-subtleText leading-relaxed">متن توضیحات</p>
+                <div class="space-y-2 pt-2">
+                    <span class="block text-xs font-bold text-brand-text">تکنولوژی‌های کلیدی مورد استفاده در پروژه‌ها:</span>
+                    <div id="service-modal-techs" class="flex flex-wrap gap-2">
+                        <!-- Tech badges go here -->
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 bg-brand-bgSubtle border-t border-brand-border flex justify-end gap-3">
+                <button onclick="closeServiceModal()" class="text-sm font-semibold text-brand-subtleText hover:bg-brand-bgNeutral px-4 py-2 rounded-sm transition-all">بستن پنجره</button>
+                <a href="#contact" onclick="closeServiceModal()" class="bg-brand-primary text-white text-sm font-semibold px-5 py-2 rounded-sm hover:bg-brand-hover transition-all">درخواست این سرویس</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- CASE STUDY/PROJECT DETAIL MODAL -->
+    <div id="project-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 transition-opacity">
+        <div class="bg-white rounded-md max-w-2xl w-full shadow-modal overflow-hidden transform scale-95 transition-transform">
+            <div class="flex justify-between items-center p-6 border-b border-brand-border bg-brand-bgSubtle">
+                <div class="flex items-center gap-3">
+                    <span class="bg-brand-subtle text-brand-primary text-xs font-bold px-2 py-0.5 rounded-xs">مطالعه موردی</span>
+                    <h3 id="project-modal-title" class="text-lg font-bold text-brand-text">عنوان پروژه</h3>
+                </div>
+                <button onclick="closeProjectModal()" class="p-2 rounded-sm text-brand-subtleText hover:bg-brand-bgNeutral hover:text-brand-text transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-4 border-b border-brand-border">
+                    <div>
+                        <span class="block text-[11px] font-bold text-brand-subtleText mb-0.5">صنعت و مشتری:</span>
+                        <span id="project-modal-industry" class="text-sm font-bold text-brand-text">خدمات مالی</span>
+                    </div>
+                    <div>
+                        <span class="block text-[11px] font-bold text-brand-subtleText mb-0.5">وضعیت و نتایج کلی:</span>
+                        <span id="project-modal-status" class="text-sm font-bold text-brand-success">تکمیل با موفقیت کامل</span>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-brand-text">چالش جدی کسب و کار</h4>
+                    <p id="project-modal-challenge" class="text-sm text-brand-subtleText leading-relaxed">توضیحات چالش</p>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-brand-text">راه‌حل عمیق مهندسی ما</h4>
+                    <p id="project-modal-solution" class="text-sm text-brand-subtleText leading-relaxed">توضیحات راه‌حل</p>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-brand-text">تاثیر تجاری پس از استقرار</h4>
+                    <p id="project-modal-impact" class="text-sm text-brand-subtleText leading-relaxed">توضیحات نتایج</p>
+                </div>
+                <div class="pt-2">
+                    <span class="block text-xs font-bold text-brand-text mb-2">تکنولوژی‌های مورد استفاده:</span>
+                    <div id="project-modal-techs" class="flex flex-wrap gap-2">
+                        <!-- Badges -->
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 bg-brand-bgSubtle border-t border-brand-border flex justify-end gap-3">
+                <button onclick="closeProjectModal()" class="text-sm font-semibold text-brand-subtleText hover:bg-brand-bgNeutral px-4 py-2 rounded-sm transition-all">بستن پنجره</button>
+                <a href="#contact" onclick="closeProjectModal()" class="bg-brand-primary text-white text-sm font-semibold px-5 py-2 rounded-sm hover:bg-brand-hover transition-all">هماهنگی جلسه در خصوص معماری این پروژه</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SUCCESS MODAL FOR CONVERSION FORM -->
+    <div id="success-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 transition-opacity">
+        <div class="bg-white rounded-md max-w-md w-full shadow-modal overflow-hidden transform scale-95 transition-transform text-center p-8 space-y-6">
+            <div class="w-16 h-16 bg-brand-successSubtle text-brand-success rounded-full flex items-center justify-center text-3xl mx-auto shadow-sm">
+                ✓
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-xl font-bold text-brand-text">درخواست شما با موفقیت ثبت شد!</h3>
+                <p class="text-sm text-brand-subtleText leading-relaxed">
+                    با سپاس از اعتماد شما. یک ایمیل تأیید به همراه جزئیات جلسه اول برای شما ارسال گردید. معماران ارشد فنی ما در کمتر از ۲۴ ساعت کاری با شما تماس خواهند گرفت.
+                </p>
+            </div>
+            <div class="pt-2">
+                <button onclick="closeSuccessModal()" class="w-full bg-brand-primary hover:bg-brand-hover text-white text-sm font-semibold py-2.5 rounded-sm transition-all">
+                    بستن پنجره
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- INTERACTIVE JAVASCRIPT FOR UX PATTERNS & STATE HANDLING -->
+    <script>
+        // MOBILE DRAWER NAVIGATION CODE
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeDrawerBtn = document.getElementById('close-drawer-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function openDrawer() {
+            mobileDrawer.classList.remove('hidden');
+            mobileMenu.classList.remove('hidden');
+            setTimeout(() => {
+                mobileDrawer.classList.add('opacity-100');
+                mobileMenu.classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        function closeDrawer() {
+            mobileDrawer.classList.remove('opacity-100');
+            mobileMenu.classList.add('translate-x-full');
+            setTimeout(() => {
+                mobileDrawer.classList.add('hidden');
+                mobileMenu.classList.add('hidden');
+            }, 300);
+        }
+
+        mobileMenuBtn.addEventListener('click', openDrawer);
+        closeDrawerBtn.addEventListener('click', closeDrawer);
+        mobileDrawer.addEventListener('click', closeDrawer);
+        mobileLinks.forEach(link => link.addEventListener('click', closeDrawer));
+
+
+        // SERVICES DETAIL MODAL DATA
+        const servicesData = {
+            'web-app': {
+                title: 'توسعه اپلیکیشن‌های تحت وب',
+                desc: 'تیم ما با طراحی و پیاده‌سازی وب‌سایت‌های مدرن، سیستم‌های داینامیک و اپلیکیشن‌های تک‌صفحه‌ای (SPA) پیشرفته با فریمورک‌های با کلاس جهانی نظیر React و Next.js، عملکرد، امنیت و بهینه‌سازی حداکثری لود اولیه را برای مشتریان شما به ارمغان می‌آورند.',
+                techs: ['React', 'Next.js', 'Tailwind CSS', 'TypeScript', 'Node.js', 'Vite']
+            },
+            'saas': {
+                title: 'توسعه پلتفرم‌های SaaS',
+                desc: 'ساخت نرم‌افزارهای اشتراکی (Software-as-a-Service) با کدهای تمیز و الگوهای معماری بسیار مقیاس‌پذیر. ما پیاده‌سازی سیستم‌های پرداخت پویا، مدیریت حساب‌های سازمانی، تعریف دسترسی کاربران لایه‌ای و مدیریت داده‌های بزرگ را تسهیل می‌کنیم.',
+                techs: ['Django', 'FastAPI', 'PostgreSQL', 'Stripe API', 'Docker', 'Amazon Web Services']
+            },
+            'frontend': {
+                title: 'مهندسی فرانت‌اند (React & Next.js)',
+                desc: 'تمرکز ما پیاده‌سازی پیکسل به پیکسل طرح‌های محصولی در کدهای تمیز فرانت‌اند است. با بهینه‌سازی دقیق سئو (SEO)، یکپارچه‌سازی وب‌هوکی، پیاده‌سازی استانداردهای دسترس‌پذیری وب (A11y) برای افراد کم‌توان و تجربه حرکتی ۶۰ فریم بر ثانیه.',
+                techs: ['Next.js', 'React', 'Zustand', 'SASS/PostCSS', 'Playwright', 'ESLint']
+            },
+            'backend': {
+                title: 'طراحی و توسعه بک‌اند و پایگاه‌داده',
+                desc: 'زیرساخت قوی قلب تپنده هر پلتفرم دیجیتال است. ما میکروسرویس‌های منعطف، پرسرعت و عاری از باگ را با استفاده از Node.js و Go طراحی و برای مقاومت در برابر بار ترافیکی میلیونی با سیستم‌های انبارش داده نوین آماده می‌کنیم.',
+                techs: ['Node.js', 'Golang', 'PostgreSQL', 'MongoDB', 'GraphQL', 'gRPC', 'Redis']
+            },
+            'design': {
+                title: 'طراحی پیشرفته UI/UX و سیستم‌سازی',
+                desc: 'طراحی بصری بر پایه اصول سیستم طراحی اطلسین و ساخت کامپوننت‌های پایدار در ابزار فیگما. ما جریان‌های رفتاری و سناریوهای کاربری را شبیه‌سازی می‌کنیم تا بهترین دسترسی‌پذیری و ارگونومی دیجیتال حاصل شود.',
+                techs: ['Figma', 'Atlassian Design Rules', 'User Research', 'Interactive Prototypes']
+            },
+            'consulting': {
+                title: 'مشاوره فنی و ممیزی معماری',
+                desc: 'تیم ما ممیزی‌های عمیقی روی کدهای قدیمی شما انجام می‌دهد تا ایرادات عملکردی، امنیتی و مقیاس‌پذیری آنها شناسایی شوند. ما به شما کمک می‌کنیم تا مسیر مناسب مهاجرت به معماری‌های چابک و با بازدهی بالا را طراحی کنید.',
+                techs: ['Security Auditing', 'Architecture Blueprints', 'Cloud Cost Tuning', 'Code Refactoring']
+            }
+        };
+
+        const serviceModal = document.getElementById('service-modal');
+        function openServiceModal(key) {
+            const data = servicesData[key];
+            if (!data) return;
+
+            document.getElementById('service-modal-title').textContent = data.title;
+            document.getElementById('service-modal-desc').textContent = data.desc;
+
+            const techContainer = document.getElementById('service-modal-techs');
+            techContainer.innerHTML = '';
+            data.techs.forEach(tech => {
+                const span = document.createElement('span');
+                span.className = 'bg-brand-bgNeutral text-brand-text text-xs px-2.5 py-1 rounded-xs font-semibold';
+                span.textContent = tech;
+                techContainer.appendChild(span);
+            });
+
+            serviceModal.classList.remove('hidden');
+            setTimeout(() => {
+                serviceModal.firstElementChild.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeServiceModal() {
+            serviceModal.firstElementChild.classList.add('scale-95');
+            setTimeout(() => {
+                serviceModal.classList.add('hidden');
+            }, 150);
+        }
+
+        serviceModal.addEventListener('click', (e) => {
+            if (e.target === serviceModal) closeServiceModal();
+        });
+
+
+        // FEATURED PROJECTS DETAIL MODAL DATA
+        const projectsData = {
+            'project-1': {
+                title: 'درگاه پرداخت یکپارچه ریال-ارز دیجیتال پارس',
+                industry: 'خدمات مالی و فین‌تک',
+                status: 'تکمیل موفقیت‌آمیز (توسعه و انتقال پیوسته)',
+                challenge: 'نیاز مبرم بازار به تسویه و هماهنگی حساب کاربران همزمان با پردازش تراکنش‌های وب‌سوکت در کمتر از ۵۰ میلی‌ثانیه بدون تداخل در سیستم توزیع اطلاعات.',
+                solution: 'معماری همزمان (Asynchronous) بر پایه زبان Go با مدیریت دقیق لایه‌های قفل داده‌ها در PostgreSQL و کش لایه میانی با Redis به صورت خوشه‌ای.',
+                impact: 'پردازش بیش از ۲ میلیون درخواست با پایداری کامل و جلوگیری مطلق از تداخل محاسبات تراکنش‌ها.',
+                techs: ['Golang', 'Redis', 'PostgreSQL', 'gRPC', 'Kubernetes']
+            },
+            'project-2': {
+                title: 'پلتفرم مدیریت پروژه چابک هم‌مسیر (SaaS)',
+                industry: 'مدیریت و فرآیندهای کسب‌وکار ابری',
+                status: 'تحویل نهایی (هم‌اکنون فعال در بازار)',
+                challenge: 'نیاز کاربران شرکت‌های متوسط به هماهنگی بوردها و استاتوس تسک‌ها بدون لود یا رفرش‌های مکرر صفحات به علت کندی بستر اینترنت کاربران.',
+                solution: 'استفاده گسترده از وب‌سوکت‌های دوطرفه با کتابخانه‌های اختصاصی بهینه‌شده و رندرهای کلاینت در Next.js برای دستیابی به سرعت انیمیشن‌های روان.',
+                impact: 'ثبت بیش از ۵۰ شرکت معتبر ایرانی در پلتفرم و تجربه کاری بدون وقفه تحت پهنای باندهای ضعیف تلفن همراه.',
+                techs: ['React', 'Next.js', 'Node.js', 'WebSocket', 'Tailwind CSS']
+            },
+            'project-3': {
+                title: 'توسعه نسل جدید پلتفرم فروشگاهی تارا شاپ',
+                industry: 'تجارت الکترونیک زنجیره‌ای',
+                status: 'تکمیل و انتقال نهایی',
+                challenge: 'ریزش بالای کاربران به خصوص در استان‌های دورافتاده به علت بالا بودن سایز صفحات کاتالوگ محصولات و عدم لود فیلترهای محصولی با سرعت بالا.',
+                solution: 'استفاده از بهینه‌سازی خودکار کش‌های کلاینت در Next.js، استقرار سیستم جستجوی منعطف با ElasticSearch برای نتایج کسر از ثانیه و فشرده‌سازی هوشمند تصاویر وب.',
+                impact: 'کاهش نرخ لود کامل صفحه به زیر ۱.۵ ثانیه و به طبع آن افزایش ۶۸ درصدی نرخ ثبت سفارش نهایی مشتریان.',
+                techs: ['Next.js', 'ElasticSearch', 'Tailwind CSS', 'Docker', 'REST API']
+            },
+            'project-4': {
+                title: 'داشبورد یکپارچه تحلیل هوش تجاری رادین',
+                industry: 'هوش تجاری و کلان‌داده‌ها',
+                status: 'تکمیل موفقیت‌آمیز',
+                challenge: 'تحلیل حجم بی‌انتهای کوئری‌های رفتاری خریداران و رسم نمودارهای بسیار پرجزییات سالانه بدون کندی مروگر کاربر یا درگیر کردن منابع بیش از حد سرور.',
+                solution: 'انتقال خط لوله آماری به پایگاه داده ClickHouse با رویکرد Column-oriented و استفاده خلاقانه از توابع پیشرفته رسم کتابخانه D3.js.',
+                impact: 'کاهش زمان انتظار دریافت داده‌های داشبورد از ۱۲ ثانیه به زیر ۶۰۰ میلی‌ثانیه برای تمامی گزارش‌های فصلی و سالانه.',
+                techs: ['Apache Kafka', 'ClickHouse', 'D3.js', 'Node.js', 'React']
+            }
+        };
+
+        const projectModal = document.getElementById('project-modal');
+        function openProjectModal(key) {
+            const data = projectsData[key];
+            if (!data) return;
+
+            document.getElementById('project-modal-title').textContent = data.title;
+            document.getElementById('project-modal-industry').textContent = data.industry;
+            document.getElementById('project-modal-status').textContent = data.status;
+            document.getElementById('project-modal-challenge').textContent = data.challenge;
+            document.getElementById('project-modal-solution').textContent = data.solution;
+            document.getElementById('project-modal-impact').textContent = data.impact;
+
+            const techContainer = document.getElementById('project-modal-techs');
+            techContainer.innerHTML = '';
+            data.techs.forEach(tech => {
+                const span = document.createElement('span');
+                span.className = 'bg-brand-bgNeutral text-brand-text text-xs px-2.5 py-1 rounded-xs font-semibold';
+                span.textContent = tech;
+                techContainer.appendChild(span);
+            });
+
+            projectModal.classList.remove('hidden');
+            setTimeout(() => {
+                projectModal.firstElementChild.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeProjectModal() {
+            projectModal.firstElementChild.classList.add('scale-95');
+            setTimeout(() => {
+                projectModal.classList.add('hidden');
+            }, 150);
+        }
+
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) closeProjectModal();
+        });
+
+
+        // FILTER PROJECTS TAB FUNCTIONALITY
+        function filterProjects(category, buttonElement) {
+            // Remove active styles from all tabs
+            const tabs = document.querySelectorAll('.project-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active', 'border-brand-primary', 'text-brand-primary');
+                tab.classList.add('text-brand-subtleText', 'border-transparent');
+            });
+
+            // Add active styles to clicked tab
+            buttonElement.classList.add('active', 'border-brand-primary', 'text-brand-primary');
+            buttonElement.classList.remove('text-brand-subtleText', 'border-transparent');
+
+            // Show/Hide project cards
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+
+        // FORM SUBMISSION & INLINE VALIDATION
+        const form = document.getElementById('project-inquiry-form');
+        const successModal = document.getElementById('success-modal');
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            // Clean old error states
+            const errorMsgs = document.querySelectorAll('.error-msg');
+            errorMsgs.forEach(msg => msg.classList.add('hidden'));
+
+            let isValid = true;
+
+            const name = document.getElementById('client-name').value.trim();
+            const email = document.getElementById('client-email').value.trim();
+            const phone = document.getElementById('client-phone').value.trim();
+            const budget = document.getElementById('project-budget').value;
+            const description = document.getElementById('project-description').value.trim();
+
+            // Validate Name
+            if (name === '') {
+                document.getElementById('name-error').classList.remove('hidden');
+                isValid = false;
+            }
+
+            // Validate Email with regex
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                document.getElementById('email-error').classList.remove('hidden');
+                isValid = false;
+            }
+
+            // Validate Phone (Must be 11 digits and start with 0 or standard Iranian format)
+            const phonePattern = /^09\d{9}$/;
+            if (!phonePattern.test(phone)) {
+                document.getElementById('phone-error').classList.remove('hidden');
+                isValid = false;
+            }
+
+            // Validate Budget Selection
+            if (!budget) {
+                document.getElementById('budget-error').classList.remove('hidden');
+                isValid = false;
+            }
+
+            // Validate Description length
+            if (description.split(/\s+/).length < 10) {
+                document.getElementById('description-error').classList.remove('hidden');
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Trigger success visual state
+                successModal.classList.remove('hidden');
+                setTimeout(() => {
+                    successModal.firstElementChild.classList.remove('scale-95');
+                }, 10);
+                form.reset();
+            }
+        }
+
+        function closeSuccessModal() {
+            successModal.firstElementChild.classList.add('scale-95');
+            setTimeout(() => {
+                successModal.classList.add('hidden');
+            }, 150);
+        }
+
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) closeSuccessModal();
+        });
+
+        // Close modal on Escape key press
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeServiceModal();
+                closeProjectModal();
+                closeSuccessModal();
+                closeDrawer();
+            }
+        });
+    </script>
+</body>
+</html>
