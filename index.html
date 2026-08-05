@@ -73,16 +73,10 @@
             outline-offset: 2px;
         }
 
-        /* Smooth Scroll Snapping on Desktop */
-        @media (min-width: 1024px) {
-            html {
-                scroll-snap-type: y mandatory;
-                scroll-behavior: smooth;
-            }
-            section, footer {
-                scroll-snap-align: start;
-                scroll-margin-top: 4rem; /* height of sticky header */
-            }
+        /* Polished Smooth Scrolling styling */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 4rem; /* height of sticky header */
         }
 
         /* Premium Entrance Animations */
