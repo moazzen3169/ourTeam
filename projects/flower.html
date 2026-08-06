@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گل‌سرا مریم | گل‌هایی که احساسات شما را بیان می‌کنند</title>
+    <!-- Tailwind CSS Script -->
+    <script src="/tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'peyda', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        // Atlassian Design System themed colors with organic green accents
+                        brand: {
+                            primary: '#2E7D32',       // Premium Forest Green (Active/Main Brand)
+                            hover: '#1B5E20',         // Darker brand green for hover
+                            subtle: '#E8F5E9',        // Light subtle green (B50 Equivalent)
+                            text: '#172B4D',          // N800 Slate (High-contrast text)
+                            subtleText: '#6B778C',    // N500 Grey (Muted descriptions)
+                            border: '#DCDFE4',        // N40 Border (Standard clean borders)
+                            success: '#1F845A',       // G300 Green
+                            successSubtle: '#D2F5E3', // G50 Light Green
+                            warning: '#B35900',       // Y300 Yellow
+                            danger: '#C13515',        // R300 Red
+                            bgSubtle: '#FAFAFA',      // N10 Off-white/Background
+                            bgNeutral: '#F1F2F4'      // N20 Light Grey
+                        }
+                    },
+                    borderRadius: {
+                        'xs': '2px',
+                        'sm': '4px',                  // Standard ADS Button Radius (4px)
+                        'md': '8px',                  // Standard ADS Card Radius (8px)
+                        'lg': '12px'
+                    },
+                    boxShadow: {
+                        'card': '0 1px 3px rgba(9, 30, 66, 0.12), 0 1px 2px rgba(9, 30, 66, 0.08)',
+                        'modal': '0 20px 32px -8px rgba(9, 30, 66, 0.25), 0 0 1px rgba(9, 30, 66, 0.31)',
+                        'navigation': '0 1px 0px rgba(9, 30, 66, 0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Vazirmatn Font CDN for beautiful typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+            background-color: #FAFAFA;
+            color: #172B4D;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Custom scrollbar matching Atlassian UI theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAFAFA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DCDFE4;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A5ADBA;
+        }
+
+        /* Focus outline indicators strictly for Accessibility (A11y) */
+        *:focus-visible {
+            outline: 2px solid #2E7D32;
+            outline-offset: 2px;
+        }
+
+        /* Fade-in reveal animations on scroll */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.6s cubic-bezier(0.15, 1, 0.3, 1), transform 0.6s cubic-bezier(0.15, 1, 0.3, 1);
+        }
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero elegant background decoration */
+        .hero-pattern {
+            background: radial-gradient(circle at 10% 20%, rgba(46, 125, 50, 0.02) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(102, 187, 106, 0.03) 0%, transparent 40%);
+        }
+
+        /* Ensure smooth tap triggers on iOS */
+        a, button, select, input, textarea {
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-primary selection:text-white text-brand-text">
+
+    <!-- HEADER / NAVIGATION (Atlassian Clean Header Style) -->
+    <header id="main-header" class="sticky top-0 z-40 w-full transition-all duration-300 border-b border-transparent bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Right side: Brand Logo & Title -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-8 h-8 bg-brand-primary rounded-sm flex items-center justify-center text-white font-bold text-lg transform group-hover:rotate-12 transition-transform duration-300">
+                    ✿
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-black text-lg tracking-tight text-brand-text group-hover:text-brand-primary transition-colors">گل‌سرا مریم</span>
+                    <span class="text-[10px] text-brand-subtleText -mt-1 font-medium">طراحی فانتزی و آرایش لوکس گل</span>
+                </div>
+            </a>
+
+            <!-- Center navigation links (Desktop only, subtle hover) -->
+            <nav class="hidden md:flex items-center gap-6">
+                <a href="#hero" class="text-sm font-semibold text-brand-text hover:text-brand-primary py-2 px-1 transition-colors">خانه</a>
+                <a href="#features" class="text-sm font-medium text-brand-subtleText hover:text-brand-primary py-2 px-1 transition-colors">ویژگی‌ها</a>
+                <a href="#gallery" class="text-sm font-medium text-brand-subtleText hover:text-brand-primary py-2 px-1 transition-colors">گالری محصولات</a>
+                <a href="#about" class="text-sm font-medium text-brand-subtleText hover:text-brand-primary py-2 px-1 transition-colors">درباره ما</a>
+                <a href="#reviews" class="text-sm font-medium text-brand-subtleText hover:text-brand-primary py-2 px-1 transition-colors">نظرات مشتریان</a>
+                <a href="#faq" class="text-sm font-medium text-brand-subtleText hover:text-brand-primary py-2 px-1 transition-colors">پرسش‌های متداول</a>
+                <a href="#contact" class="text-sm font-medium text-brand-subtleText hover:text-brand-primary py-2 px-1 transition-colors">تماس با ما</a>
+            </nav>
+
+            <!-- Left side navigation buttons (Desktop only) -->
+            <div class="hidden md:flex items-center gap-3">
+                <a href="https://wa.me/989123456789" target="_blank" class="bg-brand-primary text-white text-sm font-semibold px-4 py-2 rounded-sm hover:bg-brand-hover active:bg-brand-primary transition-all shadow-sm">
+                    سفارش از واتساپ
+                </a>
+            </div>
+
+            <!-- Mobile menu button (Hamburger) -->
+            <button id="mobile-menu-toggle" class="md:hidden p-2 rounded-sm text-brand-text hover:bg-brand-bgNeutral transition-all" aria-label="منو">
+                <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU DRAWER (ADS Clean Drawer Style) -->
+    <div id="mobile-drawer-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-300"></div>
+    <div id="mobile-drawer" class="fixed top-0 bottom-0 right-0 w-[300px] bg-white z-50 p-6 shadow-modal flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-out">
+        <div class="space-y-6">
+            <!-- Close header -->
+            <div class="flex items-center justify-between border-b border-brand-border pb-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 bg-brand-primary rounded-sm flex items-center justify-center text-white font-bold">✿</div>
+                    <span class="text-md font-bold text-brand-text">منوی ناوبری</span>
+                </div>
+                <button id="mobile-drawer-close" class="p-2 rounded-sm hover:bg-brand-bgNeutral text-brand-text transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <!-- Navigation links -->
+            <nav class="flex flex-col gap-2">
+                <a href="#hero" class="mobile-link text-base font-semibold text-brand-text hover:text-brand-primary py-2 px-3 rounded-sm hover:bg-brand-bgNeutral transition-all">خانه</a>
+                <a href="#features" class="mobile-link text-base font-medium text-brand-text hover:text-brand-primary py-2 px-3 rounded-sm hover:bg-brand-bgNeutral transition-all">ویژگی‌ها</a>
+                <a href="#gallery" class="mobile-link text-base font-medium text-brand-text hover:text-brand-primary py-2 px-3 rounded-sm hover:bg-brand-bgNeutral transition-all">گالری محصولات</a>
+                <a href="#about" class="mobile-link text-base font-medium text-brand-text hover:text-brand-primary py-2 px-3 rounded-sm hover:bg-brand-bgNeutral transition-all">درباره ما</a>
+                <a href="#reviews" class="mobile-link text-base font-medium text-brand-text hover:text-brand-primary py-2 px-3 rounded-sm hover:bg-brand-bgNeutral transition-all">نظرات مشتریان</a>
+                <a href="#faq" class="mobile-link text-base font-medium text-brand-text hover:text-brand-primary py-2 px-3 rounded-sm hover:bg-brand-bgNeutral transition-all">پرسش‌های متداول</a>
+                <a href="#contact" class="mobile-link text-base font-medium text-brand-text hover:text-brand-primary py-2 px-3 rounded-sm hover:bg-brand-bgNeutral transition-all">تماس با ما</a>
+            </nav>
+        </div>
+        <!-- CTAs in drawer -->
+        <div class="flex flex-col gap-3 border-t border-brand-border pt-6">
+            <a href="https://wa.me/989123456789" target="_blank" class="w-full text-center bg-brand-primary text-white text-sm font-semibold py-2.5 rounded-sm hover:bg-brand-hover active:bg-brand-primary transition-all shadow-sm">
+                سفارش از واتساپ
+            </a>
+            <a href="tel:+982188888888" class="w-full text-center border border-brand-border text-brand-text text-sm font-semibold py-2.5 rounded-sm hover:bg-brand-bgNeutral transition-all">
+                تماس تلفنی با ما
+            </a>
+        </div>
+    </div>
+
+    <!-- HERO SECTION (Minimal Editorial ADS Style with Badge Lozenge) -->
+    <section id="hero" class="relative min-h-[85vh] flex items-center hero-pattern pt-12 pb-20 md:py-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Hero Content (Right column in RTL) -->
+                <div class="lg:col-span-7 space-y-6 text-right order-2 lg:order-1 reveal-on-scroll">
+                    <!-- Subtle premium Atlassian Lozenge Badge -->
+                    <div class="inline-flex items-center gap-2 bg-brand-subtle text-brand-primary text-xs font-bold px-3 py-1.5 rounded-sm tracking-wider shadow-xs uppercase">
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-primary opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-primary"></span>
+                        </span>
+                        طراوت و زیبایی به خانه شما می‌آید
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-text leading-tight sm:leading-snug">
+                        گل‌هایی که <br class="hidden sm:inline">
+                        <span class="text-brand-primary underline decoration-brand-secondary/30 decoration-4 underline-offset-8">احساسات شما</span> را بیان می‌کنند
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-brand-subtleText leading-relaxed max-w-xl font-medium">
+                        گل‌سرا مریم ارائه‌دهنده زیباترین، تازه‌ترین و متنوع‌ترین دسته‌گل‌ها و گیاهان آپارتمانی برای تمامی مناسبت‌هاست. ما با بیش از یک دهه تجربه در هنر گل‌آرایی، احساسات عمیق شما را به زبانی لطیف و ماندگار تبدیل می‌کنیم.
+                    </p>
+
+                    <!-- CTAs with high contrast and explicit targets as required -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="https://wa.me/989123456789" target="_blank" class="flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-hover active:bg-brand-primary text-white text-base font-semibold px-8 py-3 rounded-sm shadow-md transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.428 1.977 13.962.951 11.33.951c-5.442 0-9.866 4.372-9.87 9.802 0 1.714.46 3.39 1.331 4.881L1.72 20.21l4.927-1.056zm12.378-5.385c-.302-.15-1.78-.868-2.054-.967-.274-.099-.474-.15-.673.15-.198.298-.773.967-.948 1.165-.175.198-.35.223-.652.074-.302-.15-1.275-.465-2.427-1.482-.897-.793-1.502-1.773-1.678-2.072-.175-.299-.019-.461.13-.61.135-.133.302-.347.452-.52.15-.174.199-.298.298-.497.1-.198.05-.371-.025-.52-.075-.149-.672-1.62-.921-2.206-.24-.58-.488-.5-.672-.51-.174-.01-.374-.012-.573-.012-.198 0-.523.074-.797.371-.274.298-1.047 1.017-1.047 2.479 0 1.462 1.074 2.874 1.223 3.072.15.199 2.113 3.2 5.12 4.478.714.304 1.272.486 1.706.623.718.227 1.372.195 1.888.118.575-.085 1.78-.717 2.029-1.411.249-.693.249-1.288.174-1.411-.074-.124-.273-.198-.574-.348z"/>
+                            </svg>
+                            <span>سفارش از واتساپ</span>
+                        </a>
+                        <a href="#contact" class="flex items-center justify-center gap-2 bg-white border border-brand-border hover:border-brand-primary text-brand-text hover:text-brand-primary text-base font-bold px-8 py-3 rounded-sm hover:shadow-card transition-all duration-300">
+                            <span>تماس با ما</span>
+                        </a>
+                    </div>
+
+                    <!-- Visual stats counter -->
+                    <div class="pt-8 border-t border-brand-border/50 grid grid-cols-3 gap-4">
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-black text-brand-primary">۱۰+</span>
+                            <span class="text-xs sm:text-sm text-brand-subtleText font-medium">سال تجربه درخشان</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-black text-brand-primary">۱۵k+</span>
+                            <span class="text-xs sm:text-sm text-brand-subtleText font-medium">سفارش گل موفق</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-black text-brand-primary">۱۰۰٪</span>
+                            <span class="text-xs sm:text-sm text-brand-subtleText font-medium">تضمین تازگی و اصالت</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image Showcase (Left column, ADS standard card style with rounded-md) -->
+                <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center relative reveal-on-scroll">
+                    <!-- Subtle background blur blobs -->
+                    <div class="absolute -top-12 -left-12 w-48 h-48 bg-brand-secondary/10 rounded-full filter blur-3xl opacity-50"></div>
+                    <div class="absolute -bottom-12 -right-12 w-40 h-40 bg-brand-primary/5 rounded-full filter blur-2xl opacity-40"></div>
+
+                    <!-- Clean frame with 8px (md) rounded corners -->
+                    <div class="relative w-full max-w-[420px] bg-white rounded-md border border-brand-border/80 shadow-card overflow-hidden transition-all duration-500 hover:shadow-modal">
+                        <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&q=80&w=800" alt="دسته گل مریم" class="w-full h-[360px] object-cover" />
+                        
+                        <!-- Overlay details widget -->
+                        <div class="absolute bottom-3 left-3 right-3 bg-white/95 border border-brand-border/50 p-3.5 rounded-sm shadow-card flex items-center justify-between">
+                            <div class="space-y-1 text-right">
+                                <span class="block text-xs font-bold text-brand-text">دسته گل رویایی رز و اکالیپتوس</span>
+                                <span class="block text-[10px] text-brand-subtleText">طراحی شده توسط مجرب‌ترین متخصصین مریم</span>
+                            </div>
+                            <span class="bg-brand-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-sm">تازه روز</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION (Atlassian Clean Grid) -->
+    <section id="features" class="py-16 md:py-24 bg-white border-t border-brand-border/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3 reveal-on-scroll">
+                <span class="text-xs font-bold text-brand-primary uppercase tracking-widest bg-brand-subtle px-3 py-1.5 rounded-sm">چرا گل‌سرا مریم؟</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-text">تمایز و کیفیت برتر ما در خدمات</h2>
+                <p class="text-sm sm:text-base text-brand-subtleText leading-relaxed">
+                    ما معتقدیم خرید گل باید یک تجربه لذت‌بخش و بی‌دغدغه باشد. به همین دلیل تمام جزییات را برای راحتی و اطمینان شما طراحی کرده‌ایم.
+                </p>
+            </div>
+
+            <!-- Features 3-Card Grid with 8px rounded standard ADS style -->
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Card 1: Fast delivery -->
+                <div class="bg-brand-bgSubtle border border-brand-border rounded-md p-6 space-y-4 hover:border-brand-primary/40 hover:shadow-card transition-all duration-300 reveal-on-scroll">
+                    <div class="w-10 h-10 bg-brand-subtle text-brand-primary rounded-sm flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-brand-text">ارسال سریع و مطمئن</h3>
+                    <p class="text-xs sm:text-sm text-brand-subtleText leading-relaxed">
+                        ارسال فوری به تمام نقاط شهر با استفاده از باکس‌های مخصوص ضدضربه و خنک‌کننده جهت حفظ طراوت کامل دسته‌گل شما تا زمان تحویل.
+                    </p>
+                </div>
+
+                <!-- Card 2: Fresh flower day -->
+                <div class="bg-brand-bgSubtle border border-brand-border rounded-md p-6 space-y-4 hover:border-brand-primary/40 hover:shadow-card transition-all duration-300 reveal-on-scroll" style="transition-delay: 100ms;">
+                    <div class="w-10 h-10 bg-brand-subtle text-brand-primary rounded-sm flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-brand-text">گل تازه روز</h3>
+                    <p class="text-xs sm:text-sm text-brand-subtleText leading-relaxed">
+                        گل‌های ما به طور روزانه مستقیماً از برترین گلخانه‌های کشور دست‌چین می‌شوند تا ماندگاری طولانی و عطر خوش بی‌نظیری داشته باشند.
+                    </p>
+                </div>
+
+                <!-- Card 3: Exclusive design -->
+                <div class="bg-brand-bgSubtle border border-brand-border rounded-md p-6 space-y-4 hover:border-brand-primary/40 hover:shadow-card transition-all duration-300 reveal-on-scroll" style="transition-delay: 200ms;">
+                    <div class="w-10 h-10 bg-brand-subtle text-brand-primary rounded-sm flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-brand-text">طراحی اختصاصی</h3>
+                    <p class="text-xs sm:text-sm text-brand-subtleText leading-relaxed">
+                        امکان سفارشی‌سازی کامل تزیین و چیدمان گل‌ها بر اساس سلیقه، بودجه، مناسبت مورد نظر و رنگ‌های دلخواه شما توسط آرتیست‌های حرفه‌ای ما.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION (Atlassian Style Catalog Cards) -->
+    <section id="gallery" class="py-16 md:py-24 bg-brand-bgSubtle border-t border-brand-border/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal-on-scroll">
+                <div class="space-y-2 text-right">
+                    <span class="text-xs font-bold text-brand-primary uppercase tracking-widest bg-brand-subtle px-3 py-1.5 rounded-sm">گالری مریم</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-text">زیباترین دسته‌گل‌های آماده سفارش</h2>
+                    <p class="text-xs sm:text-sm text-brand-subtleText">مجموعه‌ای نفیس از محبوب‌ترین گل‌آرایی‌های روز ما که هم‌اکنون قابل سفارش هستند.</p>
+                </div>
+
+                <!-- Tabs (ADS standard tab panel layout style) -->
+                <div class="flex flex-wrap gap-1 border-b border-brand-border pb-1">
+                    <button class="gallery-tab active text-xs sm:text-sm font-bold px-4 py-2 border-b-2 border-brand-primary text-brand-primary" onclick="filterGallery('all', this)">همه دسته‌گل‌ها</button>
+                    <button class="gallery-tab text-xs sm:text-sm font-semibold px-4 py-2 text-brand-subtleText hover:text-brand-primary border-b-2 border-transparent transition-all" onclick="filterGallery('rose', this)">انواع رز</button>
+                    <button class="gallery-tab text-xs sm:text-sm font-semibold px-4 py-2 text-brand-subtleText hover:text-brand-primary border-b-2 border-transparent transition-all" onclick="filterGallery('gift', this)">هدیه و مناسبتی</button>
+                </div>
+            </div>
+
+            <!-- Gallery Cards Grid (Atlassian styled cards with sharp subtle look) -->
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+                
+                <!-- Bouquet Card 1 -->
+                <div class="gallery-card bg-white border border-brand-border rounded-md overflow-hidden hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between" data-category="rose">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1587334206501-115041498b34?auto=format&fit=crop&q=80&w=800" alt="دسته گل مینو" class="w-full h-[240px] object-cover group-hover:scale-102 transition-transform duration-500" />
+                        <span class="absolute top-3 right-3 bg-white/95 text-brand-primary text-[10px] font-bold px-2 py-0.5 rounded-sm border border-brand-border/40 shadow-xs">محبوب</span>
+                    </div>
+                    <div class="p-5 space-y-2 text-right">
+                        <h3 class="text-base font-bold text-brand-text">دسته گل «مینو»</h3>
+                        <p class="text-xs sm:text-sm text-brand-subtleText leading-relaxed">ترکیبی رویایی از رزهای هلندی صورتی، مریم سفید و برگ‌های نقره‌ای اکالیپتوس.</p>
+                    </div>
+                    <div class="px-5 py-4 border-t border-brand-border/40 flex items-center justify-between bg-brand-bgSubtle/50">
+                        <span class="text-sm font-extrabold text-brand-primary">۷۸۰,۰۰۰ تومان</span>
+                        <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20دسته%20گل%20مینو%20را%20دارم" target="_blank" class="bg-brand-primary text-white text-xs font-bold px-3.5 py-1.5 rounded-sm hover:bg-brand-hover active:bg-brand-primary transition-all">سفارش فوری</a>
+                    </div>
+                </div>
+
+                <!-- Bouquet Card 2 -->
+                <div class="gallery-card bg-white border border-brand-border rounded-md overflow-hidden hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between" data-category="rose">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1596436889106-be35e843f974?auto=format&fit=crop&q=80&w=800" alt="دسته گل بهارستان" class="w-full h-[240px] object-cover group-hover:scale-102 transition-transform duration-500" />
+                        <span class="absolute top-3 right-3 bg-white/95 text-brand-primary text-[10px] font-bold px-2 py-0.5 rounded-sm border border-brand-border/40 shadow-xs">جدید</span>
+                    </div>
+                    <div class="p-5 space-y-2 text-right">
+                        <h3 class="text-base font-bold text-brand-text">دسته گل «بهارستان»</h3>
+                        <p class="text-xs sm:text-sm text-brand-subtleText leading-relaxed">ترکیب شاد و دلنشین بابونه صحرایی، میخک هلویی و گل‌های زینتی زرد.</p>
+                    </div>
+                    <div class="px-5 py-4 border-t border-brand-border/40 flex items-center justify-between bg-brand-bgSubtle/50">
+                        <span class="text-sm font-extrabold text-brand-primary">۶۲۰,۰۰۰ تومان</span>
+                        <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20دسته%20گل%20بهارستان%20را%20دارم" target="_blank" class="bg-brand-primary text-white text-xs font-bold px-3.5 py-1.5 rounded-sm hover:bg-brand-hover active:bg-brand-primary transition-all">سفارش فوری</a>
+                    </div>
+                </div>
+
+                <!-- Bouquet Card 3 -->
+                <div class="gallery-card bg-white border border-brand-border rounded-md overflow-hidden hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between" data-category="gift">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1533616688419-b7a585564566?auto=format&fit=crop&q=80&w=800" alt="باکس گل ارغوان" class="w-full h-[240px] object-cover group-hover:scale-102 transition-transform duration-500" />
+                    </div>
+                    <div class="p-5 space-y-2 text-right">
+                        <h3 class="text-base font-bold text-brand-text">باکس گل «ارغوان»</h3>
+                        <p class="text-xs sm:text-sm text-brand-subtleText leading-relaxed">باکس چرمی دست‌ساز مشکی شامل رزهای مینیاتوری بنفش و لیلیوم فوق لوکس.</p>
+                    </div>
+                    <div class="px-5 py-4 border-t border-brand-border/40 flex items-center justify-between bg-brand-bgSubtle/50">
+                        <span class="text-sm font-extrabold text-brand-primary">۱,۲۵۰,۰۰۰ تومان</span>
+                        <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20باکس%20گل%20ارغوان%20را%20دارم" target="_blank" class="bg-brand-primary text-white text-xs font-bold px-3.5 py-1.5 rounded-sm hover:bg-brand-hover active:bg-brand-primary transition-all">سفارش فوری</a>
+                    </div>
+                </div>
+
+                <!-- Bouquet Card 4 -->
+                <div class="gallery-card bg-white border border-brand-border rounded-md overflow-hidden hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between" data-category="rose">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=800" alt="دسته گل یاسمن" class="w-full h-[240px] object-cover group-hover:scale-102 transition-transform duration-500" />
+                    </div>
+                    <div class="p-5 space-y-2 text-right">
+                        <h3 class="text-base font-bold text-brand-text">دسته گل «یاسمن»</h3>
+                        <p class="text-xs sm:text-sm text-brand-subtleText leading-relaxed">رزهای قرمز مخملی به همراه ژیپسوفیلا سفید در پیچش فانتزی کاغذ کرافت غلیظ.</p>
+                    </div>
+                    <div class="px-5 py-4 border-t border-brand-border/40 flex items-center justify-between bg-brand-bgSubtle/50">
+                        <span class="text-sm font-extrabold text-brand-primary">۸۹۰,۰۰۰ تومان</span>
+                        <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20دسته%20گل%20یاسمن%20را%20دارم" target="_blank" class="bg-brand-primary text-white text-xs font-bold px-3.5 py-1.5 rounded-sm hover:bg-brand-hover active:bg-brand-primary transition-all">سفارش فوری</a>
+                    </div>
+                </div>
+
+                <!-- Bouquet Card 5 -->
+                <div class="gallery-card bg-white border border-brand-border rounded-md overflow-hidden hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between" data-category="gift">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&q=80&w=800" alt="جام گل صبا" class="w-full h-[240px] object-cover group-hover:scale-102 transition-transform duration-500" />
+                        <span class="absolute top-3 right-3 bg-white/95 text-brand-primary text-[10px] font-bold px-2 py-0.5 rounded-sm border border-brand-border/40 shadow-xs">لوکس</span>
+                    </div>
+                    <div class="p-5 space-y-2 text-right">
+                        <h3 class="text-base font-bold text-brand-text">جام گل لوکس «صبا»</h3>
+                        <p class="text-xs sm:text-sm text-brand-subtleText leading-relaxed">جام شیشه‌ای نفیس کار شده با ارکیده وحشی، آنتوریوم سفید و سنبل رونده.</p>
+                    </div>
+                    <div class="px-5 py-4 border-t border-brand-border/40 flex items-center justify-between bg-brand-bgSubtle/50">
+                        <span class="text-sm font-extrabold text-brand-primary">۲,۴۰۰,۰۰۰ تومان</span>
+                        <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20جام%20گل%20صبا%20را%20دارم" target="_blank" class="bg-brand-primary text-white text-xs font-bold px-3.5 py-1.5 rounded-sm hover:bg-brand-hover active:bg-brand-primary transition-all">سفارش فوری</a>
+                    </div>
+                </div>
+
+                <!-- Bouquet Card 6 -->
+                <div class="gallery-card bg-white border border-brand-border rounded-md overflow-hidden hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between" data-category="gift">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1519225495810-7512c696505a?auto=format&fit=crop&q=80&w=800" alt="سبد گل مهرآرا" class="w-full h-[240px] object-cover group-hover:scale-102 transition-transform duration-500" />
+                    </div>
+                    <div class="p-5 space-y-2 text-right">
+                        <h3 class="text-base font-bold text-brand-text">سبد گل چوبی «مهرآرا»</h3>
+                        <p class="text-xs sm:text-sm text-brand-subtleText leading-relaxed">سبد چوبی سنتی حاوی آفتابگردان‌های تازه، آلسترومریا صورتی و داوودی بهاری.</p>
+                    </div>
+                    <div class="px-5 py-4 border-t border-brand-border/40 flex items-center justify-between bg-brand-bgSubtle/50">
+                        <span class="text-sm font-extrabold text-brand-primary">۹۵۰,۰۰۰ تومان</span>
+                        <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20سبد%20گل%20مهرآرا%20را%20دارم" target="_blank" class="bg-brand-primary text-white text-xs font-bold px-3.5 py-1.5 rounded-sm hover:bg-brand-hover active:bg-brand-primary transition-all">سفارش فوری</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT US SECTION (ADS clean story column layout) -->
+    <section id="about" class="py-16 md:py-24 bg-white border-t border-brand-border/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <!-- About Image with subtle offset outline -->
+                <div class="lg:col-span-5 reveal-on-scroll">
+                    <div class="relative">
+                        <!-- Subtle background block representing Atlassian neutral container -->
+                        <div class="absolute -top-3 -right-3 w-full h-full bg-brand-subtle rounded-md -z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1487070183336-b863922373d4?auto=format&fit=crop&q=80&w=800" alt="درباره ما مریم" class="w-full h-[340px] object-cover rounded-md shadow-card" />
+                    </div>
+                </div>
+
+                <!-- About Content (Left Column) -->
+                <div class="lg:col-span-7 space-y-6 text-right reveal-on-scroll">
+                    <span class="text-xs font-bold text-brand-primary uppercase tracking-widest bg-brand-subtle px-3 py-1.5 rounded-sm">اصالت و عشق در تزیین گل</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-text">داستان شکل‌گیری گل‌سرا مریم</h2>
+                    <p class="text-sm sm:text-base text-brand-subtleText leading-relaxed">
+                        گل‌سرا مریم در سال ۱۳۹۲ با یک کارگاه کوچک خانوادگی و رویای آوردن زیباترین هدایای طبیعت به زندگی روزمره مردم کار خود را آغاز کرد. بنیان‌گذاران ما معتقد بودند که هر گل حامل پیام خاص، احساسات ارزشمند و تداعی‌گر عمیق‌ترین پیوندهاست.
+                    </p>
+                    <p class="text-sm sm:text-base text-brand-subtleText leading-relaxed font-medium">
+                        امروز، پس از سال‌ها خدمت‌رسانی و همراهی در خوش‌ترین و حساس‌ترین لحظات شما، با تکیه بر استانداردهای والای طراحی اروپایی و بهره‌گیری از تازه‌ترین شاخه‌گل‌های روز، مفتخریم که سهمی کوچک در انتقال عشق، سپاس و صمیمیت میان شما عزیزان ایفا می‌کنیم.
+                    </p>
+                    
+                    <!-- Core values icons row in clean layout -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-brand-border/40">
+                        <div class="flex items-start gap-3 text-right">
+                            <span class="text-2xl">🏆</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-brand-text">رتبه برتر طراحی سال</h4>
+                                <p class="text-xs text-brand-subtleText mt-1">برنده نشان طلایی برترین چیدمان و گل‌آرایی ژورنالی کشور</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 text-right">
+                            <span class="text-2xl">🌱</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-brand-text">کشاورزی پایدار و بومی</h4>
+                                <p class="text-xs text-brand-subtleText mt-1">پشتیبانی فعال از گلخانه‌های ملی با روش‌های کشت ارگانیک</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS SECTION (Clean Testimonial Cards) -->
+    <section id="reviews" class="py-16 md:py-24 bg-brand-bgSubtle border-t border-brand-border/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3 reveal-on-scroll">
+                <span class="text-xs font-bold text-brand-primary uppercase tracking-widest bg-brand-subtle px-3 py-1.5 rounded-sm">نظرات شما، سرمایه ماست</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-text">رضایت و لبخند شما در مریم</h2>
+                <p class="text-sm sm:text-base text-brand-subtleText leading-relaxed">
+                    افتخار می‌کنیم که در شادی‌ها، سورپرایزها و پیوندهای زندگی‌تان، همواره بهترین کیفیت را از ما دریافت کرده‌اید.
+                </p>
+            </div>
+
+            <!-- Reviews 3-Card Grid with Atlassian elevations -->
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Review Card 1 -->
+                <div class="bg-white border border-brand-border rounded-md p-6 space-y-4 shadow-card hover:shadow-modal hover:border-brand-primary/20 transition-all duration-300 reveal-on-scroll">
+                    <!-- Rating Stars -->
+                    <div class="flex gap-1 text-amber-500 text-sm">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-brand-text leading-relaxed italic">
+                        «برای سالگرد ازدواجمون دسته گل مینو را سفارش دادم. ارسالشون فوق‌العاده سریع بود و بسته‌بندی انقدر شیک و تمیز بود که همسرم واقعاً شگفت‌زده شد. از عطر فوق‌العاده گل‌ها هنوزم مستیم!»
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-brand-border/40">
+                        <div class="w-8 h-8 bg-brand-secondary text-white rounded-full flex items-center justify-center font-bold text-xs">م</div>
+                        <div>
+                            <h4 class="text-xs font-bold text-brand-text">مهسا حسینی</h4>
+                            <span class="text-[10px] text-brand-subtleText font-medium">خریدار دسته گل مینو</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 2 -->
+                <div class="bg-white border border-brand-border rounded-md p-6 space-y-4 shadow-card hover:shadow-modal hover:border-brand-primary/20 transition-all duration-300 reveal-on-scroll" style="transition-delay: 100ms;">
+                    <!-- Rating Stars -->
+                    <div class="flex gap-1 text-amber-500 text-sm">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-brand-text leading-relaxed italic">
+                        «من به شدت روی عطر و طراوت گل وسواس دارم و از جاهای زیادی خرید کردم، اما گلسرا مریم واقعاً کادر هنرمندی دارن. باکس گل ارغوان فراتر از لوکس بود، گل‌های شاداب با موندگاری عالی.»
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-brand-border/40">
+                        <div class="w-8 h-8 bg-brand-primary text-white rounded-full flex items-center justify-center font-bold text-xs">ع</div>
+                        <div>
+                            <h4 class="text-xs font-bold text-brand-text">علیرضا کریمی</h4>
+                            <span class="text-[10px] text-brand-subtleText font-medium">خریدار باکس ارغوان</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 3 -->
+                <div class="bg-white border border-brand-border rounded-md p-6 space-y-4 shadow-card hover:shadow-modal hover:border-brand-primary/20 transition-all duration-300 reveal-on-scroll" style="transition-delay: 200ms;">
+                    <!-- Rating Stars -->
+                    <div class="flex gap-1 text-amber-500 text-sm">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-brand-text leading-relaxed italic">
+                        «برای تولد مادرم جام گل صبا رو سفارش دادیم و واقعا گل‌های مریم با کلاس متفاوتی دارن. حتی به سلیقه خودم ربان و رنگ پایه رو عوض کردن که عالی شد. برخورد کادر و تحویلشون عالیه.»
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-brand-border/40">
+                        <div class="w-8 h-8 bg-brand-secondary text-white rounded-full flex items-center justify-center font-bold text-xs">س</div>
+                        <div>
+                            <h4 class="text-xs font-bold text-brand-text">سحر سهرابی</h4>
+                            <span class="text-[10px] text-brand-subtleText font-medium">خریدار جام لوکس صبا</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION (Atlassian Accordion Pattern) -->
+    <section id="faq" class="py-16 md:py-24 bg-white border-t border-brand-border/40">
+        <div class="max-w-3xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3 reveal-on-scroll">
+                <span class="text-xs font-bold text-brand-primary uppercase tracking-widest bg-brand-subtle px-3 py-1.5 rounded-sm">پاسخ به سوالات شما</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-text">سوالات متداول مشتریان مریم</h2>
+                <p class="text-sm sm:text-base text-brand-subtleText leading-relaxed">
+                    برخی از پرتکرارترین پرسش‌های کاربران درباره سفارش، ارسال و نحوه پرداخت را گردآوری کرده‌ایم.
+                </p>
+            </div>
+
+            <!-- Accordion FAQ with sharp border and 4px corners matching ADS style -->
+            <div class="mt-12 space-y-3 reveal-on-scroll">
+                
+                <!-- FAQ Item 1 -->
+                <div class="border border-brand-border rounded-sm overflow-hidden bg-brand-bgSubtle/40 hover:border-brand-primary transition-all">
+                    <button class="faq-toggle w-full px-5 py-4 flex items-center justify-between text-right text-brand-text font-bold text-sm sm:text-base outline-none" onclick="toggleFaq(this)">
+                        <span>چطور می‌توانم یک دسته گل سفارشی ثبت کنم؟</span>
+                        <svg class="faq-icon w-4 h-4 text-brand-primary transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="px-5 pb-4 text-xs sm:text-sm text-brand-subtleText leading-relaxed border-t border-brand-border/20 pt-3">
+                            شما می‌توانید با کلیک روی دکمه «سفارش از واتساپ» یا کلیک بر روی دکمه‌های سفارش کارت گالری، مستقیماً وارد گفتگو با آرتیست‌های ما شوید. در آنجا با ارسال عکس یا توضیح سلیقه‌تان، دیزاین دلخواه و فاکتور مناسبتان صادر می‌شود.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="border border-brand-border rounded-sm overflow-hidden bg-brand-bgSubtle/40 hover:border-brand-primary transition-all">
+                    <button class="faq-toggle w-full px-5 py-4 flex items-center justify-between text-right text-brand-text font-bold text-sm sm:text-base outline-none" onclick="toggleFaq(this)">
+                        <span>مدت زمان ارسال گل‌ها به چه صورت است؟</span>
+                        <svg class="faq-icon w-4 h-4 text-brand-primary transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="px-5 pb-4 text-xs sm:text-sm text-brand-subtleText leading-relaxed border-t border-brand-border/20 pt-3">
+                            برای دسته‌گل‌های آماده، ارسال در سراسر تهران بین ۱ تا ۳ ساعت به طول می‌انجامد. برای طرح‌های خاص و مجالس بزرگ‌تر پیشنهاد می‌شود سفارش خود را از ۲۴ ساعت قبل ثبت و رزرو نمایید.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="border border-brand-border rounded-sm overflow-hidden bg-brand-bgSubtle/40 hover:border-brand-primary transition-all">
+                    <button class="faq-toggle w-full px-5 py-4 flex items-center justify-between text-right text-brand-text font-bold text-sm sm:text-base outline-none" onclick="toggleFaq(this)">
+                        <span>چگونه ماندگاری گل‌های طبیعی را افزایش دهیم؟</span>
+                        <svg class="faq-icon w-4 h-4 text-brand-primary transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="px-5 pb-4 text-xs sm:text-sm text-brand-subtleText leading-relaxed border-t border-brand-border/20 pt-3">
+                            همراه تمام گل‌های ارسالی ما، یک ساشه غذای مخصوص گل وجود دارد که با ریختن آن در آب خنک و تعویض روزانه آب گلدان، ماندگاری گل‌ها تا ۲ برابر افزایش می‌یابد. همچنین دور نگه داشتن گل از نور مستقیم خورشید توصیه می‌شود.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="border border-brand-border rounded-sm overflow-hidden bg-brand-bgSubtle/40 hover:border-brand-primary transition-all">
+                    <button class="faq-toggle w-full px-5 py-4 flex items-center justify-between text-right text-brand-text font-bold text-sm sm:text-base outline-none" onclick="toggleFaq(this)">
+                        <span>آیا خدمات گل‌آرایی مجالس و همایش‌ها را نیز انجام می‌دهید؟</span>
+                        <svg class="faq-icon w-4 h-4 text-brand-primary transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="px-5 pb-4 text-xs sm:text-sm text-brand-subtleText leading-relaxed border-t border-brand-border/20 pt-3">
+                            بله، گل‌سرا مریم خدمات صفر تا صد گل‌آرایی سمینارها، مجالس عروسی، عقد، دفاع پایان‌نامه و مراسمات افتتاحیه را با پیشرفته‌ترین کادر تخصصی طراحی و اجرا می‌نماید. جهت هماهنگی فرم انتهای صفحه را پر کنید.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION WITH EMBEDDED GOOGLE MAP PLACEHOLDER -->
+    <section id="contact" class="py-16 md:py-24 bg-brand-bgSubtle border-t border-brand-border/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                
+                <!-- Contact info (Right side in RTL) -->
+                <div class="lg:col-span-5 space-y-6 text-right reveal-on-scroll">
+                    <div class="space-y-3">
+                        <span class="text-xs font-bold text-brand-primary uppercase tracking-widest bg-brand-subtle px-3 py-1.5 rounded-sm">با ما در ارتباط باشید</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-text">اطلاعات تماس و آدرس مریم</h2>
+                        <p class="text-sm text-brand-subtleText leading-relaxed font-medium">خیلی خوشحال می‌شویم اگر برای بازدید حضوری به فروشگاه ما سر بزنید و یا به صورت آنلاین با ما هم‌صحبت شوید.</p>
+                    </div>
+
+                    <!-- Contact Details cards list (ADS clean border-sm items) -->
+                    <div class="space-y-3">
+                        
+                        <!-- Address -->
+                        <div class="flex items-start gap-3 bg-white border border-brand-border p-4 rounded-sm">
+                            <span class="text-xl bg-brand-subtle text-brand-primary w-9 h-9 rounded-sm flex items-center justify-center">📍</span>
+                            <div class="space-y-1">
+                                <h4 class="text-sm font-extrabold text-brand-text">آدرس حضوری گالری</h4>
+                                <p class="text-xs sm:text-sm text-brand-subtleText font-medium">تهران، خیابان ولیعصر، بالاتر از میدان ونک، نرسیده به میرداماد، پلاک ۱۲۴۰</p>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <a href="tel:+982188888888" class="flex items-start gap-3 bg-white border border-brand-border p-4 rounded-sm hover:border-brand-primary transition-all block">
+                            <span class="text-xl bg-brand-subtle text-brand-primary w-9 h-9 rounded-sm flex items-center justify-center">📞</span>
+                            <div class="space-y-1">
+                                <h4 class="text-sm font-extrabold text-brand-text">شماره تلفن ثابت</h4>
+                                <p class="text-xs sm:text-sm text-brand-subtleText font-medium">۰۲۱-۸۸۸۸۸۸۸۸ (۱۰ خط پاسخگو)</p>
+                            </div>
+                        </a>
+
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/989123456789" target="_blank" class="flex items-start gap-3 bg-white border border-brand-border p-4 rounded-sm hover:border-brand-primary transition-all block">
+                            <span class="text-xl bg-brand-subtle text-brand-primary w-9 h-9 rounded-sm flex items-center justify-center">💬</span>
+                            <div class="space-y-1">
+                                <h4 class="text-sm font-extrabold text-brand-text">پشتیبانی در واتساپ</h4>
+                                <p class="text-xs sm:text-sm text-brand-subtleText font-medium">۰۹۱۲۳۴۵۶۷۸۹ (پاسخگویی سریع ۲۴ ساعته)</p>
+                            </div>
+                        </a>
+
+                        <!-- Instagram -->
+                        <a href="https://instagram.com/maryam_flowershop" target="_blank" class="flex items-start gap-3 bg-white border border-brand-border p-4 rounded-sm hover:border-brand-primary transition-all block">
+                            <span class="text-xl bg-brand-subtle text-brand-primary w-9 h-9 rounded-sm flex items-center justify-center">📸</span>
+                            <div class="space-y-1">
+                                <h4 class="text-sm font-extrabold text-brand-text">صفحه اینستاگرام</h4>
+                                <p class="text-xs sm:text-sm text-brand-subtleText font-medium">maryam_flowershop@ (جدیدترین طرح‌ها)</p>
+                            </div>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Contact Interactive Form + Embedded Map (Left side) -->
+                <div class="lg:col-span-7 space-y-6 reveal-on-scroll">
+                    <!-- Form block in clean Atlassian panel style -->
+                    <div class="bg-white border border-brand-border rounded-md p-6 sm:p-8 shadow-card space-y-6">
+                        <h3 class="text-lg sm:text-xl font-bold text-brand-text border-b border-brand-border pb-3 text-right">پیام خود را مستقیم برای ما بفرستید</h3>
+                        
+                        <form id="contact-form" class="space-y-4" onsubmit="handleContactSubmit(event)">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="space-y-1.5 text-right">
+                                    <label class="text-xs font-bold text-brand-text">نام و نام خانوادگی <span class="text-brand-danger">*</span></label>
+                                    <input type="text" id="contact-name" class="w-full bg-brand-bgSubtle border border-brand-border rounded-sm py-2 px-3 text-sm focus:bg-white focus:border-brand-primary outline-none transition-all" placeholder="مثال: مریم محمدی" required />
+                                </div>
+                                <div class="space-y-1.5 text-right">
+                                    <label class="text-xs font-bold text-brand-text">شماره همراه <span class="text-brand-danger">*</span></label>
+                                    <input type="tel" id="contact-phone" class="w-full bg-brand-bgSubtle border border-brand-border rounded-sm py-2 px-3 text-sm focus:bg-white focus:border-brand-primary outline-none transition-all" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required />
+                                    <span class="text-[10px] text-brand-danger hidden font-bold" id="phone-error">لطفا شماره همراه ۱۱ رقمی معتبر وارد کنید</span>
+                                </div>
+                            </div>
+                            <div class="space-y-1.5 text-right">
+                                <label class="text-xs font-bold text-brand-text">متن پیام یا سفارش شما <span class="text-brand-danger">*</span></label>
+                                <textarea id="contact-message" rows="3" class="w-full bg-brand-bgSubtle border border-brand-border rounded-sm py-2 px-3 text-sm focus:bg-white focus:border-brand-primary outline-none transition-all" placeholder="لطفا سوال یا جزئیات سفارش خود را اینجا بنویسید..." required></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-brand-primary hover:bg-brand-hover text-white text-sm font-bold py-2.5 rounded-sm hover:shadow-card transition-all duration-300">ارسال پیام به تیم مریم</button>
+                        </form>
+                    </div>
+
+                    <!-- Beautiful Google Map placeholder mimicking Atlassian clean system style -->
+                    <div class="relative bg-white border border-brand-border rounded-md p-4 shadow-card overflow-hidden h-[240px]">
+                        <div class="w-full h-full bg-[#FAFAFA] rounded-sm flex flex-col items-center justify-center relative overflow-hidden border border-brand-border/40">
+                            <!-- Artistic minimal map grid styling -->
+                            <div class="absolute inset-0 grid grid-cols-12 grid-rows-6 gap-4 opacity-15">
+                                <div class="border-r border-b border-brand-primary/30 col-span-4 row-span-2"></div>
+                                <div class="border-r border-b border-brand-primary/30 col-span-3 row-span-3"></div>
+                                <div class="border-r border-b border-brand-primary/30 col-span-5 row-span-1"></div>
+                                <div class="border-r border-b border-brand-primary/30 col-span-2 row-span-4"></div>
+                                <div class="border-r border-b border-brand-primary/30 col-span-6 row-span-2"></div>
+                                <div class="border-r border-b border-brand-primary/30 col-span-4 row-span-3"></div>
+                            </div>
+                            <!-- Mock elegant route line -->
+                            <svg class="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 500 200">
+                                <path d="M50 150 Q 200 80, 250 100 T 450 40" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                            <!-- Styled Pointer Indicator -->
+                            <div class="relative z-10 flex flex-col items-center gap-3 bg-white border border-brand-border p-4 rounded-sm shadow-card max-w-[280px] text-center">
+                                <span class="text-3xl animate-bounce">📍</span>
+                                <h4 class="text-xs font-bold text-brand-text">موقعیت حضوری گالری مریم در ونک</h4>
+                                <a href="https://maps.google.com/?q=Tehran,Vanak" target="_blank" class="text-[11px] font-bold text-brand-primary hover:underline">مسیریابی روی گوگل مپ بزرگ →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (Atlassian Clean Dark/Neutral Footer Style) -->
+    <footer class="bg-brand-text text-white py-12 border-t border-brand-border/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-right">
+                
+                <!-- Col 1: About shop brief -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 bg-brand-primary rounded-sm flex items-center justify-center text-white font-bold">✿</div>
+                        <span class="text-lg font-black tracking-tight text-white">گل‌سرا مریم</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-brand-subtleText leading-relaxed">
+                        هنر ما آمیختن شادابی طبیعت با زیباترین عواطف انسانی شماست. دسته‌گل‌ها، باکس‌ها و دیزاین‌های لوکس مریم با عشق و دقت فراوان در هر لحظه همراه شماست.
+                    </p>
+                </div>
+
+                <!-- Col 2: Working hours & Service area -->
+                <div class="space-y-3">
+                    <h3 class="text-sm font-extrabold text-brand-primary tracking-wider uppercase">ساعات کاری گالری</h3>
+                    <ul class="space-y-2 text-xs sm:text-sm text-brand-subtleText font-medium">
+                        <li class="flex justify-between items-center border-b border-white/10 pb-1">
+                            <span>شنبه تا چهارشنبه:</span>
+                            <span class="font-bold text-white">۸:۰۰ صبح تا ۹:۳۰ شب</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-white/10 pb-1">
+                            <span>پنجشنبه‌ها:</span>
+                            <span class="font-bold text-white">۸:۰۰ صبح تا ۱۰:۰۰ شب</span>
+                        </li>
+                        <li class="flex justify-between items-center pb-1">
+                            <span>جمعه‌ها و ایام تعطیل:</span>
+                            <span class="font-bold text-white">۹:۳۰ صبح تا ۸:۰۰ شب</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Copyright & Social media -->
+                <div class="space-y-3">
+                    <h3 class="text-sm font-extrabold text-brand-primary tracking-wider uppercase">همراه مریم باشید</h3>
+                    <p class="text-xs sm:text-sm text-brand-subtleText">ما را در شبکه‌های اجتماعی دنبال کنید تا همیشه از تخفیف‌های ویژه، کدهای هدیه و طرح‌های فصلی ما باخبر شوید.</p>
+                    <div class="flex gap-2">
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-sm flex items-center justify-center text-white hover:bg-white hover:text-brand-primary transition-all" aria-label="واتساپ">
+                            💬
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-sm flex items-center justify-center text-white hover:bg-white hover:text-brand-primary transition-all" aria-label="اینستاگرام">
+                            📸
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-sm flex items-center justify-center text-white hover:bg-white hover:text-brand-primary transition-all" aria-label="تلگرام">
+                            ✈️
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Fine copyright note -->
+            <div class="mt-8 pt-6 border-t border-white/10 text-center text-[11px] text-brand-subtleText">
+                <p>© ۱۴۰۳ گل‌سرا مریم. تمامی حقوق مادی و معنوی محفوظ است. طراحی با استانداردهای طراحی برتر اطلسین.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY BOTTOM CTA ON MOBILE (Visible only on screens below md/768px, elegant, touch-friendly, minimal) -->
+    <div id="sticky-bottom-cta" class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-brand-border p-3 z-30 transition-transform duration-300 shadow-modal">
+        <div class="grid grid-cols-2 gap-3">
+            <a href="https://wa.me/989123456789" target="_blank" class="flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-hover active:bg-brand-primary text-white text-xs sm:text-sm font-bold py-2.5 rounded-sm shadow-sm">
+                <span>💬 سفارش از واتساپ</span>
+            </a>
+            <a href="tel:+982188888888" class="flex items-center justify-center gap-2 bg-white border border-brand-border text-brand-text text-xs sm:text-sm font-bold py-2.5 rounded-sm active:bg-brand-bgNeutral transition-all">
+                <span>📞 تماس تلفنی</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION POPUP FOR CONVERSION FORM SUCCESS -->
+    <div id="notification-success" class="fixed top-6 left-1/2 -translate-x-1/2 bg-white border border-brand-border rounded-md shadow-modal p-6 z-50 text-center max-w-[360px] w-[90%] hidden opacity-0 transition-opacity duration-300">
+        <div class="w-12 h-12 bg-brand-subtle text-brand-primary rounded-full flex items-center justify-center text-2xl mx-auto mb-3">✓</div>
+        <h4 class="text-base font-extrabold text-brand-text mb-1">پیام شما با موفقیت ثبت شد</h4>
+        <p class="text-xs text-brand-subtleText leading-relaxed">کارشناسان مریم در کمتر از ۳۰ دقیقه آینده جهت هماهنگی سفارش با شما تماس خواهند گرفت.</p>
+        <button onclick="closeSuccessNotification()" class="mt-4 w-full bg-brand-primary hover:bg-brand-hover active:bg-brand-primary text-white text-xs font-bold py-2 rounded-sm transition-all shadow-sm">بستن پنجره</button>
+    </div>
+
+    <!-- INTERACTIVE UX JAVASCRIPT -->
+    <script>
+        // 1. HEADER SCROLL INTERACTION (Glassmorphism + borders active on scroll)
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 20) {
+                header.classList.remove('bg-transparent', 'border-transparent');
+                header.classList.add('bg-white/95', 'backdrop-blur-xs', 'border-brand-border', 'shadow-navigation');
+            } else {
+                header.classList.remove('bg-white/95', 'backdrop-blur-xs', 'border-brand-border', 'shadow-navigation');
+                header.classList.add('bg-transparent', 'border-transparent');
+            }
+        });
+
+        // 2. FADE-IN ENTRANCE ANIMATION VIA INTERSECTION OBSERVER
+        const revealElements = document.querySelectorAll('.reveal-on-scroll');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // 3. MOBILE MENU NAVIGATION DRAWER
+        const menuToggle = document.getElementById('mobile-menu-toggle');
+        const drawerClose = document.getElementById('mobile-drawer-close');
+        const drawerOverlay = document.getElementById('mobile-drawer-overlay');
+        const drawer = document.getElementById('mobile-drawer');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function openMobileDrawer() {
+            drawerOverlay.classList.remove('hidden');
+            drawer.classList.remove('translate-x-full');
+            setTimeout(() => {
+                drawerOverlay.classList.add('opacity-100');
+            }, 10);
+        }
+
+        function closeMobileDrawer() {
+            drawerOverlay.classList.remove('opacity-100');
+            drawer.classList.add('translate-x-full');
+            setTimeout(() => {
+                drawerOverlay.classList.add('hidden');
+            }, 300);
+        }
+
+        menuToggle.addEventListener('click', openMobileDrawer);
+        drawerClose.addEventListener('click', closeMobileDrawer);
+        drawerOverlay.addEventListener('click', closeMobileDrawer);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMobileDrawer));
+
+        // 4. FAQ ACCORDION TOGGLE (Disclosure Style)
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('.faq-icon');
+            
+            // Toggle active border class on parent
+            button.parentElement.classList.toggle('border-brand-primary');
+
+            if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                content.style.maxHeight = '0px';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                // Close other faqs first for clean UX
+                document.querySelectorAll('.faq-content').forEach(item => {
+                    item.style.maxHeight = '0px';
+                    item.previousElementSibling.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+                    item.parentElement.classList.remove('border-brand-primary');
+                });
+                
+                content.style.maxHeight = content.scrollHeight + 'px';
+                icon.style.transform = 'rotate(180deg)';
+                button.parentElement.classList.add('border-brand-primary');
+            }
+        }
+
+        // 5. GALLERY FILTER TABS (ADS Tab styles)
+        function filterGallery(category, tabBtn) {
+            // Deactivate all tabs
+            document.querySelectorAll('.gallery-tab').forEach(tab => {
+                tab.classList.remove('active', 'border-brand-primary', 'text-brand-primary');
+                tab.classList.add('text-brand-subtleText', 'border-transparent');
+            });
+            // Activate current
+            tabBtn.classList.add('active', 'border-brand-primary', 'text-brand-primary');
+            tabBtn.classList.remove('text-brand-subtleText', 'border-transparent');
+
+            // Hide/Show cards
+            document.querySelectorAll('.gallery-card').forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 6. CONTACT FORM SUBMISSION & SUCCESS
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const phoneInput = document.getElementById('contact-phone');
+            const errorSpan = document.getElementById('phone-error');
+            
+            // Basic mobile validation
+            const phoneRegex = /^09\d{9}$/;
+            if (!phoneRegex.test(phoneInput.value.trim())) {
+                errorSpan.classList.remove('hidden');
+                phoneInput.classList.add('border-brand-danger');
+                return;
+            } else {
+                errorSpan.classList.add('hidden');
+                phoneInput.classList.remove('border-brand-danger');
+            }
+
+            // Trigger success notification popup
+            const notification = document.getElementById('notification-success');
+            notification.classList.remove('hidden');
+            setTimeout(() => {
+                notification.classList.add('opacity-100');
+            }, 10);
+
+            // Reset form
+            document.getElementById('contact-form').reset();
+        }
+
+        function closeSuccessNotification() {
+            const notification = document.getElementById('notification-success');
+            notification.classList.remove('opacity-100');
+            setTimeout(() => {
+                notification.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close drawer/modals on Escape key press
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMobileDrawer();
+                closeSuccessNotification();
+            }
+        });
+    </script>
+</body>
+</html>
