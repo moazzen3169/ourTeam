@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <rect width="100%" height="100%" fill="#F3F4F6"/>
+  <!-- Soft silver-blue ambient background -->
+  <circle cx="250" cy="250" r="180" fill="url(#silver-glow)" opacity="0.35" />
+
+  <defs>
+    <radialGradient id="silver-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A5C4D4" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="silver-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#E0E0E0"/>
+      <stop offset="70%" stop-color="#999999"/>
+      <stop offset="100%" stop-color="#555555"/>
+    </linearGradient>
+    <linearGradient id="ocean-dial" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1F3C4D"/>
+      <stop offset="50%" stop-color="#0F2027"/>
+      <stop offset="100%" stop-color="#203A43"/>
+    </linearGradient>
+    <linearGradient id="strap-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1b2a4a"/>
+      <stop offset="50%" stop-color="#2d3d63"/>
+      <stop offset="100%" stop-color="#1b2a4a"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="15" flood-color="#000" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- Blue Leather Strap -->
+  <g filter="url(#shadow)">
+    <rect x="212" y="30" width="76" height="440" rx="8" fill="url(#strap-grad)" />
+    <!-- Fine stitching -->
+    <line x1="218" y1="30" x2="218" y2="470" stroke="#486581" stroke-width="1.2" stroke-dasharray="4,4" />
+    <line x1="282" y1="30" x2="282" y2="470" stroke="#486581" stroke-width="1.2" stroke-dasharray="4,4" />
+  </g>
+
+  <!-- Platinum Steel Case -->
+  <g filter="url(#shadow)">
+    <circle cx="250" cy="250" r="125" fill="url(#silver-grad)" />
+    <!-- Fluted inner rim -->
+    <circle cx="250" cy="250" r="116" fill="#1a1a1a" />
+    <circle cx="250" cy="250" r="112" fill="url(#ocean-dial)" />
+  </g>
+
+  <!-- Crown / Button -->
+  <rect x="372" y="235" width="10" height="30" rx="3" fill="url(#silver-grad)" filter="url(#shadow)" />
+
+  <!-- Dial Graphics -->
+  <text x="250" y="175" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="bold" fill="#E2E8F0" letter-spacing="5" text-anchor="middle">KRONOS</text>
+  <text x="250" y="187" font-family="'Helvetica Neue', Arial, sans-serif" font-size="5" font-weight="600" fill="#94A3B8" letter-spacing="2" text-anchor="middle">GENÈVE</text>
+
+  <!-- Minimal Stick Markers -->
+  <g stroke="#F1F5F9" stroke-width="1.5" stroke-linecap="round" opacity="0.9">
+    <line x1="250" y1="150" x2="250" y2="158" stroke-width="2.5" />
+    <line x1="338" y1="250" x2="346" y2="250" stroke-width="2.5" />
+    <line x1="250" y1="342" x2="250" y2="350" stroke-width="2.5" />
+    <line x1="154" y1="250" x2="162" y2="250" stroke-width="2.5" />
+
+    <!-- Outer fine minute dots -->
+    <circle cx="292" cy="161" r="1.5" fill="#94A3B8" />
+    <circle cx="327" cy="196" r="1.5" fill="#94A3B8" />
+    <circle cx="327" cy="304" r="1.5" fill="#94A3B8" />
+    <circle cx="292" cy="339" r="1.5" fill="#94A3B8" />
+    <circle cx="208" cy="339" r="1.5" fill="#94A3B8" />
+    <circle cx="173" cy="304" r="1.5" fill="#94A3B8" />
+    <circle cx="173" cy="196" r="1.5" fill="#94A3B8" />
+    <circle cx="208" cy="161" r="1.5" fill="#94A3B8" />
+  </g>
+
+  <!-- Platinum Silver Hands -->
+  <g filter="url(#shadow)">
+    <!-- Hour hand -->
+    <line x1="250" y1="250" x2="215" y2="215" stroke="url(#silver-grad)" stroke-width="4.5" stroke-linecap="round" />
+    <!-- Minute hand -->
+    <line x1="250" y1="250" x2="250" y2="165" stroke="url(#silver-grad)" stroke-width="3" stroke-linecap="round" />
+  </g>
+  <!-- Aqua Blue Second Hand -->
+  <line x1="250" y1="275" x2="320" y2="250" stroke="#38BDF8" stroke-width="1" stroke-linecap="round" />
+
+  <!-- Center Cap -->
+  <circle cx="250" cy="250" r="7" fill="url(#silver-grad)" />
+  <circle cx="250" cy="250" r="2.5" fill="#0F2027" />
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <rect width="100%" height="100%" fill="#F1F3F5"/>
+  <!-- Stealth obsidian black/dark grey shadow environment -->
+  <circle cx="250" cy="250" r="180" fill="url(#stealth-glow)" opacity="0.4" />
+
+  <defs>
+    <radialGradient id="stealth-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#343A40" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stealth-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#495057"/>
+      <stop offset="50%" stop-color="#212529"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="strap-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#121212"/>
+      <stop offset="50%" stop-color="#222222"/>
+      <stop offset="100%" stop-color="#121212"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Carbon Fiber Style Matte Strap -->
+  <g filter="url(#shadow)">
+    <rect x="210" y="30" width="80" height="440" rx="6" fill="url(#strap-grad)" />
+    <!-- Center strap texture -->
+    <rect x="225" y="30" width="50" height="440" fill="#1C1C1C" opacity="0.8" />
+    <line x1="225" y1="30" x2="225" y2="470" stroke="#333333" stroke-width="1" />
+    <line x1="275" y1="30" x2="275" y2="470" stroke="#333333" stroke-width="1" />
+  </g>
+
+  <!-- Solid Matte Carbon Case -->
+  <g filter="url(#shadow)">
+    <circle cx="250" cy="250" r="128" fill="url(#stealth-grad)" />
+    <circle cx="250" cy="250" r="118" fill="#1C1F22" />
+    <!-- Dial -->
+    <circle cx="250" cy="250" r="114" fill="#121416" />
+  </g>
+
+  <!-- Crown / Knurled screw -->
+  <rect x="375" y="234" width="12" height="32" rx="1" fill="url(#stealth-grad)" filter="url(#shadow)" />
+
+  <!-- Dial Typographics -->
+  <text x="250" y="175" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="900" fill="#DEE2E6" letter-spacing="5" text-anchor="middle">APEX</text>
+  <text x="250" y="187" font-family="'Helvetica Neue', Arial, sans-serif" font-size="5.5" font-weight="600" fill="#6C757D" letter-spacing="3" text-anchor="middle">STEALTH LIMITED</text>
+
+  <!-- Tactical Dial indices -->
+  <g stroke="#F8F9FA" stroke-width="2" stroke-linecap="square">
+    <line x1="250" y1="148" x2="250" y2="158" />
+    <line x1="342" y1="250" x2="352" y2="250" />
+    <line x1="250" y1="342" x2="250" y2="352" />
+    <line x1="148" y1="250" x2="158" y2="250" />
+
+    <!-- Thin 5-min intervals -->
+    <g stroke="#495057" stroke-width="1">
+      <line x1="298" y1="162" x2="303" y2="171" />
+      <line x1="338" y1="202" x2="343" y2="211" />
+      <line x1="338" y1="298" x2="343" y2="289" />
+      <line x1="298" y1="338" x2="303" y2="329" />
+      <line x1="202" y1="338" x2="197" y2="329" />
+      <line x1="162" y1="298" x2="157" y2="289" />
+      <line x1="162" y1="202" x2="157" y2="211" />
+      <line x1="202" y1="162" x2="197" y2="171" />
+    </g>
+  </g>
+
+  <!-- Carbon grey hands with high-visibility red tips -->
+  <g filter="url(#shadow)">
+    <!-- Hour hand -->
+    <line x1="250" y1="250" x2="250" y2="190" stroke="#CED4DA" stroke-width="5" stroke-linecap="square" />
+    <!-- Minute hand -->
+    <line x1="250" y1="250" x2="315" y2="250" stroke="#CED4DA" stroke-width="3" stroke-linecap="square" />
+  </g>
+  <!-- Tactical Crimson Red Second hand -->
+  <line x1="250" y1="270" x2="250" y2="150" stroke="#E63946" stroke-width="1.2" stroke-linecap="round" />
+  <circle cx="250" cy="165" r="3.5" fill="#E63946" stroke="none" />
+
+  <!-- Dial Center -->
+  <circle cx="250" cy="250" r="7" fill="url(#stealth-grad)" />
+  <circle cx="250" cy="250" r="2.5" fill="#121416" />
+</svg>

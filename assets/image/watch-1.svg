@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <rect width="100%" height="100%" fill="#F9FAFB"/>
+  <!-- Elegant Background Shadows/Glows -->
+  <circle cx="250" cy="250" r="180" fill="url(#bg-glow)" opacity="0.3" />
+
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2C94C"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9A7B1C"/>
+    </linearGradient>
+    <linearGradient id="strap-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1A1A1A"/>
+      <stop offset="50%" stop-color="#333333"/>
+      <stop offset="100%" stop-color="#1A1A1A"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="15" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <!-- Strap -->
+  <g filter="url(#shadow)">
+    <rect x="210" y="40" width="80" height="420" rx="10" fill="url(#strap-grad)" />
+    <!-- Strap Stitching and Texture -->
+    <line x1="216" y1="40" x2="216" y2="460" stroke="#4F4F4F" stroke-width="1.5" stroke-dasharray="5,4" />
+    <line x1="284" y1="40" x2="284" y2="460" stroke="#4F4F4F" stroke-width="1.5" stroke-dasharray="5,4" />
+  </g>
+
+  <!-- Gold Bezel / Case -->
+  <g filter="url(#shadow)">
+    <circle cx="250" cy="250" r="130" fill="url(#gold-grad)" />
+    <circle cx="250" cy="250" r="122" fill="#111111" />
+    <circle cx="250" cy="250" r="118" fill="url(#gold-grad)" opacity="0.4" />
+    <circle cx="250" cy="250" r="116" fill="#151515" />
+  </g>
+
+  <!-- Crown / Button -->
+  <rect x="378" y="235" width="12" height="30" rx="2" fill="url(#gold-grad)" filter="url(#shadow)" />
+
+  <!-- Dial Elements (Minimalist Luxury) -->
+  <!-- Brand Name -->
+  <text x="250" y="180" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#D4AF37" letter-spacing="4" text-anchor="middle">ASTRON</text>
+  <text x="250" y="192" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="6" font-weight="400" fill="#828282" letter-spacing="2" text-anchor="middle">CHRONOMETER</text>
+
+  <!-- Watch Indices -->
+  <g stroke="url(#gold-grad)" stroke-width="2" stroke-linecap="round">
+    <!-- 12 -->
+    <line x1="250" y1="144" x2="250" y2="154" stroke-width="3" />
+    <!-- 3 -->
+    <line x1="346" y1="250" x2="356" y2="250" stroke-width="3" />
+    <!-- 6 -->
+    <line x1="250" y1="346" x2="250" y2="356" stroke-width="3" />
+    <!-- 4 -->
+    <line x1="144" y1="250" x2="154" y2="250" stroke-width="3" />
+
+    <!-- Sub-indices -->
+    <line x1="300" y1="163" x2="305" y2="171" stroke-width="1.5" />
+    <line x1="337" y1="200" x2="345" y2="205" stroke-width="1.5" />
+    <line x1="337" y1="300" x2="345" y2="295" stroke-width="1.5" />
+    <line x1="300" y1="337" x2="305" y2="329" stroke-width="1.5" />
+    <line x1="200" y1="337" x2="195" y2="329" stroke-width="1.5" />
+    <line x1="163" y1="300" x2="155" y2="295" stroke-width="1.5" />
+    <line x1="163" y1="200" x2="155" y2="205" stroke-width="1.5" />
+    <line x1="200" y1="163" x2="195" y2="171" stroke-width="1.5" />
+  </g>
+
+  <!-- Date Window -->
+  <rect x="235" y="280" width="30" height="18" rx="2" fill="#222" stroke="#D4AF37" stroke-width="1" />
+  <text x="250" y="292" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="bold" fill="#D4AF37" text-anchor="middle">08</text>
+
+  <!-- Hands -->
+  <!-- Hour hand -->
+  <g filter="url(#shadow)">
+    <line x1="250" y1="250" x2="250" y2="200" stroke="url(#gold-grad)" stroke-width="5" stroke-linecap="round" />
+  </g>
+  <!-- Minute hand -->
+  <g filter="url(#shadow)">
+    <line x1="250" y1="250" x2="310" y2="250" stroke="url(#gold-grad)" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+  <!-- Second hand (Ultra thin rose gold or red) -->
+  <line x1="250" y1="270" x2="250" y2="155" stroke="#E0E0E0" stroke-width="1" stroke-linecap="round" />
+
+  <!-- Center Pin -->
+  <circle cx="250" cy="250" r="7" fill="url(#gold-grad)" />
+  <circle cx="250" cy="250" r="3" fill="#111" />
+</svg>
