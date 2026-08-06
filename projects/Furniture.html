@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گالری مبل افرا | مبلمان لوکس و مدرن به سبک مینیمال</title>
+
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="فروشگاه مبلمان افرا ارائه‌دهنده لوکس‌ترین مبلمان منزل، اتاق خواب، ناهارخوری و صندلی‌های اداری با طراحی مدرن و مینیمال بر اساس استانداردهای راحتی روز دنیا.">
+    <meta name="keywords" content="مبلمان, مبل لوکس, مبل راحتی, مبل مینیمال, دکوراسیون داخلی, خرید مبل, صندلی اداری, مبل افرا">
+    <meta name="author" content="مبلمان افرا">
+
+    <!-- Vazirmatn Google Font for premium Persian typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS RESET & GENERAL STYLES */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            /* Atlassian Design System tokens customized with Furniture Store Primary Accent (#6D4C41) */
+            --color-primary: #6D4C41;
+            --color-primary-hover: #5A3E35;
+            --color-primary-active: #4E342E;
+            --color-primary-subtle: #F5ECE9;
+            --color-text-high: #172B4D;      /* N800 Slate */
+            --color-text-medium: #5E6C84;    /* N500 Grey */
+            --color-text-light: #8993A4;     /* N300 Grey */
+            --color-border: #DFE1E6;         /* N30 Border */
+            --color-border-focus: #6D4C41;
+            --color-bg-app: #FAFBFC;         /* N10 Off-white */
+            --color-bg-card: #FFFFFF;
+            --color-bg-hover: #F4F5F7;       /* N20 Light Grey */
+            --color-success: #00875A;        /* G400 Green */
+            --color-success-subtle: #E3FCEF; /* G50 Light Green */
+            --color-danger: #DE350B;         /* R400 Red */
+            --color-danger-subtle: #FFEBE6;  /* R50 Light Red */
+
+            /* Border radius tokens matching ADS */
+            --radius-small: 3px;
+            --radius-medium: 4px;            /* Standard ADS Button */
+            --radius-large: 8px;             /* Standard ADS Card */
+
+            /* Shadows (flat, subtle, editorial) */
+            --shadow-card: 0 1px 3px rgba(9, 30, 66, 0.12), 0 1px 2px rgba(9, 30, 66, 0.08);
+            --shadow-active: 0 4px 8px -2px rgba(9, 30, 66, 0.2), 0 0 1px rgba(9, 30, 66, 0.25);
+            --shadow-modal: 0 20px 32px -8px rgba(9, 30, 66, 0.25), 0 0 1px rgba(9, 30, 66, 0.31);
+
+            --transition-speed: 0.2s;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--color-bg-app);
+            color: var(--color-text-high);
+            font-size: 16px;
+            line-height: 1.6;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--color-bg-app);
+            overflow-x: hidden;
+        }
+
+        /* Focus outline indicator strictly for accessibility */
+        *:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button, input, textarea, select {
+            font-size: 1rem;
+            color: inherit;
+        }
+
+        /* ATLASIAN SYSTEM CONTAINER */
+        .container {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        @media (max-width: 390px) {
+            .container {
+                padding: 0 16px;
+            }
+        }
+
+        /* TYPOGRAPHY */
+        .section-title-wrapper {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 0 10px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            background-color: var(--color-primary-subtle);
+            padding: 4px 12px;
+            border-radius: var(--radius-small);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--color-text-high);
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .section-desc {
+            font-size: 0.95rem;
+            color: var(--color-text-medium);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .section-desc {
+                font-size: 0.875rem;
+            }
+        }
+
+        /* LOZENGE / BADGE (ADS Style) */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: var(--radius-small);
+            text-transform: uppercase;
+        }
+
+        .badge-success {
+            background-color: var(--color-success-subtle);
+            color: var(--color-success);
+        }
+
+        .badge-primary {
+            background-color: var(--color-primary-subtle);
+            color: var(--color-primary);
+        }
+
+        .badge-neutral {
+            background-color: var(--color-bg-hover);
+            color: var(--color-text-medium);
+        }
+
+        /* BUTTONS (ADS Style) */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            padding: 8px 16px;
+            border-radius: var(--radius-medium);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background-color var(--transition-speed), border-color var(--transition-speed), transform var(--transition-speed);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+        }
+
+        .btn-primary:active {
+            background-color: var(--color-primary-active);
+        }
+
+        .btn-subtle {
+            background-color: transparent;
+            color: var(--color-text-high);
+        }
+
+        .btn-subtle:hover {
+            background-color: var(--color-bg-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--color-border);
+            color: var(--color-text-high);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-bg-hover);
+            border-color: var(--color-text-medium);
+        }
+
+        .btn-block {
+            display: flex;
+            width: 100%;
+        }
+
+        .btn:disabled {
+            background-color: var(--color-bg-hover);
+            color: var(--color-text-light);
+            border-color: transparent;
+            cursor: not-allowed;
+        }
+
+        /* 1. HEADER SECTION */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--color-border);
+            transition: box-shadow var(--transition-speed);
+        }
+
+        header.scrolled {
+            box-shadow: 0 1px 0 rgba(9, 30, 66, 0.08), 0 2px 4px rgba(9, 30, 66, 0.04);
+        }
+
+        .header-wrapper {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-box {
+            width: 36px;
+            height: 36px;
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            border-radius: var(--radius-medium);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 900;
+        }
+
+        .logo-text h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--color-text-high);
+            line-height: 1.2;
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            color: var(--color-text-medium);
+            font-weight: 500;
+        }
+
+        nav.desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        nav.desktop-nav a {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-text-medium);
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav.desktop-nav a:hover {
+            color: var(--color-primary);
+        }
+
+        nav.desktop-nav a.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-toggle-btn {
+            display: none;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: var(--radius-medium);
+        }
+
+        .menu-toggle-btn:hover {
+            background-color: var(--color-bg-hover);
+        }
+
+        .menu-toggle-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--color-text-high);
+        }
+
+        /* MOBILE MENU DRAWER (ADS Side Drawer Panel style) */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(9, 30, 66, 0.4);
+            z-index: 200;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .drawer-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .drawer-container {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 320px;
+            max-width: 85%;
+            background-color: var(--color-bg-card);
+            z-index: 251;
+            box-shadow: var(--shadow-modal);
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.15, 1, 0.3, 1);
+            padding: 24px;
+            display: flex;
+            flex-col: column;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .drawer-container.active {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        .drawer-close-btn {
+            background: none;
+            border: none;
+            padding: 6px;
+            cursor: pointer;
+            border-radius: var(--radius-medium);
+        }
+
+        .drawer-close-btn:hover {
+            background-color: var(--color-bg-hover);
+        }
+
+        .drawer-close-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--color-text-high);
+        }
+
+        .drawer-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex-grow: 1;
+        }
+
+        .drawer-nav a {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-text-high);
+            padding: 10px 12px;
+            border-radius: var(--radius-medium);
+            display: block;
+        }
+
+        .drawer-nav a:hover {
+            background-color: var(--color-bg-hover);
+            color: var(--color-primary);
+        }
+
+        .drawer-nav a.active {
+            background-color: var(--color-primary-subtle);
+            color: var(--color-primary);
+        }
+
+        .drawer-footer {
+            border-top: 1px solid var(--color-border);
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            nav.desktop-nav {
+                display: none;
+            }
+            .header-actions .btn-consultation {
+                display: none;
+            }
+            .menu-toggle-btn {
+                display: block;
+            }
+        }
+
+        /* 2. GALLERY SECTION */
+        .gallery-section {
+            padding: 80px 0;
+            background-color: var(--color-bg-app);
+        }
+
+        /* ADS Standard Tabs */
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: 40px;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-text-medium);
+            padding: 12px 20px;
+            cursor: pointer;
+            position: relative;
+            transition: color var(--transition-speed);
+        }
+
+        .tab-btn:hover {
+            color: var(--color-primary);
+        }
+
+        .tab-btn.active {
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--color-primary);
+        }
+
+        /* Lookbook Grid spacing */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .gallery-card {
+            background-color: var(--color-bg-card);
+            border-radius: var(--radius-large);
+            border: 1px solid var(--color-border);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-active);
+        }
+
+        .card-image-wrapper {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background-color: var(--color-bg-hover);
+        }
+
+        .card-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-card:hover .card-image-wrapper img {
+            transform: scale(1.04);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 10;
+        }
+
+        .card-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-category {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--color-text-light);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-text-high);
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--color-text-medium);
+            line-height: 1.5;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 16px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .price-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-label {
+            font-size: 0.7rem;
+            color: var(--color-text-light);
+            font-weight: 500;
+        }
+
+        .price-val {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--color-primary);
+        }
+
+        @media (max-width: 992px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        /* 3. CONTACT INFORMATION SECTION */
+        .contact-section {
+            padding: 80px 0;
+            background-color: var(--color-bg-card);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .contact-card {
+            background-color: var(--color-bg-app);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-large);
+            padding: 24px;
+            text-align: center;
+            transition: border-color var(--transition-speed), transform var(--transition-speed);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-card:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+
+        .contact-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--color-primary-subtle);
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .contact-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--color-text-high);
+            margin-bottom: 8px;
+        }
+
+        .contact-detail {
+            font-size: 0.875rem;
+            color: var(--color-text-medium);
+            font-weight: 500;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .contact-card .btn {
+            font-size: 0.75rem;
+            padding: 6px 12px;
+        }
+
+        @media (max-width: 992px) {
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+        }
+
+        /* 4. SOCIAL MEDIA SECTION */
+        .social-section {
+            padding: 60px 0;
+            background-color: var(--color-primary-subtle);
+            text-align: center;
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .social-section h2 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            margin-bottom: 8px;
+        }
+
+        .social-section p {
+            font-size: 0.9rem;
+            color: var(--color-text-medium);
+            margin-bottom: 24px;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--radius-medium);
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #FFFFFF;
+            transition: opacity var(--transition-speed), transform var(--transition-speed);
+            cursor: pointer;
+            box-shadow: var(--shadow-card);
+        }
+
+        .social-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-instagram {
+            background-color: #E1306C;
+        }
+
+        .btn-telegram {
+            background-color: #0088cc;
+        }
+
+        .btn-whatsapp-brand {
+            background-color: #25D366;
+        }
+
+        .social-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: #FFFFFF;
+        }
+
+        /* 5. GOOGLE MAPS SECTION */
+        .map-section {
+            padding: 80px 0;
+            background-color: var(--color-bg-app);
+        }
+
+        .map-box {
+            background-color: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-large);
+            padding: 24px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .map-canvas-placeholder {
+            width: 100%;
+            height: 380px;
+            border-radius: var(--radius-large);
+            overflow: hidden;
+            background-color: #E5E3DF;
+            position: relative;
+            border: 1px solid var(--color-border);
+        }
+
+        .map-mockup-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.15;
+            background-image: radial-gradient(#6D4C41 1px, transparent 1px), radial-gradient(#6D4C41 1px, transparent 1px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+
+        .map-mockup-roads {
+            position: absolute;
+            inset: 0;
+            opacity: 0.4;
+        }
+
+        .map-pin {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .map-pin-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #FFFFFF;
+            border: 3px solid var(--color-primary);
+            box-shadow: var(--shadow-modal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            animation: bounce 2s infinite;
+        }
+
+        .map-pin-shadow {
+            width: 20px;
+            height: 4px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 50%;
+            margin-top: 4px;
+            filter: blur(1px);
+        }
+
+        .map-info-popup {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid var(--color-border);
+            padding: 16px;
+            border-radius: var(--radius-large);
+            max-width: 280px;
+            box-shadow: var(--shadow-modal);
+            z-index: 20;
+        }
+
+        .map-info-popup h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--color-text-high);
+            margin-bottom: 6px;
+        }
+
+        .map-info-popup p {
+            font-size: 0.75rem;
+            color: var(--color-text-medium);
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .map-footer-cta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .map-address-text {
+            font-size: 0.9rem;
+            color: var(--color-text-medium);
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .map-canvas-placeholder {
+                height: 280px;
+            }
+            .map-info-popup {
+                bottom: 12px;
+                right: 12px;
+                left: 12px;
+                max-width: none;
+            }
+            .map-footer-cta {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+        }
+
+        /* 6. CUSTOMER REVIEWS SECTION */
+        .reviews-section {
+            padding: 80px 0;
+            background-color: var(--color-bg-card);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .review-card {
+            background-color: var(--color-bg-app);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-large);
+            padding: 24px;
+            box-shadow: var(--shadow-card);
+            transition: box-shadow var(--transition-speed);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-card:hover {
+            box-shadow: var(--shadow-active);
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 4px;
+            color: #FFAB00; /* Star yellow */
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .review-text {
+            font-size: 0.875rem;
+            color: var(--color-text-high);
+            line-height: 1.6;
+            margin-bottom: 16px;
+            font-style: italic;
+            flex-grow: 1;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid var(--color-border);
+            padding-top: 12px;
+        }
+
+        .author-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .author-info h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--color-text-high);
+        }
+
+        .author-info p {
+            font-size: 0.7rem;
+            color: var(--color-text-light);
+            font-weight: 500;
+        }
+
+        @media (max-width: 992px) {
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .reviews-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+        }
+
+        /* 7. ADD REVIEW FORM SECTION */
+        .add-review-section {
+            padding: 80px 0;
+            background-color: var(--color-bg-app);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .form-wrapper {
+            max-width: 650px;
+            margin: 0 auto;
+            background-color: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-large);
+            padding: 40px;
+            box-shadow: var(--shadow-card);
+        }
+
+        @media (max-width: 576px) {
+            .form-wrapper {
+                padding: 24px 16px;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--color-text-high);
+            margin-bottom: 6px;
+        }
+
+        .form-label span {
+            color: var(--color-danger);
+            margin-right: 4px;
+        }
+
+        .form-control {
+            width: 100%;
+            background-color: var(--color-bg-app);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-medium);
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            color: var(--color-text-high);
+            outline: none;
+            transition: background-color var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        .form-control:focus {
+            background-color: #FFFFFF;
+            border-color: var(--color-primary);
+        }
+
+        .form-control::placeholder {
+            color: var(--color-text-light);
+            font-weight: 400;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Interactive Star Rating Selector */
+        .rating-selector {
+            display: flex;
+            gap: 8px;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            margin-bottom: 6px;
+        }
+
+        .rating-star-input {
+            display: none;
+        }
+
+        .rating-star-label {
+            font-size: 1.8rem;
+            color: var(--color-border);
+            cursor: pointer;
+            transition: color var(--transition-speed);
+        }
+
+        .rating-star-label:hover,
+        .rating-star-label:hover ~ .rating-star-label,
+        .rating-star-input:checked ~ .rating-star-label {
+            color: #FFAB00;
+        }
+
+        .error-message {
+            display: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--color-danger);
+            margin-top: 4px;
+        }
+
+        .form-control.is-invalid {
+            border-color: var(--color-danger);
+            background-color: var(--color-danger-subtle);
+        }
+
+        .form-control.is-invalid + .error-message {
+            display: block;
+        }
+
+        /* 8. FOOTER SECTION */
+        footer {
+            background-color: var(--color-text-high);
+            color: #FFFFFF;
+            padding: 60px 0 30px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-brand .logo-wrapper .logo-box {
+            background-color: #FFFFFF;
+            color: var(--color-text-high);
+        }
+
+        .footer-brand .logo-wrapper .logo-text h1 {
+            color: #FFFFFF;
+        }
+
+        .footer-brand .logo-wrapper .logo-text p {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-brand-desc {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            max-width: 400px;
+        }
+
+        .footer-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--color-primary-subtle);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+            transition: color var(--transition-speed);
+        }
+
+        .footer-links a:hover {
+            color: #FFFFFF;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .copyright-text {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-social-icons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-small);
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            transition: background-color var(--transition-speed);
+        }
+
+        .footer-social-icon:hover {
+            background-color: var(--color-primary);
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* NOTIFICATION / FLAG (ADS Style) */
+        .notification-flag {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            background-color: #FFFFFF;
+            border-right: 4px solid var(--color-success);
+            border-radius: var(--radius-medium);
+            box-shadow: var(--shadow-modal);
+            padding: 16px 20px;
+            z-index: 500;
+            max-width: 360px;
+            width: calc(100% - 48px);
+            display: flex;
+            gap: 12px;
+            transform: translateY(120px);
+            opacity: 0;
+            transition: transform 0.3s cubic-bezier(0.15, 1, 0.3, 1), opacity 0.3s ease;
+        }
+
+        .notification-flag.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .notification-icon {
+            color: var(--color-success);
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .notification-body {
+            flex-grow: 1;
+            text-align: right;
+        }
+
+        .notification-title {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--color-text-high);
+            margin-bottom: 4px;
+        }
+
+        .notification-desc {
+            font-size: 0.8rem;
+            color: var(--color-text-medium);
+            line-height: 1.4;
+        }
+
+        .notification-close {
+            background: none;
+            border: none;
+            color: var(--color-text-light);
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 2px;
+        }
+
+        .notification-close:hover {
+            color: var(--color-text-medium);
+        }
+
+        /* STICKY BOTTOM BUTTON FOR MOBILE SCREEN < 768px */
+        .sticky-mobile-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid var(--color-border);
+            padding: 12px 16px;
+            z-index: 150;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .sticky-mobile-cta {
+                display: block;
+            }
+            body {
+                padding-bottom: 70px; /* offset for sticky bottom CTA */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER SECTION -->
+    <header id="app-header">
+        <div class="container">
+            <div class="header-wrapper">
+                <!-- Right: Logo -->
+                <div class="logo-wrapper">
+                    <div class="logo-box" aria-hidden="true">木</div>
+                    <div class="logo-text">
+                        <h1>مبلمان افرا</h1>
+                        <p>اصالت، زیبایی، دکوراسیون مینیمال</p>
+                    </div>
+                </div>
+
+                <!-- Center: Navigation links -->
+                <nav class="desktop-nav" aria-label="منوی اصلی">
+                    <a href="#gallery" class="active">گالری محصولات</a>
+                    <a href="#contact">تماس با ما</a>
+                    <a href="#social">شبکه‌های اجتماعی</a>
+                    <a href="#map">آدرس حضوری</a>
+                    <a href="#reviews">نظرات مشتریان</a>
+                </nav>
+
+                <!-- Left: Action button and mobile trigger -->
+                <div class="header-actions">
+                    <a href="#contact" class="btn btn-primary btn-consultation">مشاوره رایگان خرید</a>
+                    <button id="drawer-toggle" class="menu-toggle-btn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobile-drawer">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU DRAWER -->
+    <div id="drawer-overlay" class="drawer-overlay" role="presentation"></div>
+    <div id="mobile-drawer" class="drawer-container" role="dialog" aria-modal="true" aria-hidden="true" aria-label="منوی موبایل">
+        <div>
+            <div class="drawer-header">
+                <div class="logo-wrapper">
+                    <div class="logo-box">木</div>
+                    <div class="logo-text">
+                        <h1>مبلمان افرا</h1>
+                    </div>
+                </div>
+                <button id="drawer-close" class="drawer-close-btn" aria-label="بستن منو">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+            <nav class="drawer-nav" aria-label="منوی ناوبری موبایل">
+                <a href="#gallery" class="drawer-link active">گالری محصولات</a>
+                <a href="#contact" class="drawer-link">تماس با ما</a>
+                <a href="#social" class="drawer-link">شبکه‌های اجتماعی</a>
+                <a href="#map" class="drawer-link">آدرس حضوری</a>
+                <a href="#reviews" class="drawer-link">نظرات مشتریان</a>
+            </nav>
+        </div>
+        <div class="drawer-footer">
+            <a href="tel:02188888888" class="btn btn-outline btn-block">📞 تماس مستقیم ثابت</a>
+            <a href="https://wa.me/989123456789" class="btn btn-primary btn-block">💬 سفارش در واتساپ</a>
+        </div>
+    </div>
+
+    <!-- 2. GALLERY SECTION -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <div class="section-title-wrapper">
+                <span class="section-tag">کلکسیون فصل جدید</span>
+                <h2 class="section-title">گالری و ویترین مبلمان مدرن افرا</h2>
+                <p class="section-desc">مجموعه‌ای برگزیده از محبوب‌ترین و باکیفیت‌ترین مبل‌ها، صندلی‌ها و میزهای ناهارخوری با بهره‌گیری از چوب راش گرجستان و پارچه‌های ضدلک وارداتی.</p>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="tabs-container" role="tablist" aria-label="دسته‌بندی‌های گالری">
+                <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="gallery-grid" data-filter="all">همه محصولات</button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-grid" data-filter="living">اتاق نشیمن</button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-grid" data-filter="bedroom">اتاق خواب</button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-grid" data-filter="dining">ناهارخوری</button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-grid" data-filter="office">کار و اداری</button>
+            </div>
+
+            <!-- Cards Grid -->
+            <div id="gallery-grid" class="gallery-grid">
+
+                <!-- Card 1 -->
+                <div class="gallery-card" data-category="living">
+                    <div class="card-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=800" alt="مبل سه نفره مینیمال اِما">
+                        <span class="card-badge badge badge-success">آماده تحویل</span>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">اتاق نشیمن / راحتی</span>
+                        <h3 class="card-title">کاناپه سه نفره مدل «اِما»</h3>
+                        <p class="card-desc">طراحی مدرن با پایه‌های راش گرجستانی و تشک‌های دوبل با فوم سرد قالب‌گیری شده که راحتی فوق‌العاده‌ای را به ارمغان می‌آورد.</p>
+                        <div class="card-footer">
+                            <div class="price-box">
+                                <span class="price-label">قیمت ویژه:</span>
+                                <span class="price-val">۳۴,۵۰۰,۰۰۰ تومان</span>
+                            </div>
+                            <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20کاناپه%20مدل%20اما%20را%20دارم" target="_blank" class="btn btn-primary btn-sm">ثبت سفارش</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="gallery-card" data-category="living">
+                    <div class="card-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80&w=800" alt="صندلی تک نفره دانیال">
+                        <span class="card-badge badge badge-primary">پرفروش</span>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">اتاق نشیمن / صندلی تکی</span>
+                        <h3 class="card-title">مبل تک‌نفره فانتزی مدل «کامیلو»</h3>
+                        <p class="card-desc">یک اثر هنری بی‌پیرایه و مینیمال برای دکور گوشه خانه، تلفیق فلز کروم مشکی مات با پارچه تدی ترک ضد حساسیت.</p>
+                        <div class="card-footer">
+                            <div class="price-box">
+                                <span class="price-label">قیمت ویژه:</span>
+                                <span class="price-val">۱۲,۸۰۰,۰۰۰ تومان</span>
+                            </div>
+                            <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20مبل%20تک%20نفره%20کامیلو%20را%20دارم" target="_blank" class="btn btn-primary btn-sm">ثبت سفارش</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="gallery-card" data-category="bedroom">
+                    <div class="card-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&q=80&w=800" alt="تخت خواب دو نفره فلورانس">
+                        <span class="card-badge badge badge-neutral">سفارشی</span>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">اتاق خواب / تخت خواب</span>
+                        <h3 class="card-title">تخت‌خواب دو نفره «فلورانس»</h3>
+                        <p class="card-desc">تاج تخت لمسه‌دوزی شده با فوم هوشمند ارتوپدیک و اسکلت فلزی ضد صدا که آرامش کامل شب‌های شما را تامین می‌کند.</p>
+                        <div class="card-footer">
+                            <div class="price-box">
+                                <span class="price-label">قیمت ویژه:</span>
+                                <span class="price-val">۴۲,۰۰۰,۰۰۰ تومان</span>
+                            </div>
+                            <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20تخت%20خواب%20دو%20نفره%20فلورانس%20را%20دارم" target="_blank" class="btn btn-primary btn-sm">ثبت سفارش</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="gallery-card" data-category="dining">
+                    <div class="card-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1581428982868-e410dd047a90?auto=format&fit=crop&q=80&w=800" alt="میز ناهارخوری ۴ نفره چوب گردو">
+                        <span class="card-badge badge badge-success">موجود</span>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">ناهارخوری / میز و صندلی</span>
+                        <h3 class="card-title">ست ناهارخوری ۴ نفره «آلبرت»</h3>
+                        <p class="card-desc">میز گرد با روکش تمام بلوط طبیعی و صندلی‌های ارگونومیک با نشیمن بسیار نرم و دوام عالی در مقابل ضربه و رطوبت.</p>
+                        <div class="card-footer">
+                            <div class="price-box">
+                                <span class="price-label">قیمت ویژه:</span>
+                                <span class="price-val">۲۸,۹۰۰,۰۰۰ تومان</span>
+                            </div>
+                            <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20ست%20ناهارخوری%20البرت%20را%20دارم" target="_blank" class="btn btn-primary btn-sm">ثبت سفارش</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="gallery-card" data-category="office">
+                    <div class="card-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&q=80&w=800" alt="میز کار و تحریر مینیمال هانتر">
+                        <span class="card-badge badge badge-neutral">سفارشی</span>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">کار و اداری / میز تحریر</span>
+                        <h3 class="card-title">میز تحریر مینیمال مدل «سوهو»</h3>
+                        <p class="card-desc">انتخاب ایده‌آل کارمندان دورکار و فریلنسرها. دارای کشوهای مگنتی مخفی و مجرای مخصوص عبور منظم کابل‌های الکترونیکی.</p>
+                        <div class="card-footer">
+                            <div class="price-box">
+                                <span class="price-label">قیمت ویژه:</span>
+                                <span class="price-val">۱۶,۲۰۰,۰۰۰ تومان</span>
+                            </div>
+                            <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20میز%20تحریر%20سوهو%20را%20دارم" target="_blank" class="btn btn-primary btn-sm">ثبت سفارش</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="gallery-card" data-category="living">
+                    <div class="card-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&q=80&w=800" alt="میز عسلی جلو مبلی">
+                        <span class="card-badge badge badge-primary">پرفروش</span>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">اتاق نشیمن / جلو مبلی</span>
+                        <h3 class="card-title">میز جلو مبلی بیضی «نوردیک»</h3>
+                        <p class="card-desc">برگرفته از اصول طراحی آرامش‌بخش اسکاندیناوی، لبه‌های گرد ایمن برای کودکان و ساختار چوبی دو لایه جهت قرارگیری کاتالوگ.</p>
+                        <div class="card-footer">
+                            <div class="price-box">
+                                <span class="price-label">قیمت ویژه:</span>
+                                <span class="price-val">۸,۴۰۰,۰۰۰ تومان</span>
+                            </div>
+                            <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20میز%20جلو%20مبلی%20نوردیک%20را%20دارم" target="_blank" class="btn btn-primary btn-sm">ثبت سفارش</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CONTACT INFORMATION SECTION -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-title-wrapper">
+                <span class="section-tag">پاسخگویی سریع</span>
+                <h2 class="section-title">اطلاعات تماس مبلمان افرا</h2>
+                <p class="section-desc">جهت بازدید حضوری از شو‌روم اصلی افرا یا ثبت آنلاین سفارش‌های سفارشی، آماده شنیدن صدای گرم شما هستیم.</p>
+            </div>
+
+            <div class="contact-grid">
+
+                <!-- Card 1: Phone -->
+                <div class="contact-card">
+                    <div class="contact-icon-box" aria-hidden="true">📞</div>
+                    <h3>شماره تلفن ثابت</h3>
+                    <p class="contact-detail">۰۲۱-۸۸۸۸۸۸۸۸<br>(۱۰ خط فعال پاسخگو)</p>
+                    <a href="tel:02188888888" class="btn btn-outline">تماس تلفنی مستقیم</a>
+                </div>
+
+                <!-- Card 2: WhatsApp -->
+                <div class="contact-card">
+                    <div class="contact-icon-box" aria-hidden="true">💬</div>
+                    <h3>پشتیبانی سریع در واتساپ</h3>
+                    <p class="contact-detail">۰۹۱۲۳۴۵۶۷۸۹<br>(مشاوره و ارسال کاتالوگ)</p>
+                    <a href="https://wa.me/989123456789" target="_blank" class="btn btn-primary">ارسال پیام واتساپ</a>
+                </div>
+
+                <!-- Card 3: Email -->
+                <div class="contact-card">
+                    <div class="contact-icon-box" aria-hidden="true">✉️</div>
+                    <h3>آدرس پست الکترونیکی</h3>
+                    <p class="contact-detail">info@afrafurniture.ir<br>(واحد اداری و بازرگانی)</p>
+                    <a href="mailto:info@afrafurniture.ir" class="btn btn-outline">ارسال ایمیل رسمی</a>
+                </div>
+
+                <!-- Card 4: Address -->
+                <div class="contact-card">
+                    <div class="contact-icon-box" aria-hidden="true">📍</div>
+                    <h3>آدرس گالری (شوروم)</h3>
+                    <p class="contact-detail">تهران، خیابان شریعتی، بالاتر از میرداماد، پلاک ۷۸۰، طبقه اول شوروم افرا</p>
+                    <a href="#map" class="btn btn-outline">نمایش روی نقشه</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SOCIAL MEDIA SECTION -->
+    <section id="social" class="social-section">
+        <div class="container">
+            <h2>ما را در شبکه‌های اجتماعی دنبال کنید</h2>
+            <p>با پیوستن به صفحات مبلمان افرا از تخفیف‌های ویژه فصلی، نمونه کارهای جدید و پشت صحنه ساخت دکوراسیون باخبر شوید.</p>
+
+            <div class="social-buttons">
+                <!-- Instagram -->
+                <a href="https://instagram.com/afra_furniture" target="_blank" class="social-btn btn-instagram" aria-label="دنبال کردن در اینستاگرام">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    <span>اینستاگرام</span>
+                </a>
+
+                <!-- Telegram -->
+                <a href="https://t.me/afra_furniture" target="_blank" class="social-btn btn-telegram" aria-label="عضویت در کانال تلگرام">
+                    <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.61l-1.91 9c-.14.65-.53.81-1.08.5l-2.91-2.15-1.4 1.35c-.15.15-.28.27-.58.27l.2-2.93 5.33-4.81c.23-.2-.05-.32-.36-.12l-6.59 4.14-2.84-.89c-.61-.19-.63-.61.13-.91l11.11-4.28c.51-.19.96.11.81.74z"/></svg>
+                    <span>تلگرام</span>
+                </a>
+
+                <!-- WhatsApp -->
+                <a href="https://wa.me/989123456789" target="_blank" class="social-btn btn-whatsapp-brand" aria-label="ارتباط مستقیم در واتساپ">
+                    <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.428 1.977 13.962.951 11.33.951c-5.442 0-9.866 4.372-9.87 9.802 0 1.714.46 3.39 1.331 4.881L1.72 20.21l4.927-1.056zm12.378-5.385c-.302-.15-1.78-.868-2.054-.967-.274-.099-.474-.15-.673.15-.198.298-.773.967-.948 1.165-.175.198-.35.223-.652.074-.302-.15-1.275-.465-2.427-1.482-.897-.793-1.502-1.773-1.678-2.072-.175-.299-.019-.461.13-.61.135-.133.302-.347.452-.52.15-.174.199-.298.298-.497.1-.198.05-.371-.025-.52-.075-.149-.672-1.62-.921-2.206-.24-.58-.488-.5-.672-.51-.174-.01-.374-.012-.573-.012-.198 0-.523.074-.797.371-.274.298-1.047 1.017-1.047 2.479 0 1.462 1.074 2.874 1.223 3.072.15.199 2.113 3.2 5.12 4.478.714.304 1.272.486 1.706.623.718.227 1.372.195 1.888.118.575-.085 1.78-.717 2.029-1.411.249-.693.249-1.288.174-1.411-.074-.124-.273-.198-.574-.348z"/></svg>
+                    <span>واتساپ</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. GOOGLE MAPS SECTION -->
+    <section id="map" class="map-section">
+        <div class="container">
+            <div class="section-title-wrapper">
+                <span class="section-tag">مراجعه حضوری</span>
+                <h2 class="section-title">موقعیت گالری افرا در تهران</h2>
+                <p class="section-desc">جهت نشستن روی مبلمان و بررسی کیفیت ساخت و متریال از نزدیک، منتظر تشریف‌فرمایی شما هستیم.</p>
+            </div>
+
+            <div class="map-box">
+                <!-- Elegant Map visual placeholder (Interactive and accurate fallback) -->
+                <div class="map-canvas-placeholder" aria-label="نقشه موقعیت گالری مبل افرا">
+                    <div class="map-mockup-bg"></div>
+
+                    <!-- Styled Route Overlay Paths (Minimal SVG representation of Shariati/Mirdamad intersect) -->
+                    <svg class="map-mockup-roads" width="100%" height="100%" viewBox="0 0 800 380" fill="none" preserveAspectRatio="none">
+                        <!-- Shariati Street -->
+                        <path d="M400 0 L400 380" stroke="#FFFFFF" stroke-width="48" stroke-linecap="square"/>
+                        <path d="M400 0 L400 380" stroke="#E3E4E6" stroke-width="40" stroke-linecap="square"/>
+                        <!-- Mirdamad Blvd -->
+                        <path d="M0 200 L800 200" stroke="#FFFFFF" stroke-width="40" stroke-linecap="square"/>
+                        <path d="M0 200 L800 200" stroke="#E3E4E6" stroke-width="32" stroke-linecap="square"/>
+                        <!-- Navigation line path -->
+                        <path d="M400 350 L400 200 L250 200" stroke="var(--color-primary)" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+                    </svg>
+
+                    <!-- Target map pin -->
+                    <div class="map-pin">
+                        <div class="map-pin-circle">🪵</div>
+                        <div class="map-pin-shadow"></div>
+                    </div>
+
+                    <!-- Float Detail HUD -->
+                    <div class="map-info-popup">
+                        <h4>واحد شوروم مبلمان افرا</h4>
+                        <p>شریعتی، بالاتر از میرداماد، پلاک ۷۸۰</p>
+                        <a href="https://maps.google.com/?q=Tehran,Shariati+St" target="_blank" class="btn btn-primary btn-block" style="font-size: 0.75rem; padding: 6px;">مسیریابی با گوگل مپ</a>
+                    </div>
+                </div>
+
+                <!-- Footer details of Map card -->
+                <div class="map-footer-cta">
+                    <span class="map-address-text">📌 نشانی دقیق: تهران، خیابان شریعتی، بالاتر از تقاطع میرداماد، جنب بانک ملی، پلاک ۷۸۰، طبقه اول</span>
+                    <a href="https://maps.google.com/?q=Tehran,Shariati+St" target="_blank" class="btn btn-outline">باز کردن نقشه در پنجره بزرگتر</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CUSTOMER REVIEWS SECTION -->
+    <section id="reviews" class="reviews-section">
+        <div class="container">
+            <div class="section-title-wrapper">
+                <span class="section-tag">رضایت صددرصدی</span>
+                <h2 class="section-title">نظرات مشتریان گالری افرا</h2>
+                <p class="section-desc">ما معتقدیم بزرگترین پشتوانه ما، لبخند رضایت مشتریان پس از چیدمان مبل‌ها در فضای خانه‌هایشان است.</p>
+            </div>
+
+            <div id="reviews-grid" class="reviews-grid">
+
+                <!-- Review 1 -->
+                <div class="review-card">
+                    <div>
+                        <div class="review-stars" aria-label="۵ ستاره کامل">★★★★★</div>
+                        <p class="review-text">«کاناپه اِما را سفارش دادم و دقیقاً سر تایمی که قول داده بودند با بسته‌بندی عالی و ضدضربه به اصفهان فرستادند. کیفیت دوخت و متریال بی‌نظیره و اصلاً بو نمیده. واقعاً ممنونم.»</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="author-avatar">س</div>
+                        <div class="author-info">
+                            <h4>سمانه زارعی</h4>
+                            <p>خریدار کاناپه اِما</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card">
+                    <div>
+                        <div class="review-stars" aria-label="۵ ستاره کامل">★★★★★</div>
+                        <p class="review-text">«طراحی ست آلبرت بسیار ظریف و مینیماله و هیچ جای دیگه‌ای نتونستم شبیهش رو با این کیفیت روکش بلوط پیدا کنم. شوروم شون هم خیلی مرتب بود و برخورد پرسنل کاملاً محترمانه بود.»</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="author-avatar">م</div>
+                        <div class="author-info">
+                            <h4>مسعود رادپور</h4>
+                            <p>خریدار ست ناهارخوری آلبرت</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card">
+                    <div>
+                        <div class="review-stars" aria-label="۵ ستاره کامل">★★★★★</div>
+                        <p class="review-text">«من برای دفتر کارم سه تا صندلی کامیلو گرفتم و مشتری‌هام مدام می‌پرسن از کجا خریدین. لبه‌های گرد و پایه‌های باکیفیتی داره. مبل افرا واقعاً لایق بهترین‌هاست.»</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="author-avatar">ا</div>
+                        <div class="author-info">
+                            <h4>امیررضا علوی</h4>
+                            <p>خریدار مبل کامیلو</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. ADD REVIEW FORM SECTION -->
+    <section class="add-review-section">
+        <div class="container">
+            <div class="section-title-wrapper">
+                <span class="section-tag">انتقادات و پیشنهادات</span>
+                <h2 class="section-title">ثبت نظر و امتیاز شما</h2>
+                <p class="section-desc">تجربه خود را از خرید مبلمان افرا با دیگران به اشتراک بگذارید. نظرات شما به بهبود کیفیت ما کمک شایانی خواهد کرد.</p>
+            </div>
+
+            <div class="form-wrapper">
+                <form id="review-form" novalidate>
+                    <!-- Name Field -->
+                    <div class="form-group">
+                        <label class="form-label" for="review-name">نام و نام خانوادگی <span>*</span></label>
+                        <input type="text" id="review-name" class="form-control" placeholder="مثال: مریم کریمی" required>
+                        <span class="error-message" id="name-error-msg">لطفاً نام خود را وارد کنید (حداقل ۳ کاراکتر).</span>
+                    </div>
+
+                    <!-- Phone Field -->
+                    <div class="form-group">
+                        <label class="form-label" for="review-phone">شماره تماس <span>*</span></label>
+                        <input type="tel" id="review-phone" class="form-control" placeholder="مثال: ۰۹۱۲۳۴۵۶۷۸۹" required>
+                        <span class="error-message" id="phone-error-msg">شماره همراه وارد شده نامعتبر است. نمونه صحیح: ۰۹۱۲۳۴۵۶۷۸۹</span>
+                    </div>
+
+                    <!-- Star Rating Interactive Selector -->
+                    <div class="form-group">
+                        <label class="form-label">امتیاز شما به مبلمان افرا</label>
+                        <div class="rating-selector" role="radiogroup" aria-label="امتیازدهی به گالری مبل افرا">
+                            <input type="radio" id="star5" name="stars" value="5" class="rating-star-input" checked>
+                            <label for="star5" class="rating-star-label" title="۵ ستاره">★</label>
+
+                            <input type="radio" id="star4" name="stars" value="4" class="rating-star-input">
+                            <label for="star4" class="rating-star-label" title="۴ ستاره">★</label>
+
+                            <input type="radio" id="star3" name="stars" value="3" class="rating-star-input">
+                            <label for="star3" class="rating-star-label" title="۳ ستاره">★</label>
+
+                            <input type="radio" id="star2" name="stars" value="2" class="rating-star-input">
+                            <label for="star2" class="rating-star-label" title="۲ ستاره">★</label>
+
+                            <input type="radio" id="star1" name="stars" value="1" class="rating-star-input">
+                            <label for="star1" class="rating-star-label" title="۱ ستاره">★</label>
+                        </div>
+                    </div>
+
+                    <!-- Review Field -->
+                    <div class="form-group">
+                        <label class="form-label" for="review-text-area">نظر شما <span>*</span></label>
+                        <textarea id="review-text-area" class="form-control" placeholder="لطفاً نظر خود را درباره کیفیت مبلمان، خدمات فروش و نحوه تحویل بنویسید..." required></textarea>
+                        <span class="error-message" id="text-error-msg">توضیحات نظر باید حداقل ۱۰ کاراکتر باشد.</span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div style="text-align: left; margin-top: 24px;">
+                        <button type="submit" class="btn btn-primary" id="submit-review-btn">ثبت و ارسال نظر مشتری</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER SECTION -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+
+                <!-- Footer Brand -->
+                <div class="footer-brand">
+                    <div class="logo-wrapper">
+                        <div class="logo-box" aria-hidden="true">木</div>
+                        <div class="logo-text">
+                            <h1>مبلمان افرا</h1>
+                            <p>طراحی مدرن و ماندگار برای خانه شما</p>
+                        </div>
+                    </div>
+                    <p class="footer-brand-desc">ما در گالری مبلمان افرا از سال ۱۳۹۰ در تلاشیم تا با تولید زیباترین و بادوام‌ترین محصولات با تکیه بر استانداردهای اصیل دیزاین، گرما و زیبایی را به منازل ایرانی هدیه دهیم.</p>
+                </div>
+
+                <!-- Footer Quick Links -->
+                <div>
+                    <h3 class="footer-title">بخش‌های وب‌سایت</h3>
+                    <ul class="footer-links">
+                        <li><a href="#gallery">گالری و کاتالوگ</a></li>
+                        <li><a href="#contact">اطلاعات تماس</a></li>
+                        <li><a href="#map">آدرس و شوروم حضوری</a></li>
+                        <li><a href="#reviews">نظرات مشتریان وفادار</a></li>
+                    </ul>
+                </div>
+
+                <!-- Footer Hours -->
+                <div>
+                    <h3 class="footer-title">ساعات کاری گالری</h3>
+                    <ul class="footer-links">
+                        <li style="color: rgba(255, 255, 255, 0.7); font-size: 0.85rem; margin-bottom: 8px;">شنبه تا پنجشنبه:<br><strong style="color: #FFFFFF;">۹:۰۰ صبح الی ۹:۳۰ شب</strong></li>
+                        <li style="color: rgba(255, 255, 255, 0.7); font-size: 0.85rem;">جمعه‌ها و ایام تعطیل:<br><strong style="color: #FFFFFF;">۴:۰۰ بعد از ظهر الی ۹:۰۰ شب</strong></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <span class="copyright-text">© ۱۴۰۳ گالری مبلمان افرا. تمامی حقوق مادی و معنوی محفوظ است. طراحی بر اساس اطلسین دیزاین سیستم.</span>
+
+                <div class="footer-social-icons">
+                    <!-- Instagram -->
+                    <a href="https://instagram.com/afra_furniture" target="_blank" class="footer-social-icon" aria-label="اینستاگرام مبل افرا">📸</a>
+                    <!-- Telegram -->
+                    <a href="https://t.me/afra_furniture" target="_blank" class="footer-social-icon" aria-label="تلگرام مبل افرا">✈️</a>
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/989123456789" target="_blank" class="footer-social-icon" aria-label="واتساپ مبل افرا">💬</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY BOTTOM BUTTONS ON MOBILE (<768px) -->
+    <div class="sticky-mobile-cta" id="mobile-sticky-cta">
+        <div style="display: flex; gap: 12px;">
+            <a href="tel:02188888888" class="btn btn-outline" style="flex: 1;">📞 تماس تلفنی</a>
+            <a href="https://wa.me/989123456789" target="_blank" class="btn btn-primary" style="flex: 1.5;">💬 سفارش در واتساپ</a>
+        </div>
+    </div>
+
+    <!-- TOAST / NOTIFICATION FLAG FOR FORM SUCCESS -->
+    <div id="success-notification" class="notification-flag" role="alert" aria-live="polite">
+        <div class="notification-icon">✓</div>
+        <div class="notification-body">
+            <h4 class="notification-title">نظر شما با موفقیت ثبت شد</h4>
+            <p class="notification-desc" id="success-notification-text">از ثبت دیدگاه ارزشمندتان سپاسگزاریم. دیدگاه شما بلافاصله به بخش نظرات افزوده شد.</p>
+        </div>
+        <button class="notification-close" id="notification-close-btn" aria-label="بستن اعلان">×</button>
+    </div>
+
+    <!-- UX UX INTERACTIVE JAVASCRIPT -->
+    <script>
+        // 1. STICKY HEADER INTERACTION
+        const header = document.getElementById('app-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 2. MOBILE DRAWER NAVIGATION CODE
+        const drawerToggle = document.getElementById('drawer-toggle');
+        const drawerClose = document.getElementById('drawer-close');
+        const drawerOverlay = document.getElementById('drawer-overlay');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const drawerLinks = document.querySelectorAll('.drawer-link');
+
+        function openDrawer() {
+            drawerOverlay.classList.add('active');
+            mobileDrawer.classList.add('active');
+            mobileDrawer.setAttribute('aria-hidden', 'false');
+            drawerToggle.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeDrawer() {
+            drawerOverlay.classList.remove('active');
+            mobileDrawer.classList.remove('active');
+            mobileDrawer.setAttribute('aria-hidden', 'true');
+            drawerToggle.setAttribute('aria-expanded', 'false');
+        }
+
+        drawerToggle.addEventListener('click', openDrawer);
+        drawerClose.addEventListener('click', closeDrawer);
+        drawerOverlay.addEventListener('click', closeDrawer);
+        drawerLinks.forEach(link => {
+            link.addEventListener('click', closeDrawer);
+        });
+
+        // 3. GALLERY INTERACTIVE FILTER TABS
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const galleryCards = document.querySelectorAll('.gallery-card');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all tabs
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.setAttribute('aria-selected', 'false');
+                });
+
+                // Add active class to clicked tab
+                button.classList.add('active');
+                button.setAttribute('aria-selected', 'true');
+
+                const filterValue = button.getAttribute('data-filter');
+
+                galleryCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (filterValue === 'all' || cardCategory === filterValue) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 4. ADD REVIEW FORM INTERACTIVITY, VALIDATION & SUCCESS POPUP
+        const reviewForm = document.getElementById('review-form');
+        const successNotification = document.getElementById('success-notification');
+        const notificationCloseBtn = document.getElementById('notification-close-btn');
+        const reviewsGrid = document.getElementById('reviews-grid');
+
+        // Form Validation triggers
+        function validateField(input, validationFn, errorId) {
+            const isValid = validationFn(input.value.trim());
+            const errorElement = document.getElementById(errorId);
+            if (!isValid) {
+                input.classList.add('is-invalid');
+            } else {
+                input.classList.remove('is-invalid');
+            }
+            return isValid;
+        }
+
+        const nameValidation = val => val.length >= 3;
+        const phoneValidation = val => /^09\d{9}$/.test(val);
+        const textValidation = val => val.length >= 10;
+
+        // Success notification hide
+        function hideNotification() {
+            successNotification.classList.remove('active');
+        }
+
+        notificationCloseBtn.addEventListener('click', hideNotification);
+
+        // Form Submission handler
+        reviewForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const nameInput = document.getElementById('review-name');
+            const phoneInput = document.getElementById('review-phone');
+            const textInput = document.getElementById('review-text-area');
+
+            const isNameValid = validateField(nameInput, nameValidation, 'name-error-msg');
+            const isPhoneValid = validateField(phoneInput, phoneValidation, 'phone-error-msg');
+            const isTextValid = validateField(textInput, textValidation, 'text-error-msg');
+
+            if (isNameValid && isPhoneValid && isTextValid) {
+                // Get selected rating stars
+                const ratingInput = document.querySelector('input[name="stars"]:checked');
+                const ratingValue = ratingInput ? parseInt(ratingInput.value) : 5;
+                const starsString = '★'.repeat(ratingValue) + '☆'.repeat(5 - ratingValue);
+
+                // Create a beautiful review card dynamically
+                const authorInitial = nameInput.value.trim().charAt(0);
+                const newReviewCard = document.createElement('div');
+                newReviewCard.className = 'review-card';
+                newReviewCard.style.opacity = '0';
+                newReviewCard.style.transform = 'translateY(20px)';
+                newReviewCard.style.transition = 'all 0.5s ease';
+
+                newReviewCard.innerHTML = `
+                    <div>
+                        <div class="review-stars" aria-label="${ratingValue} ستاره">${starsString}</div>
+                        <p class="review-text">«${textInput.value.trim()}»</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="author-avatar">${authorInitial}</div>
+                        <div class="author-info">
+                            <h4>${nameInput.value.trim()}</h4>
+                            <p>به تازگی ثبت شد</p>
+                        </div>
+                    </div>
+                `;
+
+                // Add to start of list
+                reviewsGrid.insertBefore(newReviewCard, reviewsGrid.firstChild);
+
+                // Trigger animations
+                setTimeout(() => {
+                    newReviewCard.style.opacity = '1';
+                    newReviewCard.style.transform = 'translateY(0)';
+                }, 50);
+
+                // Trigger notification popup
+                successNotification.classList.add('active');
+                setTimeout(hideNotification, 5000); // hide automatically after 5s
+
+                // Clear form inputs
+                reviewForm.reset();
+                // Set default stars rating back to 5
+                document.getElementById('star5').checked = true;
+
+                // Remove validation errors
+                nameInput.classList.remove('is-invalid');
+                phoneInput.classList.remove('is-invalid');
+                textInput.classList.remove('is-invalid');
+            }
+        });
+
+        // Live validation on blur
+        document.getElementById('review-name').addEventListener('blur', function() {
+            validateField(this, nameValidation, 'name-error-msg');
+        });
+        document.getElementById('review-phone').addEventListener('blur', function() {
+            validateField(this, phoneValidation, 'phone-error-msg');
+        });
+        document.getElementById('review-text-area').addEventListener('blur', function() {
+            validateField(this, textValidation, 'text-error-msg');
+        });
+
+        // Close menu/drawer on escape key
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDrawer();
+                hideNotification();
+            }
+        });
+    </script>
+</body>
+</html>
