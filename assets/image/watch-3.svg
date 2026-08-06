@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <rect width="100%" height="100%" fill="#FAFAFA"/>
+  <!-- Minimalist warm peach ambient light -->
+  <circle cx="250" cy="250" r="180" fill="url(#rose-glow)" opacity="0.3" />
+
+  <defs>
+    <radialGradient id="rose-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E29578" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rose-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD3C4"/>
+      <stop offset="40%" stop-color="#E29578"/>
+      <stop offset="70%" stop-color="#C27A60"/>
+      <stop offset="100%" stop-color="#8E533E"/>
+    </linearGradient>
+    <linearGradient id="strap-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F2EAE4"/>
+      <stop offset="50%" stop-color="#FAF5F0"/>
+      <stop offset="100%" stop-color="#EBE2DA"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#555" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Cream Luxury Strap -->
+  <g filter="url(#shadow)">
+    <rect x="215" y="40" width="70" height="420" rx="12" fill="url(#strap-grad)" />
+    <!-- Fine tonal stitching -->
+    <line x1="220" y1="40" x2="220" y2="460" stroke="#DFD5CD" stroke-width="1.2" stroke-dasharray="3,3" />
+    <line x1="280" y1="40" x2="280" y2="460" stroke="#DFD5CD" stroke-width="1.2" stroke-dasharray="3,3" />
+  </g>
+
+  <!-- Rose Gold Case -->
+  <g filter="url(#shadow)">
+    <circle cx="250" cy="250" r="115" fill="url(#rose-gold-grad)" />
+    <circle cx="250" cy="250" r="107" fill="#FFFFFF" />
+    <circle cx="250" cy="250" r="103" fill="#FAF7F5" />
+  </g>
+
+  <!-- Rose Gold Crown -->
+  <rect x="362" y="238" width="8" height="24" rx="2" fill="url(#rose-gold-grad)" filter="url(#shadow)" />
+
+  <!-- Dial Graphic -->
+  <text x="250" y="185" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="700" fill="#C27A60" letter-spacing="6" text-anchor="middle">MERIDIAN</text>
+  <text x="250" y="196" font-family="'Helvetica Neue', Arial, sans-serif" font-size="5" font-weight="600" fill="#A7A29F" letter-spacing="3" text-anchor="middle">AUTOMATIC</text>
+
+  <!-- Dial Index System -->
+  <g stroke="url(#rose-gold-grad)" stroke-width="1" stroke-linecap="round">
+    <line x1="250" y1="158" x2="250" y2="164" stroke-width="2.5" />
+    <line x1="332" y1="250" x2="338" y2="250" stroke-width="2.5" />
+    <line x1="250" y1="336" x2="250" y2="342" stroke-width="2.5" />
+    <line x1="162" y1="250" x2="168" y2="250" stroke-width="2.5" />
+
+    <!-- Circular dot indices for others -->
+    <circle cx="288" cy="169" r="2" fill="#E29578" stroke="none" />
+    <circle cx="321" cy="202" r="2" fill="#E29578" stroke="none" />
+    <circle cx="321" cy="298" r="2" fill="#E29578" stroke="none" />
+    <circle cx="288" cy="331" r="2" fill="#E29578" stroke="none" />
+    <circle cx="212" cy="331" r="2" fill="#E29578" stroke="none" />
+    <circle cx="179" cy="298" r="2" fill="#E29578" stroke="none" />
+    <circle cx="179" cy="202" r="2" fill="#E29578" stroke="none" />
+    <circle cx="212" cy="169" r="2" fill="#E29578" stroke="none" />
+  </g>
+
+  <!-- Hands -->
+  <g filter="url(#shadow)">
+    <!-- Hour hand -->
+    <line x1="250" y1="250" x2="250" y2="195" stroke="url(#rose-gold-grad)" stroke-width="3.5" stroke-linecap="round" />
+    <!-- Minute hand -->
+    <line x1="250" y1="250" x2="305" y2="250" stroke="url(#rose-gold-grad)" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+  <!-- Rose Gold Thin Second hand -->
+  <line x1="250" y1="268" x2="215" y2="285" stroke="#C27A60" stroke-width="1.2" stroke-linecap="round" />
+
+  <!-- Pin Center -->
+  <circle cx="250" cy="250" r="6" fill="url(#rose-gold-grad)" />
+  <circle cx="250" cy="250" r="1.5" fill="#FAF7F5" />
+</svg>

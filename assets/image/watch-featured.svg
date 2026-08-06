@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <!-- Luxurious gradient dark emerald environment -->
+  <defs>
+    <radialGradient id="emerald-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0F5132" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#051C11" stop-opacity="0.05"/>
+    </radialGradient>
+    <linearGradient id="gold-case" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="35%" stop-color="#FFB300"/>
+      <stop offset="70%" stop-color="#FF8F00"/>
+      <stop offset="100%" stop-color="#8F5400"/>
+    </linearGradient>
+    <linearGradient id="emerald-dial" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F5132"/>
+      <stop offset="50%" stop-color="#051C11"/>
+      <stop offset="100%" stop-color="#0A3622"/>
+    </linearGradient>
+    <linearGradient id="gold-strap" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFA000"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="15" stdDeviation="18" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#051C11"/>
+  <circle cx="250" cy="250" r="200" fill="url(#emerald-glow)" />
+
+  <!-- Oyster Gold Link Strap -->
+  <g filter="url(#shadow)">
+    <rect x="208" y="20" width="84" height="460" rx="4" fill="url(#gold-strap)" />
+    <!-- Detailed Gold Bracelet Links -->
+    <path d="M 208 60 L 292 60 M 208 100 L 292 100 M 208 140 L 292 140 M 208 180 L 292 180 M 208 320 L 292 320 M 208 360 L 292 360 M 208 400 L 292 400 M 208 440 L 292 440" stroke="#B26A00" stroke-width="2" />
+    <rect x="236" y="20" width="28" height="460" fill="url(#gold-case)" />
+  </g>
+
+  <!-- Heavy 18k Fluted Gold Case -->
+  <g filter="url(#shadow)">
+    <circle cx="250" cy="250" r="135" fill="url(#gold-case)" />
+    <!-- Fluted details on bezel -->
+    <path d="M250 115 L250 120 M317 132 L314 136 M367 183 L363 186 M385 250 L380 250 M367 317 L363 314 M317 367 L314 363 M250 385 L250 380 M183 367 L186 363 M133 317 L137 314 M115 250 L120 250 M133 183 L137 186 M183 132 L186 136" stroke="#5D3A00" stroke-width="2.5" />
+    <circle cx="250" cy="250" r="118" fill="url(#emerald-dial)" />
+    <circle cx="250" cy="250" r="114" fill="none" stroke="url(#gold-case)" stroke-width="1" opacity="0.6" />
+  </g>
+
+  <!-- Crown / Rolex Style -->
+  <rect x="382" y="235" width="12" height="30" rx="3" fill="url(#gold-case)" filter="url(#shadow)" />
+  <circle cx="390" cy="250" r="2.5" fill="#5D3A00" />
+
+  <!-- Dial Textures -->
+  <text x="250" y="172" font-family="'Georgia', serif" font-size="12" font-weight="900" fill="#FFD54F" letter-spacing="4" text-anchor="middle">SUBMARINER</text>
+  <text x="250" y="184" font-family="'Helvetica Neue', Arial" font-size="5" font-weight="600" fill="#FFB300" letter-spacing="2" text-anchor="middle">OFFICIALLY CERTIFIED</text>
+
+  <!-- Majestic Gold Roman Indices -->
+  <g fill="url(#gold-case)" font-family="'Times New Roman', Georgia, serif" font-size="16" font-weight="bold" text-anchor="middle">
+    <text x="250" y="152">XII</text>
+    <text x="338" y="255" text-anchor="end">III</text>
+    <text x="250" y="348">VI</text>
+    <text x="162" y="255" text-anchor="start">IX</text>
+  </g>
+
+  <g stroke="url(#gold-case)" stroke-width="1.5">
+    <line x1="292" y1="168" x2="295" y2="173" />
+    <line x1="325" y1="202" x2="320" y2="205" />
+    <line x1="325" y1="298" x2="320" y2="295" />
+    <line x1="292" y1="332" x2="295" y2="327" />
+    <line x1="208" y1="332" x2="205" y2="327" />
+    <line x1="175" y1="298" x2="180" y2="295" />
+    <line x1="175" y1="202" x2="180" y2="205" />
+    <line x1="208" y1="168" x2="205" y2="173" />
+  </g>
+
+  <!-- Heavy Gold Hands -->
+  <g filter="url(#shadow)">
+    <!-- Hour Hand (with Mercedes star circle detail) -->
+    <line x1="250" y1="250" x2="250" y2="200" stroke="url(#gold-case)" stroke-width="5" stroke-linecap="round" />
+    <circle cx="250" cy="212" r="6" fill="url(#gold-case)" />
+
+    <!-- Minute Hand -->
+    <line x1="250" y1="250" x2="318" y2="250" stroke="url(#gold-case)" stroke-width="3" stroke-linecap="round" />
+  </g>
+  <!-- Thin Gold Second hand -->
+  <line x1="250" y1="270" x2="210" y2="290" stroke="#FFE082" stroke-width="1.2" stroke-linecap="round" />
+
+  <!-- Center Pin -->
+  <circle cx="250" cy="250" r="8" fill="url(#gold-case)" />
+  <circle cx="250" cy="250" r="3" fill="#051C11" />
+</svg>
