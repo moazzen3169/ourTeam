@@ -1,0 +1,15 @@
+@font-face {
+  font-family: 'vazir';
+  font-style: normal;
+  font-weight: 500;
+  src: url('/assets/fonts/Vazirmatn-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'vazir';
+  font-style: normal;
+  font-weight: 900;
+  src: url('/assets/fonts/Vazirmatn-Bold.woff2') format('woff2');
+  font-display: swap;
+}

@@ -1,27 +1,29 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>گالری مبل افرا | مبلمان لوکس و مدرن به سبک مینیمال</title>
-    
-    <!-- Meta tags for SEO -->
-    <meta name="description" content="فروشگاه مبلمان افرا ارائه‌دهنده لوکس‌ترین مبلمان منزل، اتاق خواب، ناهارخوری و صندلی‌های اداری با طراحی مدرن و مینیمال بر اساس استانداردهای راحتی روز دنیا.">
-    <meta name="keywords" content="مبلمان, مبل لوکس, مبل راحتی, مبل مینیمال, دکوراسیون داخلی, خرید مبل, صندلی اداری, مبل افرا">
-    <meta name="author" content="مبلمان افرا">
 
-    <!-- Vazirmatn Google Font for premium Persian typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Meta tags for SEO -->
+    <meta name="description"
+        content="فروشگاه مبلمان افرا ارائه‌دهنده لوکس‌ترین مبلمان منزل، اتاق خواب، ناهارخوری و صندلی‌های اداری با طراحی مدرن و مینیمال بر اساس استانداردهای راحتی روز دنیا.">
+    <meta name="keywords"
+        content="مبلمان, مبل لوکس, مبل راحتی, مبل مینیمال, دکوراسیون داخلی, خرید مبل, صندلی اداری, مبل افرا">
+    <meta name="author" content="مبلمان افرا">
+    <link rel="stylesheet" href="/assets/css/style.css">
+
 
     <style>
         /* CSS RESET & GENERAL STYLES */
-        *, *::before, *::after {
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+            font-family: vazir;
         }
 
         :root {
@@ -30,24 +32,36 @@
             --color-primary-hover: #5A3E35;
             --color-primary-active: #4E342E;
             --color-primary-subtle: #F5ECE9;
-            --color-text-high: #172B4D;      /* N800 Slate */
-            --color-text-medium: #5E6C84;    /* N500 Grey */
-            --color-text-light: #8993A4;     /* N300 Grey */
-            --color-border: #DFE1E6;         /* N30 Border */
+            --color-text-high: #172B4D;
+            /* N800 Slate */
+            --color-text-medium: #5E6C84;
+            /* N500 Grey */
+            --color-text-light: #8993A4;
+            /* N300 Grey */
+            --color-border: #DFE1E6;
+            /* N30 Border */
             --color-border-focus: #6D4C41;
-            --color-bg-app: #FAFBFC;         /* N10 Off-white */
+            --color-bg-app: #FAFBFC;
+            /* N10 Off-white */
             --color-bg-card: #FFFFFF;
-            --color-bg-hover: #F4F5F7;       /* N20 Light Grey */
-            --color-success: #00875A;        /* G400 Green */
-            --color-success-subtle: #E3FCEF; /* G50 Light Green */
-            --color-danger: #DE350B;         /* R400 Red */
-            --color-danger-subtle: #FFEBE6;  /* R50 Light Red */
-            
+            --color-bg-hover: #F4F5F7;
+            /* N20 Light Grey */
+            --color-success: #00875A;
+            /* G400 Green */
+            --color-success-subtle: #E3FCEF;
+            /* G50 Light Green */
+            --color-danger: #DE350B;
+            /* R400 Red */
+            --color-danger-subtle: #FFEBE6;
+            /* R50 Light Red */
+
             /* Border radius tokens matching ADS */
             --radius-small: 3px;
-            --radius-medium: 4px;            /* Standard ADS Button */
-            --radius-large: 8px;             /* Standard ADS Card */
-            
+            --radius-medium: 4px;
+            /* Standard ADS Button */
+            --radius-large: 8px;
+            /* Standard ADS Card */
+
             /* Shadows (flat, subtle, editorial) */
             --shadow-card: 0 1px 3px rgba(9, 30, 66, 0.12), 0 1px 2px rgba(9, 30, 66, 0.08);
             --shadow-active: 0 4px 8px -2px rgba(9, 30, 66, 0.2), 0 0 1px rgba(9, 30, 66, 0.25);
@@ -88,7 +102,10 @@
             display: block;
         }
 
-        button, input, textarea, select {
+        button,
+        input,
+        textarea,
+        select {
             font-size: 1rem;
             color: inherit;
         }
@@ -147,6 +164,7 @@
             .section-title {
                 font-size: 1.5rem;
             }
+
             .section-desc {
                 font-size: 0.875rem;
             }
@@ -446,9 +464,11 @@
             nav.desktop-nav {
                 display: none;
             }
+
             .header-actions .btn-consultation {
                 display: none;
             }
+
             .menu-toggle-btn {
                 display: block;
             }
@@ -868,8 +888,15 @@
         }
 
         @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
         }
 
         .map-footer-cta {
@@ -890,12 +917,14 @@
             .map-canvas-placeholder {
                 height: 280px;
             }
+
             .map-info-popup {
                 bottom: 12px;
                 right: 12px;
                 left: 12px;
                 max-width: none;
             }
+
             .map-footer-cta {
                 flex-direction: column;
                 align-items: stretch;
@@ -935,7 +964,8 @@
         .review-stars {
             display: flex;
             gap: 4px;
-            color: #FFAB00; /* Star yellow */
+            color: #FFAB00;
+            /* Star yellow */
             font-size: 0.9rem;
             margin-bottom: 12px;
         }
@@ -1085,8 +1115,8 @@
         }
 
         .rating-star-label:hover,
-        .rating-star-label:hover ~ .rating-star-label,
-        .rating-star-input:checked ~ .rating-star-label {
+        .rating-star-label:hover~.rating-star-label,
+        .rating-star-input:checked~.rating-star-label {
             color: #FFAB00;
         }
 
@@ -1103,7 +1133,7 @@
             background-color: var(--color-danger-subtle);
         }
 
-        .form-control.is-invalid + .error-message {
+        .form-control.is-invalid+.error-message {
             display: block;
         }
 
@@ -1216,6 +1246,7 @@
                 grid-template-columns: 1fr;
                 gap: 30px;
             }
+
             .footer-bottom {
                 flex-direction: column;
                 text-align: center;
@@ -1295,7 +1326,7 @@
             border-top: 1px solid var(--color-border);
             padding: 12px 16px;
             z-index: 150;
-            box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
             display: none;
         }
 
@@ -1303,12 +1334,15 @@
             .sticky-mobile-cta {
                 display: block;
             }
+
             body {
-                padding-bottom: 70px; /* offset for sticky bottom CTA */
+                padding-bottom: 70px;
+                /* offset for sticky bottom CTA */
             }
         }
     </style>
 </head>
+
 <body>
 
     <!-- 1. HEADER SECTION -->
@@ -1336,9 +1370,10 @@
                 <!-- Left: Action button and mobile trigger -->
                 <div class="header-actions">
                     <a href="#contact" class="btn btn-primary btn-consultation">مشاوره رایگان خرید</a>
-                    <button id="drawer-toggle" class="menu-toggle-btn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobile-drawer">
+                    <button id="drawer-toggle" class="menu-toggle-btn" aria-label="باز کردن منو" aria-expanded="false"
+                        aria-controls="mobile-drawer">
                         <svg viewBox="0 0 24 24">
-                            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
                         </svg>
                     </button>
                 </div>
@@ -1348,7 +1383,8 @@
 
     <!-- MOBILE MENU DRAWER -->
     <div id="drawer-overlay" class="drawer-overlay" role="presentation"></div>
-    <div id="mobile-drawer" class="drawer-container" role="dialog" aria-modal="true" aria-hidden="true" aria-label="منوی موبایل">
+    <div id="mobile-drawer" class="drawer-container" role="dialog" aria-modal="true" aria-hidden="true"
+        aria-label="منوی موبایل">
         <div>
             <div class="drawer-header">
                 <div class="logo-wrapper">
@@ -1359,7 +1395,8 @@
                 </div>
                 <button id="drawer-close" class="drawer-close-btn" aria-label="بستن منو">
                     <svg viewBox="0 0 24 24">
-                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                        <path
+                            d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
                     </svg>
                 </button>
             </div>
@@ -1383,37 +1420,46 @@
             <div class="section-title-wrapper">
                 <span class="section-tag">کلکسیون فصل جدید</span>
                 <h2 class="section-title">گالری و ویترین مبلمان مدرن افرا</h2>
-                <p class="section-desc">مجموعه‌ای برگزیده از محبوب‌ترین و باکیفیت‌ترین مبل‌ها، صندلی‌ها و میزهای ناهارخوری با بهره‌گیری از چوب راش گرجستان و پارچه‌های ضدلک وارداتی.</p>
+                <p class="section-desc">مجموعه‌ای برگزیده از محبوب‌ترین و باکیفیت‌ترین مبل‌ها، صندلی‌ها و میزهای
+                    ناهارخوری با بهره‌گیری از چوب راش گرجستان و پارچه‌های ضدلک وارداتی.</p>
             </div>
 
             <!-- Tabs Navigation -->
             <div class="tabs-container" role="tablist" aria-label="دسته‌بندی‌های گالری">
-                <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="gallery-grid" data-filter="all">همه محصولات</button>
-                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-grid" data-filter="living">اتاق نشیمن</button>
-                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-grid" data-filter="bedroom">اتاق خواب</button>
-                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-grid" data-filter="dining">ناهارخوری</button>
-                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-grid" data-filter="office">کار و اداری</button>
+                <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="gallery-grid"
+                    data-filter="all">همه محصولات</button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-grid"
+                    data-filter="living">اتاق نشیمن</button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-grid"
+                    data-filter="bedroom">اتاق خواب</button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-grid"
+                    data-filter="dining">ناهارخوری</button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-grid"
+                    data-filter="office">کار و اداری</button>
             </div>
 
             <!-- Cards Grid -->
             <div id="gallery-grid" class="gallery-grid">
-                
+
                 <!-- Card 1 -->
                 <div class="gallery-card" data-category="living">
                     <div class="card-image-wrapper">
-                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=800" alt="مبل سه نفره مینیمال اِما">
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=800"
+                            alt="مبل سه نفره مینیمال اِما">
                         <span class="card-badge badge badge-success">آماده تحویل</span>
                     </div>
                     <div class="card-content">
                         <span class="card-category">اتاق نشیمن / راحتی</span>
                         <h3 class="card-title">کاناپه سه نفره مدل «اِما»</h3>
-                        <p class="card-desc">طراحی مدرن با پایه‌های راش گرجستانی و تشک‌های دوبل با فوم سرد قالب‌گیری شده که راحتی فوق‌العاده‌ای را به ارمغان می‌آورد.</p>
+                        <p class="card-desc">طراحی مدرن با پایه‌های راش گرجستانی و تشک‌های دوبل با فوم سرد قالب‌گیری شده
+                            که راحتی فوق‌العاده‌ای را به ارمغان می‌آورد.</p>
                         <div class="card-footer">
                             <div class="price-box">
                                 <span class="price-label">قیمت ویژه:</span>
                                 <span class="price-val">۳۴,۵۰۰,۰۰۰ تومان</span>
                             </div>
-                            <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20کاناپه%20مدل%20اما%20را%20دارم" target="_blank" class="btn btn-primary btn-sm">ثبت سفارش</a>
+                            <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20کاناپه%20مدل%20اما%20را%20دارم"
+                                target="_blank" class="btn btn-primary btn-sm">ثبت سفارش</a>
                         </div>
                     </div>
                 </div>
@@ -1421,19 +1467,22 @@
                 <!-- Card 2 -->
                 <div class="gallery-card" data-category="living">
                     <div class="card-image-wrapper">
-                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80&w=800" alt="صندلی تک نفره دانیال">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80&w=800"
+                            alt="صندلی تک نفره دانیال">
                         <span class="card-badge badge badge-primary">پرفروش</span>
                     </div>
                     <div class="card-content">
                         <span class="card-category">اتاق نشیمن / صندلی تکی</span>
                         <h3 class="card-title">مبل تک‌نفره فانتزی مدل «کامیلو»</h3>
-                        <p class="card-desc">یک اثر هنری بی‌پیرایه و مینیمال برای دکور گوشه خانه، تلفیق فلز کروم مشکی مات با پارچه تدی ترک ضد حساسیت.</p>
+                        <p class="card-desc">یک اثر هنری بی‌پیرایه و مینیمال برای دکور گوشه خانه، تلفیق فلز کروم مشکی
+                            مات با پارچه تدی ترک ضد حساسیت.</p>
                         <div class="card-footer">
                             <div class="price-box">
                                 <span class="price-label">قیمت ویژه:</span>
                                 <span class="price-val">۱۲,۸۰۰,۰۰۰ تومان</span>
                             </div>
-                            <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20مبل%20تک%20نفره%20کامیلو%20را%20دارم" target="_blank" class="btn btn-primary btn-sm">ثبت سفارش</a>
+                            <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20مبل%20تک%20نفره%20کامیلو%20را%20دارم"
+                                target="_blank" class="btn btn-primary btn-sm">ثبت سفارش</a>
                         </div>
                     </div>
                 </div>
@@ -1441,19 +1490,22 @@
                 <!-- Card 3 -->
                 <div class="gallery-card" data-category="bedroom">
                     <div class="card-image-wrapper">
-                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&q=80&w=800" alt="تخت خواب دو نفره فلورانس">
+                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&q=80&w=800"
+                            alt="تخت خواب دو نفره فلورانس">
                         <span class="card-badge badge badge-neutral">سفارشی</span>
                     </div>
                     <div class="card-content">
                         <span class="card-category">اتاق خواب / تخت خواب</span>
                         <h3 class="card-title">تخت‌خواب دو نفره «فلورانس»</h3>
-                        <p class="card-desc">تاج تخت لمسه‌دوزی شده با فوم هوشمند ارتوپدیک و اسکلت فلزی ضد صدا که آرامش کامل شب‌های شما را تامین می‌کند.</p>
+                        <p class="card-desc">تاج تخت لمسه‌دوزی شده با فوم هوشمند ارتوپدیک و اسکلت فلزی ضد صدا که آرامش
+                            کامل شب‌های شما را تامین می‌کند.</p>
                         <div class="card-footer">
                             <div class="price-box">
                                 <span class="price-label">قیمت ویژه:</span>
                                 <span class="price-val">۴۲,۰۰۰,۰۰۰ تومان</span>
                             </div>
-                            <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20تخت%20خواب%20دو%20نفره%20فلورانس%20را%20دارم" target="_blank" class="btn btn-primary btn-sm">ثبت سفارش</a>
+                            <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20تخت%20خواب%20دو%20نفره%20فلورانس%20را%20دارم"
+                                target="_blank" class="btn btn-primary btn-sm">ثبت سفارش</a>
                         </div>
                     </div>
                 </div>
@@ -1461,19 +1513,22 @@
                 <!-- Card 4 -->
                 <div class="gallery-card" data-category="dining">
                     <div class="card-image-wrapper">
-                        <img src="https://images.unsplash.com/photo-1581428982868-e410dd047a90?auto=format&fit=crop&q=80&w=800" alt="میز ناهارخوری ۴ نفره چوب گردو">
+                        <img src="https://images.unsplash.com/photo-1581428982868-e410dd047a90?auto=format&fit=crop&q=80&w=800"
+                            alt="میز ناهارخوری ۴ نفره چوب گردو">
                         <span class="card-badge badge badge-success">موجود</span>
                     </div>
                     <div class="card-content">
                         <span class="card-category">ناهارخوری / میز و صندلی</span>
                         <h3 class="card-title">ست ناهارخوری ۴ نفره «آلبرت»</h3>
-                        <p class="card-desc">میز گرد با روکش تمام بلوط طبیعی و صندلی‌های ارگونومیک با نشیمن بسیار نرم و دوام عالی در مقابل ضربه و رطوبت.</p>
+                        <p class="card-desc">میز گرد با روکش تمام بلوط طبیعی و صندلی‌های ارگونومیک با نشیمن بسیار نرم و
+                            دوام عالی در مقابل ضربه و رطوبت.</p>
                         <div class="card-footer">
                             <div class="price-box">
                                 <span class="price-label">قیمت ویژه:</span>
                                 <span class="price-val">۲۸,۹۰۰,۰۰۰ تومان</span>
                             </div>
-                            <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20ست%20ناهارخوری%20البرت%20را%20دارم" target="_blank" class="btn btn-primary btn-sm">ثبت سفارش</a>
+                            <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20ست%20ناهارخوری%20البرت%20را%20دارم"
+                                target="_blank" class="btn btn-primary btn-sm">ثبت سفارش</a>
                         </div>
                     </div>
                 </div>
@@ -1481,19 +1536,22 @@
                 <!-- Card 5 -->
                 <div class="gallery-card" data-category="office">
                     <div class="card-image-wrapper">
-                        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&q=80&w=800" alt="میز کار و تحریر مینیمال هانتر">
+                        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&q=80&w=800"
+                            alt="میز کار و تحریر مینیمال هانتر">
                         <span class="card-badge badge badge-neutral">سفارشی</span>
                     </div>
                     <div class="card-content">
                         <span class="card-category">کار و اداری / میز تحریر</span>
                         <h3 class="card-title">میز تحریر مینیمال مدل «سوهو»</h3>
-                        <p class="card-desc">انتخاب ایده‌آل کارمندان دورکار و فریلنسرها. دارای کشوهای مگنتی مخفی و مجرای مخصوص عبور منظم کابل‌های الکترونیکی.</p>
+                        <p class="card-desc">انتخاب ایده‌آل کارمندان دورکار و فریلنسرها. دارای کشوهای مگنتی مخفی و مجرای
+                            مخصوص عبور منظم کابل‌های الکترونیکی.</p>
                         <div class="card-footer">
                             <div class="price-box">
                                 <span class="price-label">قیمت ویژه:</span>
                                 <span class="price-val">۱۶,۲۰۰,۰۰۰ تومان</span>
                             </div>
-                            <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20میز%20تحریر%20سوهو%20را%20دارم" target="_blank" class="btn btn-primary btn-sm">ثبت سفارش</a>
+                            <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20میز%20تحریر%20سوهو%20را%20دارم"
+                                target="_blank" class="btn btn-primary btn-sm">ثبت سفارش</a>
                         </div>
                     </div>
                 </div>
@@ -1501,19 +1559,22 @@
                 <!-- Card 6 -->
                 <div class="gallery-card" data-category="living">
                     <div class="card-image-wrapper">
-                        <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&q=80&w=800" alt="میز عسلی جلو مبلی">
+                        <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&q=80&w=800"
+                            alt="میز عسلی جلو مبلی">
                         <span class="card-badge badge badge-primary">پرفروش</span>
                     </div>
                     <div class="card-content">
                         <span class="card-category">اتاق نشیمن / جلو مبلی</span>
                         <h3 class="card-title">میز جلو مبلی بیضی «نوردیک»</h3>
-                        <p class="card-desc">برگرفته از اصول طراحی آرامش‌بخش اسکاندیناوی، لبه‌های گرد ایمن برای کودکان و ساختار چوبی دو لایه جهت قرارگیری کاتالوگ.</p>
+                        <p class="card-desc">برگرفته از اصول طراحی آرامش‌بخش اسکاندیناوی، لبه‌های گرد ایمن برای کودکان و
+                            ساختار چوبی دو لایه جهت قرارگیری کاتالوگ.</p>
                         <div class="card-footer">
                             <div class="price-box">
                                 <span class="price-label">قیمت ویژه:</span>
                                 <span class="price-val">۸,۴۰۰,۰۰۰ تومان</span>
                             </div>
-                            <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20میز%20جلو%20مبلی%20نوردیک%20را%20دارم" target="_blank" class="btn btn-primary btn-sm">ثبت سفارش</a>
+                            <a href="https://wa.me/989123456789?text=سلام%20قصد%20سفارش%20میز%20جلو%20مبلی%20نوردیک%20را%20دارم"
+                                target="_blank" class="btn btn-primary btn-sm">ثبت سفارش</a>
                         </div>
                     </div>
                 </div>
@@ -1528,11 +1589,12 @@
             <div class="section-title-wrapper">
                 <span class="section-tag">پاسخگویی سریع</span>
                 <h2 class="section-title">اطلاعات تماس مبلمان افرا</h2>
-                <p class="section-desc">جهت بازدید حضوری از شو‌روم اصلی افرا یا ثبت آنلاین سفارش‌های سفارشی، آماده شنیدن صدای گرم شما هستیم.</p>
+                <p class="section-desc">جهت بازدید حضوری از شو‌روم اصلی افرا یا ثبت آنلاین سفارش‌های سفارشی، آماده شنیدن
+                    صدای گرم شما هستیم.</p>
             </div>
 
             <div class="contact-grid">
-                
+
                 <!-- Card 1: Phone -->
                 <div class="contact-card">
                     <div class="contact-icon-box" aria-hidden="true">📞</div>
@@ -1561,7 +1623,8 @@
                 <div class="contact-card">
                     <div class="contact-icon-box" aria-hidden="true">📍</div>
                     <h3>آدرس گالری (شوروم)</h3>
-                    <p class="contact-detail">تهران، خیابان شریعتی، بالاتر از میرداماد، پلاک ۷۸۰، طبقه اول شوروم افرا</p>
+                    <p class="contact-detail">تهران، خیابان شریعتی، بالاتر از میرداماد، پلاک ۷۸۰، طبقه اول شوروم افرا
+                    </p>
                     <a href="#map" class="btn btn-outline">نمایش روی نقشه</a>
                 </div>
 
@@ -1573,24 +1636,37 @@
     <section id="social" class="social-section">
         <div class="container">
             <h2>ما را در شبکه‌های اجتماعی دنبال کنید</h2>
-            <p>با پیوستن به صفحات مبلمان افرا از تخفیف‌های ویژه فصلی، نمونه کارهای جدید و پشت صحنه ساخت دکوراسیون باخبر شوید.</p>
-            
+            <p>با پیوستن به صفحات مبلمان افرا از تخفیف‌های ویژه فصلی، نمونه کارهای جدید و پشت صحنه ساخت دکوراسیون باخبر
+                شوید.</p>
+
             <div class="social-buttons">
                 <!-- Instagram -->
-                <a href="https://instagram.com/afra_furniture" target="_blank" class="social-btn btn-instagram" aria-label="دنبال کردن در اینستاگرام">
-                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                <a href="https://instagram.com/afra_furniture" target="_blank" class="social-btn btn-instagram"
+                    aria-label="دنبال کردن در اینستاگرام">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                    </svg>
                     <span>اینستاگرام</span>
                 </a>
 
                 <!-- Telegram -->
-                <a href="https://t.me/afra_furniture" target="_blank" class="social-btn btn-telegram" aria-label="عضویت در کانال تلگرام">
-                    <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.61l-1.91 9c-.14.65-.53.81-1.08.5l-2.91-2.15-1.4 1.35c-.15.15-.28.27-.58.27l.2-2.93 5.33-4.81c.23-.2-.05-.32-.36-.12l-6.59 4.14-2.84-.89c-.61-.19-.63-.61.13-.91l11.11-4.28c.51-.19.96.11.81.74z"/></svg>
+                <a href="https://t.me/afra_furniture" target="_blank" class="social-btn btn-telegram"
+                    aria-label="عضویت در کانال تلگرام">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.61l-1.91 9c-.14.65-.53.81-1.08.5l-2.91-2.15-1.4 1.35c-.15.15-.28.27-.58.27l.2-2.93 5.33-4.81c.23-.2-.05-.32-.36-.12l-6.59 4.14-2.84-.89c-.61-.19-.63-.61.13-.91l11.11-4.28c.51-.19.96.11.81.74z" />
+                    </svg>
                     <span>تلگرام</span>
                 </a>
 
                 <!-- WhatsApp -->
-                <a href="https://wa.me/989123456789" target="_blank" class="social-btn btn-whatsapp-brand" aria-label="ارتباط مستقیم در واتساپ">
-                    <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.428 1.977 13.962.951 11.33.951c-5.442 0-9.866 4.372-9.87 9.802 0 1.714.46 3.39 1.331 4.881L1.72 20.21l4.927-1.056zm12.378-5.385c-.302-.15-1.78-.868-2.054-.967-.274-.099-.474-.15-.673.15-.198.298-.773.967-.948 1.165-.175.198-.35.223-.652.074-.302-.15-1.275-.465-2.427-1.482-.897-.793-1.502-1.773-1.678-2.072-.175-.299-.019-.461.13-.61.135-.133.302-.347.452-.52.15-.174.199-.298.298-.497.1-.198.05-.371-.025-.52-.075-.149-.672-1.62-.921-2.206-.24-.58-.488-.5-.672-.51-.174-.01-.374-.012-.573-.012-.198 0-.523.074-.797.371-.274.298-1.047 1.017-1.047 2.479 0 1.462 1.074 2.874 1.223 3.072.15.199 2.113 3.2 5.12 4.478.714.304 1.272.486 1.706.623.718.227 1.372.195 1.888.118.575-.085 1.78-.717 2.029-1.411.249-.693.249-1.288.174-1.411-.074-.124-.273-.198-.574-.348z"/></svg>
+                <a href="https://wa.me/989123456789" target="_blank" class="social-btn btn-whatsapp-brand"
+                    aria-label="ارتباط مستقیم در واتساپ">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.428 1.977 13.962.951 11.33.951c-5.442 0-9.866 4.372-9.87 9.802 0 1.714.46 3.39 1.331 4.881L1.72 20.21l4.927-1.056zm12.378-5.385c-.302-.15-1.78-.868-2.054-.967-.274-.099-.474-.15-.673.15-.198.298-.773.967-.948 1.165-.175.198-.35.223-.652.074-.302-.15-1.275-.465-2.427-1.482-.897-.793-1.502-1.773-1.678-2.072-.175-.299-.019-.461.13-.61.135-.133.302-.347.452-.52.15-.174.199-.298.298-.497.1-.198.05-.371-.025-.52-.075-.149-.672-1.62-.921-2.206-.24-.58-.488-.5-.672-.51-.174-.01-.374-.012-.573-.012-.198 0-.523.074-.797.371-.274.298-1.047 1.017-1.047 2.479 0 1.462 1.074 2.874 1.223 3.072.15.199 2.113 3.2 5.12 4.478.714.304 1.272.486 1.706.623.718.227 1.372.195 1.888.118.575-.085 1.78-.717 2.029-1.411.249-.693.249-1.288.174-1.411-.074-.124-.273-.198-.574-.348z" />
+                    </svg>
                     <span>واتساپ</span>
                 </a>
             </div>
@@ -1603,24 +1679,27 @@
             <div class="section-title-wrapper">
                 <span class="section-tag">مراجعه حضوری</span>
                 <h2 class="section-title">موقعیت گالری افرا در تهران</h2>
-                <p class="section-desc">جهت نشستن روی مبلمان و بررسی کیفیت ساخت و متریال از نزدیک، منتظر تشریف‌فرمایی شما هستیم.</p>
+                <p class="section-desc">جهت نشستن روی مبلمان و بررسی کیفیت ساخت و متریال از نزدیک، منتظر تشریف‌فرمایی
+                    شما هستیم.</p>
             </div>
 
             <div class="map-box">
                 <!-- Elegant Map visual placeholder (Interactive and accurate fallback) -->
                 <div class="map-canvas-placeholder" aria-label="نقشه موقعیت گالری مبل افرا">
                     <div class="map-mockup-bg"></div>
-                    
+
                     <!-- Styled Route Overlay Paths (Minimal SVG representation of Shariati/Mirdamad intersect) -->
-                    <svg class="map-mockup-roads" width="100%" height="100%" viewBox="0 0 800 380" fill="none" preserveAspectRatio="none">
+                    <svg class="map-mockup-roads" width="100%" height="100%" viewBox="0 0 800 380" fill="none"
+                        preserveAspectRatio="none">
                         <!-- Shariati Street -->
-                        <path d="M400 0 L400 380" stroke="#FFFFFF" stroke-width="48" stroke-linecap="square"/>
-                        <path d="M400 0 L400 380" stroke="#E3E4E6" stroke-width="40" stroke-linecap="square"/>
+                        <path d="M400 0 L400 380" stroke="#FFFFFF" stroke-width="48" stroke-linecap="square" />
+                        <path d="M400 0 L400 380" stroke="#E3E4E6" stroke-width="40" stroke-linecap="square" />
                         <!-- Mirdamad Blvd -->
-                        <path d="M0 200 L800 200" stroke="#FFFFFF" stroke-width="40" stroke-linecap="square"/>
-                        <path d="M0 200 L800 200" stroke="#E3E4E6" stroke-width="32" stroke-linecap="square"/>
+                        <path d="M0 200 L800 200" stroke="#FFFFFF" stroke-width="40" stroke-linecap="square" />
+                        <path d="M0 200 L800 200" stroke="#E3E4E6" stroke-width="32" stroke-linecap="square" />
                         <!-- Navigation line path -->
-                        <path d="M400 350 L400 200 L250 200" stroke="var(--color-primary)" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+                        <path d="M400 350 L400 200 L250 200" stroke="var(--color-primary)" stroke-width="4"
+                            stroke-dasharray="8 6" stroke-linecap="round" />
                     </svg>
 
                     <!-- Target map pin -->
@@ -1633,14 +1712,18 @@
                     <div class="map-info-popup">
                         <h4>واحد شوروم مبلمان افرا</h4>
                         <p>شریعتی، بالاتر از میرداماد، پلاک ۷۸۰</p>
-                        <a href="https://maps.google.com/?q=Tehran,Shariati+St" target="_blank" class="btn btn-primary btn-block" style="font-size: 0.75rem; padding: 6px;">مسیریابی با گوگل مپ</a>
+                        <a href="https://maps.google.com/?q=Tehran,Shariati+St" target="_blank"
+                            class="btn btn-primary btn-block" style="font-size: 0.75rem; padding: 6px;">مسیریابی با گوگل
+                            مپ</a>
                     </div>
                 </div>
 
                 <!-- Footer details of Map card -->
                 <div class="map-footer-cta">
-                    <span class="map-address-text">📌 نشانی دقیق: تهران، خیابان شریعتی، بالاتر از تقاطع میرداماد، جنب بانک ملی، پلاک ۷۸۰، طبقه اول</span>
-                    <a href="https://maps.google.com/?q=Tehran,Shariati+St" target="_blank" class="btn btn-outline">باز کردن نقشه در پنجره بزرگتر</a>
+                    <span class="map-address-text">📌 نشانی دقیق: تهران، خیابان شریعتی، بالاتر از تقاطع میرداماد، جنب
+                        بانک ملی، پلاک ۷۸۰، طبقه اول</span>
+                    <a href="https://maps.google.com/?q=Tehran,Shariati+St" target="_blank" class="btn btn-outline">باز
+                        کردن نقشه در پنجره بزرگتر</a>
                 </div>
             </div>
         </div>
@@ -1652,16 +1735,19 @@
             <div class="section-title-wrapper">
                 <span class="section-tag">رضایت صددرصدی</span>
                 <h2 class="section-title">نظرات مشتریان گالری افرا</h2>
-                <p class="section-desc">ما معتقدیم بزرگترین پشتوانه ما، لبخند رضایت مشتریان پس از چیدمان مبل‌ها در فضای خانه‌هایشان است.</p>
+                <p class="section-desc">ما معتقدیم بزرگترین پشتوانه ما، لبخند رضایت مشتریان پس از چیدمان مبل‌ها در فضای
+                    خانه‌هایشان است.</p>
             </div>
 
             <div id="reviews-grid" class="reviews-grid">
-                
+
                 <!-- Review 1 -->
                 <div class="review-card">
                     <div>
                         <div class="review-stars" aria-label="۵ ستاره کامل">★★★★★</div>
-                        <p class="review-text">«کاناپه اِما را سفارش دادم و دقیقاً سر تایمی که قول داده بودند با بسته‌بندی عالی و ضدضربه به اصفهان فرستادند. کیفیت دوخت و متریال بی‌نظیره و اصلاً بو نمیده. واقعاً ممنونم.»</p>
+                        <p class="review-text">«کاناپه اِما را سفارش دادم و دقیقاً سر تایمی که قول داده بودند با
+                            بسته‌بندی عالی و ضدضربه به اصفهان فرستادند. کیفیت دوخت و متریال بی‌نظیره و اصلاً بو نمیده.
+                            واقعاً ممنونم.»</p>
                     </div>
                     <div class="review-author">
                         <div class="author-avatar">س</div>
@@ -1676,7 +1762,9 @@
                 <div class="review-card">
                     <div>
                         <div class="review-stars" aria-label="۵ ستاره کامل">★★★★★</div>
-                        <p class="review-text">«طراحی ست آلبرت بسیار ظریف و مینیماله و هیچ جای دیگه‌ای نتونستم شبیهش رو با این کیفیت روکش بلوط پیدا کنم. شوروم شون هم خیلی مرتب بود و برخورد پرسنل کاملاً محترمانه بود.»</p>
+                        <p class="review-text">«طراحی ست آلبرت بسیار ظریف و مینیماله و هیچ جای دیگه‌ای نتونستم شبیهش رو
+                            با این کیفیت روکش بلوط پیدا کنم. شوروم شون هم خیلی مرتب بود و برخورد پرسنل کاملاً محترمانه
+                            بود.»</p>
                     </div>
                     <div class="review-author">
                         <div class="author-avatar">م</div>
@@ -1691,7 +1779,8 @@
                 <div class="review-card">
                     <div>
                         <div class="review-stars" aria-label="۵ ستاره کامل">★★★★★</div>
-                        <p class="review-text">«من برای دفتر کارم سه تا صندلی کامیلو گرفتم و مشتری‌هام مدام می‌پرسن از کجا خریدین. لبه‌های گرد و پایه‌های باکیفیتی داره. مبل افرا واقعاً لایق بهترین‌هاست.»</p>
+                        <p class="review-text">«من برای دفتر کارم سه تا صندلی کامیلو گرفتم و مشتری‌هام مدام می‌پرسن از
+                            کجا خریدین. لبه‌های گرد و پایه‌های باکیفیتی داره. مبل افرا واقعاً لایق بهترین‌هاست.»</p>
                     </div>
                     <div class="review-author">
                         <div class="author-avatar">ا</div>
@@ -1712,7 +1801,8 @@
             <div class="section-title-wrapper">
                 <span class="section-tag">انتقادات و پیشنهادات</span>
                 <h2 class="section-title">ثبت نظر و امتیاز شما</h2>
-                <p class="section-desc">تجربه خود را از خرید مبلمان افرا با دیگران به اشتراک بگذارید. نظرات شما به بهبود کیفیت ما کمک شایانی خواهد کرد.</p>
+                <p class="section-desc">تجربه خود را از خرید مبلمان افرا با دیگران به اشتراک بگذارید. نظرات شما به بهبود
+                    کیفیت ما کمک شایانی خواهد کرد.</p>
             </div>
 
             <div class="form-wrapper">
@@ -1720,15 +1810,19 @@
                     <!-- Name Field -->
                     <div class="form-group">
                         <label class="form-label" for="review-name">نام و نام خانوادگی <span>*</span></label>
-                        <input type="text" id="review-name" class="form-control" placeholder="مثال: مریم کریمی" required>
-                        <span class="error-message" id="name-error-msg">لطفاً نام خود را وارد کنید (حداقل ۳ کاراکتر).</span>
+                        <input type="text" id="review-name" class="form-control" placeholder="مثال: مریم کریمی"
+                            required>
+                        <span class="error-message" id="name-error-msg">لطفاً نام خود را وارد کنید (حداقل ۳
+                            کاراکتر).</span>
                     </div>
 
                     <!-- Phone Field -->
                     <div class="form-group">
                         <label class="form-label" for="review-phone">شماره تماس <span>*</span></label>
-                        <input type="tel" id="review-phone" class="form-control" placeholder="مثال: ۰۹۱۲۳۴۵۶۷۸۹" required>
-                        <span class="error-message" id="phone-error-msg">شماره همراه وارد شده نامعتبر است. نمونه صحیح: ۰۹۱۲۳۴۵۶۷۸۹</span>
+                        <input type="tel" id="review-phone" class="form-control" placeholder="مثال: ۰۹۱۲۳۴۵۶۷۸۹"
+                            required>
+                        <span class="error-message" id="phone-error-msg">شماره همراه وارد شده نامعتبر است. نمونه صحیح:
+                            ۰۹۱۲۳۴۵۶۷۸۹</span>
                     </div>
 
                     <!-- Star Rating Interactive Selector -->
@@ -1737,16 +1831,16 @@
                         <div class="rating-selector" role="radiogroup" aria-label="امتیازدهی به گالری مبل افرا">
                             <input type="radio" id="star5" name="stars" value="5" class="rating-star-input" checked>
                             <label for="star5" class="rating-star-label" title="۵ ستاره">★</label>
-                            
+
                             <input type="radio" id="star4" name="stars" value="4" class="rating-star-input">
                             <label for="star4" class="rating-star-label" title="۴ ستاره">★</label>
-                            
+
                             <input type="radio" id="star3" name="stars" value="3" class="rating-star-input">
                             <label for="star3" class="rating-star-label" title="۳ ستاره">★</label>
-                            
+
                             <input type="radio" id="star2" name="stars" value="2" class="rating-star-input">
                             <label for="star2" class="rating-star-label" title="۲ ستاره">★</label>
-                            
+
                             <input type="radio" id="star1" name="stars" value="1" class="rating-star-input">
                             <label for="star1" class="rating-star-label" title="۱ ستاره">★</label>
                         </div>
@@ -1755,13 +1849,16 @@
                     <!-- Review Field -->
                     <div class="form-group">
                         <label class="form-label" for="review-text-area">نظر شما <span>*</span></label>
-                        <textarea id="review-text-area" class="form-control" placeholder="لطفاً نظر خود را درباره کیفیت مبلمان، خدمات فروش و نحوه تحویل بنویسید..." required></textarea>
+                        <textarea id="review-text-area" class="form-control"
+                            placeholder="لطفاً نظر خود را درباره کیفیت مبلمان، خدمات فروش و نحوه تحویل بنویسید..."
+                            required></textarea>
                         <span class="error-message" id="text-error-msg">توضیحات نظر باید حداقل ۱۰ کاراکتر باشد.</span>
                     </div>
 
                     <!-- Submit Button -->
                     <div style="text-align: left; margin-top: 24px;">
-                        <button type="submit" class="btn btn-primary" id="submit-review-btn">ثبت و ارسال نظر مشتری</button>
+                        <button type="submit" class="btn btn-primary" id="submit-review-btn">ثبت و ارسال نظر
+                            مشتری</button>
                     </div>
                 </form>
             </div>
@@ -1772,7 +1869,7 @@
     <footer>
         <div class="container">
             <div class="footer-grid">
-                
+
                 <!-- Footer Brand -->
                 <div class="footer-brand">
                     <div class="logo-wrapper">
@@ -1782,7 +1879,9 @@
                             <p>طراحی مدرن و ماندگار برای خانه شما</p>
                         </div>
                     </div>
-                    <p class="footer-brand-desc">ما در گالری مبلمان افرا از سال ۱۳۹۰ در تلاشیم تا با تولید زیباترین و بادوام‌ترین محصولات با تکیه بر استانداردهای اصیل دیزاین، گرما و زیبایی را به منازل ایرانی هدیه دهیم.</p>
+                    <p class="footer-brand-desc">ما در گالری مبلمان افرا از سال ۱۳۹۰ در تلاشیم تا با تولید زیباترین و
+                        بادوام‌ترین محصولات با تکیه بر استانداردهای اصیل دیزاین، گرما و زیبایی را به منازل ایرانی هدیه
+                        دهیم.</p>
                 </div>
 
                 <!-- Footer Quick Links -->
@@ -1800,8 +1899,10 @@
                 <div>
                     <h3 class="footer-title">ساعات کاری گالری</h3>
                     <ul class="footer-links">
-                        <li style="color: rgba(255, 255, 255, 0.7); font-size: 0.85rem; margin-bottom: 8px;">شنبه تا پنجشنبه:<br><strong style="color: #FFFFFF;">۹:۰۰ صبح الی ۹:۳۰ شب</strong></li>
-                        <li style="color: rgba(255, 255, 255, 0.7); font-size: 0.85rem;">جمعه‌ها و ایام تعطیل:<br><strong style="color: #FFFFFF;">۴:۰۰ بعد از ظهر الی ۹:۰۰ شب</strong></li>
+                        <li style="color: rgba(255, 255, 255, 0.7); font-size: 0.85rem; margin-bottom: 8px;">شنبه تا
+                            پنجشنبه:<br><strong style="color: #FFFFFF;">۹:۰۰ صبح الی ۹:۳۰ شب</strong></li>
+                        <li style="color: rgba(255, 255, 255, 0.7); font-size: 0.85rem;">جمعه‌ها و ایام
+                            تعطیل:<br><strong style="color: #FFFFFF;">۴:۰۰ بعد از ظهر الی ۹:۰۰ شب</strong></li>
                     </ul>
                 </div>
 
@@ -1809,15 +1910,19 @@
 
             <!-- Footer Bottom -->
             <div class="footer-bottom">
-                <span class="copyright-text">© ۱۴۰۳ گالری مبلمان افرا. تمامی حقوق مادی و معنوی محفوظ است. طراحی بر اساس اطلسین دیزاین سیستم.</span>
-                
+                <span class="copyright-text">© ۱۴۰۳ گالری مبلمان افرا. تمامی حقوق مادی و معنوی محفوظ است. طراحی بر اساس
+                    اطلسین دیزاین سیستم.</span>
+
                 <div class="footer-social-icons">
                     <!-- Instagram -->
-                    <a href="https://instagram.com/afra_furniture" target="_blank" class="footer-social-icon" aria-label="اینستاگرام مبل افرا">📸</a>
+                    <a href="https://instagram.com/afra_furniture" target="_blank" class="footer-social-icon"
+                        aria-label="اینستاگرام مبل افرا">📸</a>
                     <!-- Telegram -->
-                    <a href="https://t.me/afra_furniture" target="_blank" class="footer-social-icon" aria-label="تلگرام مبل افرا">✈️</a>
+                    <a href="https://t.me/afra_furniture" target="_blank" class="footer-social-icon"
+                        aria-label="تلگرام مبل افرا">✈️</a>
                     <!-- WhatsApp -->
-                    <a href="https://wa.me/989123456789" target="_blank" class="footer-social-icon" aria-label="واتساپ مبل افرا">💬</a>
+                    <a href="https://wa.me/989123456789" target="_blank" class="footer-social-icon"
+                        aria-label="واتساپ مبل افرا">💬</a>
                 </div>
             </div>
         </div>
@@ -1827,7 +1932,8 @@
     <div class="sticky-mobile-cta" id="mobile-sticky-cta">
         <div style="display: flex; gap: 12px;">
             <a href="tel:02188888888" class="btn btn-outline" style="flex: 1;">📞 تماس تلفنی</a>
-            <a href="https://wa.me/989123456789" target="_blank" class="btn btn-primary" style="flex: 1.5;">💬 سفارش در واتساپ</a>
+            <a href="https://wa.me/989123456789" target="_blank" class="btn btn-primary" style="flex: 1.5;">💬 سفارش در
+                واتساپ</a>
         </div>
     </div>
 
@@ -1836,7 +1942,8 @@
         <div class="notification-icon">✓</div>
         <div class="notification-body">
             <h4 class="notification-title">نظر شما با موفقیت ثبت شد</h4>
-            <p class="notification-desc" id="success-notification-text">از ثبت دیدگاه ارزشمندتان سپاسگزاریم. دیدگاه شما بلافاصله به بخش نظرات افزوده شد.</p>
+            <p class="notification-desc" id="success-notification-text">از ثبت دیدگاه ارزشمندتان سپاسگزاریم. دیدگاه شما
+                بلافاصله به بخش نظرات افزوده شد.</p>
         </div>
         <button class="notification-close" id="notification-close-btn" aria-label="بستن اعلان">×</button>
     </div>
@@ -1892,7 +1999,7 @@
                     btn.classList.remove('active');
                     btn.setAttribute('aria-selected', 'false');
                 });
-                
+
                 // Add active class to clicked tab
                 button.classList.add('active');
                 button.setAttribute('aria-selected', 'true');
@@ -2005,13 +2112,13 @@
         });
 
         // Live validation on blur
-        document.getElementById('review-name').addEventListener('blur', function() {
+        document.getElementById('review-name').addEventListener('blur', function () {
             validateField(this, nameValidation, 'name-error-msg');
         });
-        document.getElementById('review-phone').addEventListener('blur', function() {
+        document.getElementById('review-phone').addEventListener('blur', function () {
             validateField(this, phoneValidation, 'phone-error-msg');
         });
-        document.getElementById('review-text-area').addEventListener('blur', function() {
+        document.getElementById('review-text-area').addEventListener('blur', function () {
             validateField(this, textValidation, 'text-error-msg');
         });
 
@@ -2024,4 +2131,5 @@
         });
     </script>
 </body>
+
 </html>
