@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامانه سفارش‌گیر هوشمند اطلس | میز شماره ۱۲</title>
+    <!-- Vazirmatn Font for Persian typography -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'peyda', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#161B22',          // Ultra-dark premium slate
+                            card: '#21262D',        // Dark card background
+                            cardHover: '#30363D',   // Dark card hover state
+                            primary: '#FF7452',     // Atlassian Orange / culinary accent
+                            primaryHover: '#E55C3C',
+                            textHigh: '#F0F6FC',    // Near white high contrast text
+                            textMuted: '#8B949E',   // Soft grey text
+                            border: '#30363D',      // Clean dark borders
+                            borderFocus: '#FF7452',
+                            success: '#57F287',     // Positive green
+                            successSubtle: '#1F2C20',
+                            warning: '#FEE75C',
+                            danger: '#ED4245',
+                        }
+                    },
+                    borderRadius: {
+                        'xs': '2px',
+                        'sm': '4px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px'
+                    },
+                    boxShadow: {
+                        'premium': '0 4px 24px rgba(0, 0, 0, 0.4)',
+                        'modal': '0 20px 40px rgba(0, 0, 0, 0.6)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Vazirmatn', 'peyda', sans-serif;
+            background-color: #0D1117;
+            color: #F0F6FC;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #161B22;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #30363D;
+            border-radius: 2px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF7452;
+        }
+        /* Sticky Categories Scrolling without showing scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Pull to refresh styling */
+        #pull-indicator {
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        /* Skeleton loading pulse */
+        .skeleton {
+            background: linear-gradient(90deg, #21262D 25%, #30363D 50%, #21262D 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        /* Smooth transitions */
+        .slide-up {
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-primary selection:text-white">
+
+    <!-- ROOT CONTAINER (Centered mobile shell on desktop) -->
+    <div class="min-h-screen bg-[#0D1117] flex justify-center items-start">
+        <div class="w-full max-w-md min-h-screen bg-[#161B22] border-x border-brand-border/40 flex flex-col justify-between relative shadow-premium pb-24">
+
+            <!-- Pull to Refresh Indicator -->
+            <div id="pull-indicator" class="h-0 overflow-hidden flex items-center justify-center bg-[#0D1117] text-brand-primary text-xs font-bold gap-2">
+                <svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span id="pull-text">در حال به‌روزرسانی...</span>
+            </div>
+
+            <!-- Header Section (Sticky) -->
+            <header class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur-md border-b border-brand-border/60 p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <!-- Logo & Restaurant Name -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-brand-primary text-white font-bold rounded-lg flex items-center justify-center text-lg shadow-md">
+                            🍔
+                        </div>
+                        <div class="text-right">
+                            <h1 class="font-extrabold text-sm text-brand-textHigh tracking-tight" id="rest-name">رستوران لوکس آتلاس</h1>
+                            <p class="text-[10px] text-brand-primary font-bold flex items-center gap-1">
+                                <span class="inline-block w-1.5 h-1.5 rounded-full bg-brand-primary animate-ping"></span>
+                                <span id="header-table-no">میز شماره ۱۲</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Language Selector (ADS Style) -->
+                    <div class="relative">
+                        <select id="lang-switcher" class="bg-brand-card text-brand-textHigh border border-brand-border text-[11px] font-bold py-1.5 px-3 rounded-md outline-none cursor-pointer focus:border-brand-primary transition-all">
+                            <option value="fa">فارسی</option>
+                            <option value="en">English</option>
+                            <option value="ar">العربية</option>
+                            <option value="tr">Türkçe</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Search Bar & Sorting Button Row -->
+                <div class="grid grid-cols-12 gap-2">
+                    <div class="col-span-8 relative">
+                        <input type="text" id="food-search" placeholder="جستجوی غذا، نوشیدنی..." class="w-full bg-brand-card border border-brand-border rounded-md py-2 px-9 text-xs outline-none focus:border-brand-primary text-brand-textHigh placeholder:text-brand-textMuted transition-all text-right">
+                        <!-- Search Icon -->
+                        <div class="absolute inset-y-0 right-3 flex items-center pointer-events-none text-brand-textMuted">
+                            🔍
+                        </div>
+                    </div>
+                    <!-- Sorting Dropdown -->
+                    <div class="col-span-4">
+                        <select id="sort-selector" class="w-full bg-brand-card text-brand-textHigh border border-brand-border text-[11px] font-semibold py-2.5 px-2 rounded-md outline-none cursor-pointer focus:border-brand-primary transition-all">
+                            <option value="popular">🔥 محبوب‌ترین</option>
+                            <option value="low-price">💰 ارزان‌ترین</option>
+                            <option value="high-price">💎 گران‌ترین</option>
+                            <option value="newest">⭐ جدیدترین</option>
+                        </select>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content Area -->
+            <main class="p-4 space-y-6" id="main-scroll-container">
+
+                <!-- 1. Horizontal Promos Section -->
+                <section class="space-y-3">
+                    <h2 class="text-xs font-black text-brand-primary uppercase tracking-wider flex items-center gap-1.5" id="promo-heading">
+                        <span>👨‍🍳</span> پیشنهاد سرآشپز و تخفیف‌ها
+                    </h2>
+
+                    <!-- Horizontal Scroll Container -->
+                    <div class="flex gap-4 overflow-x-auto pb-2 no-scrollbar scroll-smooth" id="horizontal-promos">
+                        <!-- Promos will render dynamically here -->
+                    </div>
+                </section>
+
+                <!-- 2. Sticky Categories Navigation (Horizontal Scrollable Tabs) -->
+                <section class="sticky top-[110px] z-30 bg-brand-bg/95 py-2 border-b border-brand-border/40 no-scrollbar overflow-x-auto -mx-4 px-4">
+                    <div class="flex gap-2 whitespace-nowrap" id="categories-tabs">
+                        <!-- Renders dynamically -->
+                    </div>
+                </section>
+
+                <!-- 3. Foods Listing with Skeleton Loader representation -->
+                <section class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-brand-textHigh" id="menu-title-heading">منوی غذا و نوشیدنی</h3>
+                        <span class="text-[10px] text-brand-textMuted font-bold" id="item-count-badge">۱۲ مورد موجود</span>
+                    </div>
+
+                    <!-- Skeleton Loader Grid (shown on pull-to-refresh or load) -->
+                    <div id="skeleton-loader" class="hidden space-y-3">
+                        <div class="bg-brand-card border border-brand-border p-3 rounded-md flex gap-3">
+                            <div class="w-24 h-24 skeleton rounded-md"></div>
+                            <div class="flex-grow space-y-2">
+                                <div class="h-4 w-2/3 skeleton rounded"></div>
+                                <div class="h-3 w-5/6 skeleton rounded"></div>
+                                <div class="h-4 w-1/3 skeleton rounded mt-4"></div>
+                            </div>
+                        </div>
+                        <div class="bg-brand-card border border-brand-border p-3 rounded-md flex gap-3">
+                            <div class="w-24 h-24 skeleton rounded-md"></div>
+                            <div class="flex-grow space-y-2">
+                                <div class="h-4 w-2/3 skeleton rounded"></div>
+                                <div class="h-3 w-5/6 skeleton rounded"></div>
+                                <div class="h-4 w-1/3 skeleton rounded mt-4"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actual Foods List Grid -->
+                    <div class="space-y-3" id="foods-grid">
+                        <!-- Food Cards loaded dynamically -->
+                    </div>
+                </section>
+            </main>
+
+            <!-- Bottom Navigation Bar (Fixed in mobile container) -->
+            <nav class="absolute bottom-0 inset-x-0 bg-brand-card/95 backdrop-blur-md border-t border-brand-border/80 h-16 flex items-center justify-around px-4 z-40 text-center" id="bottom-navigation">
+                <button onclick="switchTab('home')" class="flex flex-col items-center justify-center gap-1 text-brand-primary" id="nav-btn-home">
+                    <span class="text-xl">🏠</span>
+                    <span class="text-[10px] font-bold" id="nav-lbl-home">خانه</span>
+                </button>
+                <button onclick="switchTab('menu')" class="flex flex-col items-center justify-center gap-1 text-brand-textMuted hover:text-brand-primary" id="nav-btn-menu">
+                    <span class="text-xl">📋</span>
+                    <span class="text-[10px] font-bold" id="nav-lbl-menu">منو</span>
+                </button>
+                <button onclick="switchTab('orders')" class="flex flex-col items-center justify-center gap-1 text-brand-textMuted hover:text-brand-primary relative" id="nav-btn-orders">
+                    <span class="text-xl">🛎️</span>
+                    <span class="text-[10px] font-bold" id="nav-lbl-orders">سفارشات</span>
+                    <span class="absolute top-1 right-2 bg-brand-primary text-white text-[8px] font-bold w-4 h-4 rounded-full flex items-center justify-center hidden" id="orders-badge-count">0</span>
+                </button>
+                <button onclick="switchTab('profile')" class="flex flex-col items-center justify-center gap-1 text-brand-textMuted hover:text-brand-primary" id="nav-btn-profile">
+                    <span class="text-xl">👤</span>
+                    <span class="text-[10px] font-bold" id="nav-lbl-profile">پروفایل</span>
+                </button>
+            </nav>
+
+            <!-- Floating Cart Button (Always visible) -->
+            <div class="absolute bottom-20 left-4 right-4 z-40" id="floating-cart-wrapper">
+                <button onclick="openCartModal()" class="w-full bg-brand-primary hover:bg-brand-primaryHover text-white px-5 py-4 rounded-lg flex items-center justify-between shadow-premium transition-all active:scale-95 duration-200">
+                    <div class="flex items-center gap-3">
+                        <div class="w-7 h-7 bg-white/20 rounded-md flex items-center justify-center text-md font-bold">🛒</div>
+                        <div class="text-right">
+                            <span class="block text-[10px] uppercase font-bold tracking-wider" id="cart-float-sub">سبد سفارش شما</span>
+                            <span class="block text-xs font-black" id="cart-float-count">۰ آیتم انتخابی</span>
+                        </div>
+                    </div>
+                    <!-- Total price -->
+                    <span class="text-sm font-black" id="cart-float-total">۰ تومان</span>
+                </button>
+            </div>
+
+            <!-- Interactive Tab View Covers -->
+            <!-- 1. Orders View Cover (Modal-like full viewport or section) -->
+            <div id="view-orders" class="hidden absolute inset-0 bg-[#161B22] z-30 p-4 overflow-y-auto pb-24">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-brand-border pb-3">
+                        <h2 class="text-md font-extrabold text-brand-textHigh" id="view-orders-title">لیست سفارشات زنده شما</h2>
+                        <button onclick="switchTab('home')" class="text-xs text-brand-primary font-bold">بازگشت ←</button>
+                    </div>
+
+                    <div id="orders-empty-state" class="text-center py-12 space-y-3">
+                        <span class="text-5xl">📄</span>
+                        <h3 class="text-sm font-bold text-brand-textHigh" id="orders-empty-title">سفارشی ثبت نشده است</h3>
+                        <p class="text-xs text-brand-textMuted max-w-xs mx-auto" id="orders-empty-desc">شما هنوز غذایی سفارش نداده‌اید. به صفحه منو رفته و سفارش خود را تکمیل کنید.</p>
+                    </div>
+
+                    <!-- Live orders queue -->
+                    <div id="live-orders-list" class="space-y-4">
+                        <!-- Populated dynamically upon checkout -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Profile View Cover -->
+            <div id="view-profile" class="hidden absolute inset-0 bg-[#161B22] z-30 p-4 overflow-y-auto pb-24">
+                <div class="space-y-6">
+                    <div class="flex items-center justify-between border-b border-brand-border pb-3">
+                        <h2 class="text-md font-extrabold text-brand-textHigh" id="view-profile-title">پروفایل کاربری</h2>
+                        <button onclick="switchTab('home')" class="text-xs text-brand-primary font-bold">بازگشت ←</button>
+                    </div>
+
+                    <div class="bg-brand-card border border-brand-border p-4 rounded-md text-center space-y-3">
+                        <div class="w-16 h-16 bg-brand-primary/20 rounded-full flex items-center justify-center text-3xl mx-auto text-brand-primary">👤</div>
+                        <h3 class="text-sm font-bold text-brand-textHigh" id="profile-user-title">مهمان میز شماره ۱۲</h3>
+                        <span class="badge bg-brand-primary/15 text-brand-primary text-[10px] font-bold px-2.5 py-1 rounded-sm">کاربر موقت QR</span>
+                    </div>
+
+                    <div class="bg-brand-card border border-brand-border rounded-md divide-y divide-brand-border">
+                        <div class="p-3 flex items-center justify-between text-xs">
+                            <span class="text-brand-textMuted" id="profile-lbl-lang">زبان ترجیحی</span>
+                            <span class="font-bold text-brand-textHigh" id="profile-val-lang">فارسی (RTL)</span>
+                        </div>
+                        <div class="p-3 flex items-center justify-between text-xs">
+                            <span class="text-brand-textMuted" id="profile-lbl-table">شماره میز فعلی</span>
+                            <span class="font-bold text-brand-primary" id="profile-val-table">میز ۱۲ (ثبت هوشمند)</span>
+                        </div>
+                        <div class="p-3 flex items-center justify-between text-xs">
+                            <span class="text-brand-textMuted" id="profile-lbl-kds">اتصال به سیستم آشپزخانه (KDS)</span>
+                            <span class="text-brand-success font-bold" id="profile-val-kds">فعال و همگام‌سازی شده</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT DETAILS MODAL BOTTOM SHEET -->
+            <div id="product-detail-modal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-xs transition-opacity duration-300">
+                <div class="w-full max-w-md bg-brand-card rounded-t-xl overflow-hidden shadow-modal flex flex-col justify-between max-h-[85vh] slide-up">
+
+                    <!-- Header -->
+                    <div class="relative h-48 bg-brand-bg">
+                        <img id="detail-img" src="" alt="" class="w-full h-full object-cover">
+                        <!-- Close button -->
+                        <button onclick="closeProductModal()" class="absolute top-4 right-4 bg-black/60 hover:bg-black/80 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">×</button>
+                        <span id="detail-badge" class="absolute bottom-3 right-3 bg-brand-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-sm"></span>
+                    </div>
+
+                    <!-- Details content body -->
+                    <div class="p-4 overflow-y-auto space-y-4 text-right flex-grow">
+                        <div>
+                            <h3 id="detail-name" class="text-md font-black text-brand-textHigh">عنوان غذا</h3>
+                            <p id="detail-desc" class="text-xs text-brand-textMuted mt-1 leading-relaxed">توضیحات کلی غذا</p>
+                        </div>
+
+                        <!-- Stats Badge indicators (Calories, prep time, allergens) -->
+                        <div class="grid grid-cols-3 gap-2 bg-brand-bg/60 p-2.5 rounded-md border border-brand-border/40 text-center">
+                            <div>
+                                <span class="block text-[9px] text-brand-textMuted" id="lbl-calories">کالری</span>
+                                <span id="detail-calories" class="block text-[11px] font-bold text-brand-primary"></span>
+                            </div>
+                            <div>
+                                <span class="block text-[9px] text-brand-textMuted" id="lbl-prep">زمان آماده‌سازی</span>
+                                <span id="detail-prep" class="block text-[11px] font-bold text-brand-textHigh"></span>
+                            </div>
+                            <div>
+                                <span class="block text-[9px] text-brand-textMuted" id="lbl-allergens">حساسیت‌زا</span>
+                                <span id="detail-allergens" class="block text-[10px] font-bold text-brand-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Ingredients -->
+                        <div class="space-y-1">
+                            <span class="text-[10px] font-bold text-brand-primary uppercase tracking-wider" id="lbl-ingredients">ترکیبات اصلی</span>
+                            <p id="detail-ingredients" class="text-xs text-brand-textMuted leading-relaxed"></p>
+                        </div>
+
+                        <!-- Customization Options -->
+                        <div class="space-y-3 pt-2 border-t border-brand-border/40">
+                            <span class="text-xs font-bold text-brand-textHigh block" id="lbl-customizations">شخصی‌سازی غذا</span>
+
+                            <!-- Extra Cheese Checkbox -->
+                            <div class="flex items-center justify-between bg-brand-bg/40 p-2.5 rounded-md text-xs">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="opt-extra-cheese" class="w-4 h-4 accent-brand-primary rounded bg-brand-card">
+                                    <span id="lbl-opt-cheese">پنیر اضافه</span>
+                                </label>
+                                <span class="font-bold text-brand-primary">+۱۵,۰۰۰ تومان</span>
+                            </div>
+
+                            <!-- Extra Sauce Checkbox -->
+                            <div class="flex items-center justify-between bg-brand-bg/40 p-2.5 rounded-md text-xs">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="opt-extra-sauce" class="w-4 h-4 accent-brand-primary rounded bg-brand-card">
+                                    <span id="lbl-opt-sauce">سس اضافه</span>
+                                </label>
+                                <span class="font-bold text-brand-primary">+۸,۰۰۰ تومان</span>
+                            </div>
+
+                            <!-- Remove Onion Checkbox -->
+                            <div class="flex items-center justify-between bg-brand-bg/40 p-2.5 rounded-md text-xs">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="opt-remove-onion" class="w-4 h-4 accent-brand-primary rounded bg-brand-card">
+                                    <span id="lbl-opt-onion">بدون پیاز</span>
+                                </label>
+                                <span class="font-bold text-brand-textMuted">رایگان</span>
+                            </div>
+
+                            <!-- Spicy Level Selector -->
+                            <div class="space-y-1.5 bg-brand-bg/40 p-2.5 rounded-md">
+                                <label class="text-[11px] font-bold text-brand-textHigh block" id="lbl-opt-spicy">میزان تندی غذا</label>
+                                <div class="grid grid-cols-3 gap-2 text-center text-[10px] font-bold">
+                                    <button type="button" onclick="setSpicyLevel('mild')" id="spicy-mild" class="py-1.5 rounded bg-brand-primary text-white">معمولی</button>
+                                    <button type="button" onclick="setSpicyLevel('medium')" id="spicy-medium" class="py-1.5 rounded bg-brand-card text-brand-textMuted">متوسط</button>
+                                    <button type="button" onclick="setSpicyLevel('spicy')" id="spicy-spicy" class="py-1.5 rounded bg-brand-card text-brand-textMuted">خیلی تند 🔥</button>
+                                </div>
+                            </div>
+
+                            <!-- Cooking Notes Input (Quick triggers: بدون پیاز، سس اضافه، خیلی برشته) -->
+                            <div class="space-y-1.5">
+                                <label class="text-[11px] font-bold text-brand-textHigh block" id="lbl-cooking-notes">یادداشت برای آشپزخانه</label>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <button type="button" onclick="appendNote('بدون پیاز')" class="text-[9px] bg-brand-bg hover:bg-brand-primary hover:text-white px-2 py-1 rounded border border-brand-border text-brand-textMuted">بدون پیاز</button>
+                                    <button type="button" onclick="appendNote('سس اضافه')" class="text-[9px] bg-brand-bg hover:bg-brand-primary hover:text-white px-2 py-1 rounded border border-brand-border text-brand-textMuted">سس اضافه</button>
+                                    <button type="button" onclick="appendNote('خیلی برشته')" class="text-[9px] bg-brand-bg hover:bg-brand-primary hover:text-white px-2 py-1 rounded border border-brand-border text-brand-textMuted">خیلی برشته</button>
+                                </div>
+                                <input type="text" id="cooking-note-input" placeholder="مثال: سس فلفل اضافه ریخته شود..." class="w-full bg-brand-bg border border-brand-border rounded-md py-2 px-3 text-xs outline-none focus:border-brand-primary text-brand-textHigh placeholder:text-brand-textMuted text-right">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer: Quantity Selector & Add button -->
+                    <div class="p-4 bg-brand-bg border-t border-brand-border flex items-center justify-between gap-4">
+                        <!-- Quantity Selector -->
+                        <div class="flex items-center gap-3 bg-brand-card border border-brand-border rounded-lg px-2 py-1.5">
+                            <button onclick="changeModalQty(-1)" class="w-8 h-8 rounded bg-brand-bg flex items-center justify-center font-bold text-lg hover:bg-brand-border">-</button>
+                            <span id="modal-qty" class="text-sm font-black text-brand-textHigh w-6 text-center">1</span>
+                            <button onclick="changeModalQty(1)" class="w-8 h-8 rounded bg-brand-bg flex items-center justify-center font-bold text-lg hover:bg-brand-border">+</button>
+                        </div>
+
+                        <!-- Add Button -->
+                        <button id="add-to-cart-btn" onclick="confirmAddToCart()" class="flex-grow bg-brand-primary hover:bg-brand-primaryHover text-white py-3.5 rounded-lg text-xs font-bold shadow-md transition-all">
+                            افزودن به سبد خرید
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CART MODAL SHEET -->
+            <div id="cart-modal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-xs transition-opacity duration-300">
+                <div class="w-full max-w-md bg-brand-card rounded-t-xl overflow-hidden shadow-modal flex flex-col justify-between max-h-[85vh] slide-up">
+
+                    <!-- Header -->
+                    <div class="p-4 border-b border-brand-border flex items-center justify-between bg-brand-bg">
+                        <div class="text-right">
+                            <h3 class="text-sm font-black text-brand-textHigh" id="cart-modal-title">سبد خرید شما</h3>
+                            <span class="text-[10px] text-brand-primary font-bold" id="cart-modal-table">میز شماره ۱۲ (تأیید شده)</span>
+                        </div>
+                        <button onclick="closeCartModal()" class="text-brand-textMuted hover:text-brand-primary font-bold text-sm" id="cart-modal-close">بستن</button>
+                    </div>
+
+                    <!-- Items List -->
+                    <div class="p-4 overflow-y-auto space-y-3 flex-grow text-right" id="cart-items-container">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+
+                    <!-- Summary & Checkout -->
+                    <div class="p-4 bg-brand-bg border-t border-brand-border space-y-4">
+                        <div class="space-y-1.5 text-xs">
+                            <div class="flex justify-between items-center text-brand-textMuted">
+                                <span id="cart-lbl-prep-est">مدت زمان تخمینی آماده‌سازی</span>
+                                <span id="cart-val-prep-est" class="font-bold text-brand-textHigh">۱۵ الی ۲۵ دقیقه</span>
+                            </div>
+                            <div class="flex justify-between items-center text-brand-textMuted">
+                                <span id="cart-lbl-table-confirmed">میز شماره سفارش</span>
+                                <span class="font-bold text-brand-primary">۱۲</span>
+                            </div>
+                            <div class="flex justify-between items-center text-brand-textHigh border-t border-brand-border/40 pt-2 text-sm font-black">
+                                <span id="cart-lbl-total">مجموع سبد خرید</span>
+                                <span id="cart-val-total">۰ تومان</span>
+                            </div>
+                        </div>
+
+                        <button onclick="submitOrder()" class="w-full bg-brand-primary hover:bg-brand-primaryHover text-white py-3.5 rounded-lg text-xs font-bold shadow-md transition-all" id="cart-submit-btn">
+                            ثبت نهایی و ارسال سفارش به آشپزخانه
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUCCESSFUL ORDER REGISTERED POPUP -->
+            <div id="order-success-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity duration-300">
+                <div class="bg-brand-card border border-brand-border rounded-xl max-w-sm w-full p-6 text-center space-y-5 shadow-modal text-right">
+                    <div class="w-16 h-16 bg-brand-primary/20 text-brand-primary rounded-full flex items-center justify-center text-3xl mx-auto">
+                        ✓
+                    </div>
+
+                    <div class="space-y-2 text-center">
+                        <h3 class="text-base font-extrabold text-brand-textHigh" id="success-title">سفارش شما با موفقیت ثبت شد!</h3>
+                        <p class="text-xs text-brand-textMuted leading-relaxed" id="success-desc">سفارش شما فوراً به بخش آشپزخانه منتقل گردید و با سیستم مرکزی هماهنگ شد.</p>
+                    </div>
+
+                    <div class="bg-brand-bg/80 border border-brand-border p-3 rounded-lg divide-y divide-brand-border text-xs">
+                        <div class="pb-2 flex justify-between items-center">
+                            <span class="text-brand-textMuted" id="success-lbl-waiting">زمان انتظار تخمینی</span>
+                            <span class="font-bold text-brand-primary">۱۸ دقیقه</span>
+                        </div>
+                        <div class="pt-2 flex justify-between items-center">
+                            <span class="text-brand-textMuted" id="success-lbl-sync">کارت دیسپلی آشپزخانه (KDS)</span>
+                            <span class="text-brand-success font-bold flex items-center gap-1">
+                                <span class="inline-block w-2 h-2 rounded-full bg-brand-success animate-pulse"></span>
+                                <span id="success-val-sync">در حال پخت</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button onclick="closeSuccessModal()" class="w-full bg-brand-primary hover:bg-brand-primaryHover text-white text-xs font-bold py-3 rounded-lg shadow-sm" id="success-close-btn">
+                            تایید و بازگشت به منو
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MOCK DATA & SCRIPT CORE LOGICS -->
+    <script>
+        // TRANSLATIONS DICTIONARY
+        const i18n = {
+            fa: {
+                restName: 'رستوران لوکس آتلاس',
+                tableNo: 'میز شماره ۱۲',
+                searchPlaceholder: 'جستجوی غذا، نوشیدنی...',
+                sortPopular: '🔥 محبوب‌ترین',
+                sortLowPrice: '💰 ارزان‌ترین',
+                sortHighPrice: '💎 گران‌ترین',
+                sortNewest: '⭐ جدیدترین',
+                promoHeading: '👨‍🍳 پیشنهاد سرآشپز و تخفیف‌ها',
+                menuTitle: 'منوی غذا و نوشیدنی',
+                itemsAvailable: 'مورد موجود',
+                navHome: 'خانه',
+                navMenu: 'منو',
+                navOrders: 'سفارشات',
+                navProfile: 'پروفایل',
+                cartFloatSub: 'سبد سفارش شما',
+                cartFloatCount: 'آیتم انتخابی',
+                cartFloatTotal: 'تومان',
+                ordersTitle: 'لیست سفارشات زنده شما',
+                ordersEmptyTitle: 'سفارشی ثبت نشده است',
+                ordersEmptyDesc: 'شما هنوز غذایی سفارش نداده‌اید. به صفحه منو رفته و سفارش خود را تکمیل کنید.',
+                profileTitle: 'پروفایل کاربری',
+                profileUser: 'مهمان میز شماره ۱۲',
+                profileLang: 'زبان ترجیحی',
+                profileTable: 'شماره میز فعلی',
+                profileKds: 'اتصال به سیستم آشپزخانه (KDS)',
+                profileKdsVal: 'فعال و همگام‌سازی شده',
+                lblCalories: 'کالری',
+                lblPrep: 'زمان آماده‌سازی',
+                lblAllergens: 'حساسیت‌زا',
+                lblIngredients: 'ترکیبات اصلی',
+                lblCustomizations: 'شخصی‌سازی غذا',
+                lblExtraCheese: 'پنیر اضافه',
+                lblExtraSauce: 'سس اضافه',
+                lblRemoveOnion: 'بدون پیاز',
+                lblSpicyLevel: 'میزان تندی غذا',
+                lblCookingNotes: 'یادداشت برای آشپزخانه',
+                spicyMild: 'معمولی',
+                spicyMedium: 'متوسط',
+                spicySpicy: 'خیلی تند 🔥',
+                cookingNotePlaceholder: 'مثال: سس فلفل اضافه ریخته شود...',
+                addToCart: 'افزودن به سبد خرید',
+                cartModalTitle: 'سبد خرید شما',
+                cartModalTable: 'میز شماره ۱۲ (تأیید شده)',
+                cartLblPrepEst: 'مدت زمان تخمینی آماده‌سازی',
+                cartValPrepEst: '۱۵ الی ۲۵ دقیقه',
+                cartLblTableConfirmed: 'میز شماره سفارش',
+                cartLblTotal: 'مجموع سبد خرید',
+                cartSubmitBtn: 'ثبت نهایی و ارسال سفارش به آشپزخانه',
+                successTitle: 'سفارش شما با موفقیت ثبت شد!',
+                successDesc: 'سفارش شما فوراً به بخش آشپزخانه منتقل گردید و با سیستم مرکزی هماهنگ شد.',
+                successLblWaiting: 'زمان انتظار تخمینی',
+                successLblSync: 'کارت دیسپلی آشپزخانه (KDS)',
+                successValSync: 'در حال پخت',
+                successCloseBtn: 'تایید و بازگشت به منو',
+                badgeChef: 'سرآشپز',
+                badgeSoldOut: 'اتمام موجودی',
+                badgeAvailable: 'موجود',
+                badgeDiscount: 'تخفیف',
+                prepTimeMin: 'دقیقه',
+                categories: {
+                    all: 'همه',
+                    breakfast: 'صبحانه',
+                    lunch: 'ناهار',
+                    dinner: 'شام',
+                    appetizer: 'پیش‌غذا',
+                    main: 'غذای اصلی',
+                    dessert: 'دسر',
+                    drinks: 'نوشیدنی'
+                }
+            },
+            en: {
+                restName: 'Atlas Luxury Restaurant',
+                tableNo: 'Table Number 12',
+                searchPlaceholder: 'Search food, drinks...',
+                sortPopular: '🔥 Popularity',
+                sortLowPrice: '💰 Lowest Price',
+                sortHighPrice: '💎 Highest Price',
+                sortNewest: '⭐ Newest',
+                promoHeading: '👨‍🍳 Chef Recommendation & Offers',
+                menuTitle: 'Food & Drinks Menu',
+                itemsAvailable: 'items available',
+                navHome: 'Home',
+                navMenu: 'Menu',
+                navOrders: 'Orders',
+                navProfile: 'Profile',
+                cartFloatSub: 'Your Order Cart',
+                cartFloatCount: 'items selected',
+                cartFloatTotal: 'USD',
+                ordersTitle: 'Your Live Orders List',
+                ordersEmptyTitle: 'No orders placed yet',
+                ordersEmptyDesc: 'You have not ordered any food yet. Go to the menu to complete your order.',
+                profileTitle: 'User Profile',
+                profileUser: 'Guest at Table 12',
+                profileLang: 'Preferred Language',
+                profileTable: 'Current Table No',
+                profileKds: 'Kitchen Display System (KDS)',
+                profileKdsVal: 'Active & Synchronized',
+                lblCalories: 'Calories',
+                lblPrep: 'Prep Time',
+                lblAllergens: 'Allergens',
+                lblIngredients: 'Main Ingredients',
+                lblCustomizations: 'Customize Product',
+                lblExtraCheese: 'Extra Cheese',
+                lblExtraSauce: 'Extra Sauce',
+                lblRemoveOnion: 'Remove Onion',
+                lblSpicyLevel: 'Spiciness Level',
+                lblCookingNotes: 'Notes for Kitchen',
+                spicyMild: 'Mild',
+                spicyMedium: 'Medium',
+                spicySpicy: 'Very Spicy 🔥',
+                cookingNotePlaceholder: 'e.g. extra cheese, well-done...',
+                addToCart: 'Add to Cart',
+                cartModalTitle: 'Your Cart',
+                cartModalTable: 'Table Number 12 (Confirmed)',
+                cartLblPrepEst: 'Est. Prep Time',
+                cartValPrepEst: '15 to 25 mins',
+                cartLblTableConfirmed: 'Order Table No',
+                cartLblTotal: 'Total Cart Amount',
+                cartSubmitBtn: 'Finalize & Send to Kitchen',
+                successTitle: 'Your Order is Submitted!',
+                successDesc: 'Your order was sent immediately to the kitchen KDS.',
+                successLblWaiting: 'Estimated Waiting Time',
+                successLblSync: 'Kitchen Display (KDS)',
+                successValSync: 'Cooking',
+                successCloseBtn: 'Confirm & Back to Menu',
+                badgeChef: 'Chef Special',
+                badgeSoldOut: 'Sold Out',
+                badgeAvailable: 'Available',
+                badgeDiscount: 'Discount',
+                prepTimeMin: 'mins',
+                categories: {
+                    all: 'All',
+                    breakfast: 'Breakfast',
+                    lunch: 'Lunch',
+                    dinner: 'Dinner',
+                    appetizer: 'Appetizers',
+                    main: 'Main Course',
+                    dessert: 'Desserts',
+                    drinks: 'Drinks'
+                }
+            },
+            ar: {
+                restName: 'مطعم أطلس الفاخر',
+                tableNo: 'طاولة رقم ۱۲',
+                searchPlaceholder: 'ابحث عن طعام، شراب...',
+                sortPopular: '🔥 الأكثر شعبية',
+                sortLowPrice: '💰 الأقل سعراً',
+                sortHighPrice: '💎 الأعلى سعراً',
+                sortNewest: '⭐ الأحدث',
+                promoHeading: '👨‍🍳 اقتراح الشيف والعروض',
+                menuTitle: 'قائمة الطعام والشراب',
+                itemsAvailable: 'وجبات متاحة',
+                navHome: 'الرئيسية',
+                navMenu: 'القائمة',
+                navOrders: 'الطلبات',
+                navProfile: 'الملف الشخصي',
+                cartFloatSub: 'سلة طلباتك',
+                cartFloatCount: 'وجبات مختارة',
+                cartFloatTotal: 'دينار',
+                ordersTitle: 'قائمة طلباتك المباشرة',
+                ordersEmptyTitle: 'لم يتم تسجيل أي طلب بعد',
+                ordersEmptyDesc: 'لم تطلب أي طعام بعد. اذهب إلى القائمة لتكملة طلبك.',
+                profileTitle: 'الملف الشخصي',
+                profileUser: 'ضيف في الطاولة ۱۲',
+                profileLang: 'اللغة المفضلة',
+                profileTable: 'رقم الطاولة الحالي',
+                profileKds: 'الاتصال بنظام المطبخ (KDS)',
+                profileKdsVal: 'نشط ومتزامن',
+                lblCalories: 'سعرات حرارية',
+                lblPrep: 'وقت التحضير',
+                lblAllergens: 'مسببات الحساسية',
+                lblIngredients: 'المكونات الرئيسية',
+                lblCustomizations: 'تخصيص الطلب',
+                lblExtraCheese: 'جبن إضافي',
+                lblExtraSauce: 'صلصة إضافية',
+                lblRemoveOnion: 'بدون بصل',
+                lblSpicyLevel: 'درجة حرارة البهارات',
+                lblCookingNotes: 'ملاحظة للمطبخ',
+                spicyMild: 'عادي',
+                spicyMedium: 'متوسط',
+                spicySpicy: 'حار جداً 🔥',
+                cookingNotePlaceholder: 'مثال: بدون بصل، صلصة إضافية...',
+                addToCart: 'إضافة إلى السلة',
+                cartModalTitle: 'سلتك',
+                cartModalTable: 'طاولة رقم ۱۲ (مؤكد)',
+                cartLblPrepEst: 'وقت التحضير المقدر',
+                cartValPrepEst: '۱۵ إلى ۲۵ دقيقة',
+                cartLblTableConfirmed: 'رقم الطاولة للطلب',
+                cartLblTotal: 'مجموع السلة',
+                cartSubmitBtn: 'تأكيد وإرسال الطلب للمطبخ',
+                successTitle: 'تم تسجيل طلبك بنجاح!',
+                successDesc: 'تم إرسال طلبك فوراً إلى شاشات المطبخ المركزي.',
+                successLblWaiting: 'الوقت المقدر للانتظار',
+                successLblSync: 'شاشة عرض المطبخ (KDS)',
+                successValSync: 'جاري الطهي',
+                successCloseBtn: 'تأكيد والعودة للقائمة',
+                badgeChef: 'مميز الشيف',
+                badgeSoldOut: 'نفذت',
+                badgeAvailable: 'متاح',
+                badgeDiscount: 'خصم',
+                prepTimeMin: 'دقائق',
+                categories: {
+                    all: 'الكل',
+                    breakfast: 'فطور',
+                    lunch: 'غداء',
+                    dinner: 'عشاء',
+                    appetizer: 'مقبلات',
+                    main: 'طبق رئيسي',
+                    dessert: 'حلويات',
+                    drinks: 'مشروبات'
+                }
+            },
+            tr: {
+                restName: 'Atlas Lüks Restoranı',
+                tableNo: 'Masa Numarası 12',
+                searchPlaceholder: 'Yiyecek, içecek ara...',
+                sortPopular: '🔥 Popülerlik',
+                sortLowPrice: '💰 En Düşük Fiyat',
+                sortHighPrice: '💎 En Yüksek Fiyat',
+                sortNewest: '⭐ En Yeni',
+                promoHeading: '👨‍🍳 Şefin Önerisi ve Kampanyalar',
+                menuTitle: 'Yiyecek & İçecek Menüsü',
+                itemsAvailable: 'ürün mevcut',
+                navHome: 'Anasayfa',
+                navMenu: 'Menü',
+                navOrders: 'Siparişler',
+                navProfile: 'Profil',
+                cartFloatSub: 'Sipariş Sepetiniz',
+                cartFloatCount: 'ürün seçildi',
+                cartFloatTotal: 'TL',
+                ordersTitle: 'Canlı Sipariş Listeniz',
+                ordersEmptyTitle: 'Henüz sipariş verilmedi',
+                ordersEmptyDesc: 'Henüz yemek siparişi vermediniz. Siparişinizi tamamlamak için menüye gidin.',
+                profileTitle: 'Kullanıcı Profili',
+                profileUser: 'Masa 12 Misafiri',
+                profileLang: 'Tercih Edilen Dil',
+                profileTable: 'Masa No',
+                profileKds: 'Mutfak Ekranı Bağlantısı (KDS)',
+                profileKdsVal: 'Aktif ve Senkronize',
+                lblCalories: 'Kalori',
+                lblPrep: 'Hazırlama Süresi',
+                lblAllergens: 'Alerjenler',
+                lblIngredients: 'Ana Malzemeler',
+                lblCustomizations: 'Ürünü Özelleştir',
+                lblExtraCheese: 'Ekstra Peynir',
+                lblExtraSauce: 'Ekstra Sos',
+                lblRemoveOnion: 'Soğansız',
+                lblSpicyLevel: 'Acı Seviyesi',
+                lblCookingNotes: 'Mutfak Notu',
+                spicyMild: 'Normal',
+                spicyMedium: 'Orta',
+                spicySpicy: 'Çok Acı 🔥',
+                cookingNotePlaceholder: 'örn. soğansız, ekstra çıtır...',
+                addToCart: 'Sepete Ekle',
+                cartModalTitle: 'Sepetiniz',
+                cartModalTable: 'Masa Numarası 12 (Onaylandı)',
+                cartLblPrepEst: 'Tahmini Hazırlama Süresi',
+                cartValPrepEst: '15 - 25 dakika',
+                cartLblTableConfirmed: 'Masa Numarası',
+                cartLblTotal: 'Sepet Toplamı',
+                cartSubmitBtn: 'Siparişi Mutfağa Gönder',
+                successTitle: 'Siparişiniz Alındı!',
+                successDesc: 'Siparişiniz KDS mutfak sistemine başarıyla gönderildi.',
+                successLblWaiting: 'Tahmini Bekleme Süresi',
+                successLblSync: 'Mutfak Ekran Durumu (KDS)',
+                successValSync: 'Hazırlanıyor',
+                successCloseBtn: 'Onayla ve Menüye Dön',
+                badgeChef: 'Şef Özel',
+                badgeSoldOut: 'Tükendi',
+                badgeAvailable: 'Mevcut',
+                badgeDiscount: 'İndirim',
+                prepTimeMin: 'dk',
+                categories: {
+                    all: 'Tümü',
+                    breakfast: 'Kahvaltı',
+                    lunch: 'Öğle Yemeği',
+                    dinner: 'Akşam Yemeği',
+                    appetizer: 'Mezeler',
+                    main: 'Ana Yemekler',
+                    dessert: 'Tatlılar',
+                    drinks: 'İçecekler'
+                }
+            }
+        };
+
+        // MOCK FOOD DATA
+        const foodsData = [
+            {
+                id: 'food-1',
+                nameFa: 'همبرگر سلطنتی آتلاس',
+                nameEn: 'Atlas Royal Beef Burger',
+                nameAr: 'برجر لحم أطلس الملكي',
+                nameTr: 'Atlas Kraliyet Biftek Burger',
+                descFa: 'گوشت گوساله خالص ۱۵۰ گرمی به همراه پنیر گودا، کاهو، گوجه و سس باربیکیو اختصاصی اطلس.',
+                descEn: '150g pure beef patty, Gouda cheese, lettuce, tomato, and signature Atlas BBQ sauce.',
+                descAr: '۱۵۰ جرام لحم بقري صافي، جبنة جودا، خس، طماطم، وصلصة باربيكيو أطلس الخاصة.',
+                descTr: '150g saf dana köftesi, Gouda peyniri, marul, domates ve özel Atlas barbekü sosu.',
+                price: 185000,
+                prepTime: 15,
+                rating: 4.8,
+                availability: true,
+                discount: 15, // percent
+                isChef: true,
+                category: 'main',
+                image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80',
+                calories: 680,
+                ingredientsFa: 'گوشت گوساله، پنیر گودا، نان مکدونالد، سس باربیکیو، خیارشور',
+                ingredientsEn: 'Beef, Gouda cheese, Bun, BBQ sauce, Pickles',
+                ingredientsAr: 'لحم بقري، جبنة جودا، خبز، صلصة باربيكيو، مخلل',
+                ingredientsTr: 'Dana eti, Gouda peyniri, Burger ekmeği, Barbekü sosu, Turşu',
+                allergensFa: 'گلوتن، لاکتوز',
+                allergensEn: 'Gluten, Lactose',
+                allergensAr: 'الغلوتين، اللاكتوز',
+                allergensTr: 'Gluten, Laktoz'
+            },
+            {
+                id: 'food-2',
+                nameFa: 'پیتزا دیاوولا تند',
+                nameEn: 'Spicy Diavola Pizza',
+                nameAr: 'بيتزا ديافولا الحارة',
+                nameTr: 'Acılı Diavola Pizza',
+                descFa: 'پیتزا ایتالیایی نازک با سالامی تند، پنیر موزارلا، فلفل هالوپینو و سس گوجه فرنگی تند.',
+                descEn: 'Thin-crust Italian pizza with spicy salami, mozzarella, jalapeno, and spicy tomato sauce.',
+                descAr: 'بيتزا إيطالية رقيقة مع سلامي حار، موزاريللا، هالابينو، وصلصة طماطم حارة.',
+                descTr: 'İnce hamur İtalyan pizzası, acı salam, mozzarella, jalapeno ve acı domates sosu.',
+                price: 240000,
+                prepTime: 18,
+                rating: 4.9,
+                availability: true,
+                discount: 0,
+                isChef: true,
+                category: 'main',
+                image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80',
+                calories: 820,
+                ingredientsFa: 'خمیر دست‌ساز پیتزا، سالامی تند، موزارلا، هالوپینو، گوجه فرنگی',
+                ingredientsEn: 'Handmade dough, Spicy Salami, Mozzarella, Jalapeno, Tomatoes',
+                ingredientsAr: 'عجين يدوي، سلامي حار، موزاريللا، هالابينو، طماطم',
+                ingredientsTr: 'El yapımı hamur, Acı salam, Mozzarella, Jalapeno, Domates',
+                allergensFa: 'گلوتن، لاکتوز',
+                allergensEn: 'Gluten, Lactose',
+                allergensAr: 'الغلوتين، اللاكتوز',
+                allergensTr: 'Gluten, Laktoz'
+            },
+            {
+                id: 'food-3',
+                nameFa: 'پاستا آلفردو با مرغ',
+                nameEn: 'Chicken Fettuccine Alfredo',
+                nameAr: 'باستا ألفريدو بالدجاج',
+                nameTr: 'Tavuklu Fettuccine Alfredo',
+                descFa: 'پاستا فتوچینی لذیذ با سس خامه و قارچ، مرغ گریل شده مرینیت شده و پنیر پارمسان.',
+                descEn: 'Delicious fettuccine pasta with creamy mushroom sauce, grilled marinated chicken breast, and Parmesan.',
+                descAr: 'معكرونة فيتوتشيني اللذيذة بصلصة الفطر الكريمة، صدر دجاج متبل مشوي، وجبنة بارميزان.',
+                descTr: 'Kremalı mantar soslu fettuccine makarna, ızgara marine tavuk göğsü ve Parmesan peyniri.',
+                price: 195000,
+                prepTime: 20,
+                rating: 4.7,
+                availability: true,
+                discount: 10,
+                isChef: false,
+                category: 'lunch',
+                image: 'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=400&q=80',
+                calories: 740,
+                ingredientsFa: 'فتوچینی، سینه مرغ، قارچ تازه، خامه، پارمسان، سیر',
+                ingredientsEn: 'Fettuccine, Chicken breast, Mushroom, Cream, Parmesan, Garlic',
+                ingredientsAr: 'فيتوتشيني، صدر دجاج، فطر طازج، كريمة، بارميزان، ثوم',
+                ingredientsTr: 'Fettuccine, Tavuk göğsü, Mantar, Krema, Parmesan, Sarımsak',
+                allergensFa: 'لاکتوز، گلوتن',
+                allergensEn: 'Lactose, Gluten',
+                allergensAr: 'اللاكتوز، الغلوتين',
+                allergensTr: 'Laktoz, Gluten'
+            },
+            {
+                id: 'food-4',
+                nameFa: 'سیب زمینی سرخ شده مخصوص اطلس',
+                nameEn: 'Atlas Loaded Fries',
+                nameAr: 'بطاطا مقلية خاصة أطلس',
+                nameTr: 'Atlas Özel Soslu Patates Kızartması',
+                descFa: 'سیب زمینی سرخ شده ترد طلایی با ادویه مخصوص، سس پنیر چدار آب شده و پیازچه.',
+                descEn: 'Crispy golden French fries with signature spices, melted Cheddar cheese sauce, and chives.',
+                descAr: 'بطاطا مقلية مقرمشة مع توابل خاصة، صلصة جبنة تشيدر ذائبة، وبصل أخضر.',
+                descTr: 'Özel baharatlı çıtır patates kızartması, eritilmiş Cheddar peynir sosu ve frenk soğanı.',
+                price: 95000,
+                prepTime: 12,
+                rating: 4.6,
+                availability: true,
+                discount: 0,
+                isChef: false,
+                category: 'appetizer',
+                image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&q=80',
+                calories: 450,
+                ingredientsFa: 'سیب زمینی بلژیکی، چدار آب شده، پیازچه، ادویه نمکی',
+                ingredientsEn: 'Belgian Fries, Cheddar, Chives, Salt spices',
+                ingredientsAr: 'بطاطا بلجيكية، تشيدر، بصل أخضر، بهارات مملحة',
+                ingredientsTr: 'Belçika patatesi, Cheddar, Frenk soğanı, Tuzlu baharat',
+                allergensFa: 'لاکتوز',
+                allergensEn: 'Lactose',
+                allergensAr: 'اللاكتوز',
+                allergensTr: 'Laktoz'
+            },
+            {
+                id: 'food-5',
+                nameFa: 'کیک شکلاتی خیس بلژیکی',
+                nameEn: 'Belgian Fudge Lava Cake',
+                nameAr: 'كعكة الشوكولاتة البلجيكية',
+                nameTr: 'Belçika Çikolatalı Islak Kek',
+                descFa: 'دسر کیک شکلاتی گرم باشکوه با هسته شکلات بلژیکی آب شده جاری به همراه یک اسکوپ بستنی وانیلی.',
+                descEn: 'Warm rich chocolate lava cake with flowing melted Belgian chocolate core, served with vanilla ice cream.',
+                descAr: 'كعكة لاصهار الشوكولاتة الدافئة الغنية بالشوكولاتة البلجيكية، تقدم مع الآيس كريم بالفانيليا.',
+                descTr: 'Akan sıcak Belçika çikolatalı lav kek, yanında vanilyalı dondurma ile servis edilir.',
+                price: 110000,
+                prepTime: 10,
+                rating: 4.9,
+                availability: true,
+                discount: 20,
+                isChef: true,
+                category: 'dessert',
+                image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=400&q=80',
+                calories: 510,
+                ingredientsFa: 'آرد، شکلات بلژیکی ۷۰٪، تخم مرغ، شکر، کره، بستنی وانیلی',
+                ingredientsEn: 'Flour, 70% Belgian chocolate, Eggs, Sugar, Butter, Vanilla ice cream',
+                ingredientsAr: 'دقيق، شوكولاتة بلجيكية ۷۰٪، بيض، سكر، زبدة، آيس كريم فانيليا',
+                ingredientsTr: 'Un, %70 Belçika çikolatası, Yumurta, Şeker, Tereyağı, Vanilyalı dondurma',
+                allergensFa: 'تخم مرغ، گلوتن، لاکتوز',
+                allergensEn: 'Eggs, Gluten, Lactose',
+                allergensAr: 'البيض، الغلوتين، اللاكتوز',
+                allergensTr: 'Yumurta, Gluten, Laktoz'
+            },
+            {
+                id: 'food-6',
+                nameFa: 'موکتیل بلوبری موهیتو',
+                nameEn: 'Blueberry Mojito Mocktail',
+                nameAr: 'موكتيل بلوبري موهيتو',
+                nameTr: 'Yaban Mersinli Mojito Kokteyl',
+                descFa: 'نوشیدنی خنک و گوارا با عصاره بلوبری تازه، لیموترش، نعناع تازه و آب گازدار.',
+                descEn: 'Refreshing cold drink with fresh blueberry puree, lime, fresh mint, and sparkling soda.',
+                descAr: 'مشروب بارد ومنعش بلمسة بلوبيري طازج، ليمون، نعناع طازج، صودا فوارة.',
+                descTr: 'Taze yaban mersini püresi, misket limonu, taze nane ve maden suyu ile serinletici soğuk içecek.',
+                price: 75000,
+                prepTime: 5,
+                rating: 4.5,
+                availability: true,
+                discount: 0,
+                isChef: false,
+                category: 'drinks',
+                image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80',
+                calories: 180,
+                ingredientsFa: 'بلوبری، لیمو، نعناع، شکر قهوه‌ای، آب گازدار، یخ',
+                ingredientsEn: 'Blueberry, Lime, Mint, Brown sugar, Sparkling water, Ice',
+                ingredientsAr: 'بلوبيري، ليمون، نعناع، سكر بني، مياه فوارة، ثلج',
+                ingredientsTr: 'Yaban mersini, Misket limonu, Nane, Esmer şeker, Soda, Buz',
+                allergensFa: 'ندارد',
+                allergensEn: 'None',
+                allergensAr: 'لا يوجد',
+                allergensTr: 'Yok'
+            }
+        ];
+
+        // DYNAMIC STATE SYSTEM
+        let currentLang = 'fa';
+        let currentTab = 'home';
+        let cart = [];
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let sortOption = 'popular';
+
+        let activeSpicyLevel = 'mild';
+        let activeNote = '';
+        let currentSelectedFood = null;
+        let currentSelectedFoodQty = 1;
+
+        // INITIALIZATION
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCategories();
+            renderPromos();
+            renderFoods();
+            updateCartDisplay();
+            initPullToRefresh();
+            setupLangSwitcher();
+            applyLanguageStyle();
+        });
+
+        // LANGUAGE MANAGER
+        function setupLangSwitcher() {
+            const switcher = document.getElementById('lang-switcher');
+            switcher.addEventListener('change', (e) => {
+                currentLang = e.target.value;
+                applyLanguageStyle();
+            });
+        }
+
+        function applyLanguageStyle() {
+            const dict = i18n[currentLang];
+            const isRTL = (currentLang === 'fa' || currentLang === 'ar');
+
+            // Apply direction and fonts
+            const rootContainer = document.querySelector('.max-w-md');
+            rootContainer.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
+            rootContainer.classList.toggle('text-right', isRTL);
+            rootContainer.classList.toggle('text-left', !isRTL);
+
+            // Change search alignment
+            const searchInput = document.getElementById('food-search');
+            searchInput.style.textAlign = isRTL ? 'right' : 'left';
+
+            // Localize text static blocks
+            document.getElementById('rest-name').textContent = dict.restName;
+            document.getElementById('header-table-no').textContent = dict.tableNo;
+            document.getElementById('food-search').placeholder = dict.searchPlaceholder;
+            document.getElementById('promo-heading').innerHTML = `<span>👨‍🍳</span> ${dict.promoHeading}`;
+            document.getElementById('menu-title-heading').textContent = dict.menuTitle;
+
+            // Nav Labels
+            document.getElementById('nav-lbl-home').textContent = dict.navHome;
+            document.getElementById('nav-lbl-menu').textContent = dict.navMenu;
+            document.getElementById('nav-lbl-orders').textContent = dict.navOrders;
+            document.getElementById('nav-lbl-profile').textContent = dict.navProfile;
+
+            // Sort Option translations
+            const sortSel = document.getElementById('sort-selector');
+            sortSel.options[0].text = dict.sortPopular;
+            sortSel.options[1].text = dict.sortLowPrice;
+            sortSel.options[2].text = dict.sortHighPrice;
+            sortSel.options[3].text = dict.sortNewest;
+
+            // Profile View
+            document.getElementById('view-profile-title').textContent = dict.profileTitle;
+            document.getElementById('profile-user-title').textContent = dict.profileUser;
+            document.getElementById('profile-lbl-lang').textContent = dict.profileLang;
+            document.getElementById('profile-lbl-table').textContent = dict.profileTable;
+            document.getElementById('profile-lbl-kds').textContent = dict.profileKds;
+            document.getElementById('profile-val-kds').textContent = dict.profileKdsVal;
+            document.getElementById('profile-val-lang').textContent = currentLang === 'fa' ? 'فارسی (RTL)' : currentLang === 'en' ? 'English (LTR)' : currentLang === 'ar' ? 'العربية (RTL)' : 'Türkçe (LTR)';
+
+            // Orders View
+            document.getElementById('view-orders-title').textContent = dict.ordersTitle;
+            document.getElementById('orders-empty-title').textContent = dict.ordersEmptyTitle;
+            document.getElementById('orders-empty-desc').textContent = dict.ordersEmptyDesc;
+
+            // Success View
+            document.getElementById('success-title').textContent = dict.successTitle;
+            document.getElementById('success-desc').textContent = dict.successDesc;
+            document.getElementById('success-lbl-waiting').textContent = dict.successLblWaiting;
+            document.getElementById('success-lbl-sync').textContent = dict.successLblSync;
+            document.getElementById('success-val-sync').textContent = dict.successValSync;
+            document.getElementById('success-close-btn').textContent = dict.successCloseBtn;
+
+            // Product details labels
+            document.getElementById('lbl-calories').textContent = dict.lblCalories;
+            document.getElementById('lbl-prep').textContent = dict.lblPrep;
+            document.getElementById('lbl-allergens').textContent = dict.lblAllergens;
+            document.getElementById('lbl-ingredients').textContent = dict.lblIngredients;
+            document.getElementById('lbl-customizations').textContent = dict.lblCustomizations;
+            document.getElementById('lbl-extra-cheese').textContent = dict.lblExtraCheese;
+            document.getElementById('lbl-extra-sauce').textContent = dict.lblExtraSauce;
+            document.getElementById('lbl-remove-onion').textContent = dict.lblRemoveOnion;
+            document.getElementById('lbl-opt-spicy').textContent = dict.lblSpicyLevel;
+            document.getElementById('lbl-cooking-notes').textContent = dict.lblCookingNotes;
+            document.getElementById('cooking-note-input').placeholder = dict.cookingNotePlaceholder;
+            document.getElementById('spicy-mild').textContent = dict.spicyMild;
+            document.getElementById('spicy-medium').textContent = dict.spicyMedium;
+            document.getElementById('spicy-spicy').textContent = dict.spicySpicy;
+
+            // Cart Modal labels
+            document.getElementById('cart-modal-title').textContent = dict.cartModalTitle;
+            document.getElementById('cart-modal-table').textContent = dict.cartModalTable;
+            document.getElementById('cart-lbl-prep-est').textContent = dict.cartLblPrepEst;
+            document.getElementById('cart-val-prep-est').textContent = dict.cartValPrepEst;
+            document.getElementById('cart-lbl-table-confirmed').textContent = dict.cartLblTableConfirmed;
+            document.getElementById('cart-lbl-total').textContent = dict.cartLblTotal;
+            document.getElementById('cart-submit-btn').textContent = dict.cartSubmitBtn;
+
+            // Re-render components with translated data
+            renderCategories();
+            renderPromos();
+            renderFoods();
+            updateCartDisplay();
+        }
+
+        // TAB NAVIGATION
+        function switchTab(tabId) {
+            currentTab = tabId;
+
+            // Hide/Show screens
+            document.getElementById('view-orders').classList.toggle('hidden', tabId !== 'orders');
+            document.getElementById('view-profile').classList.toggle('hidden', tabId !== 'profile');
+
+            // Toggle active styles on buttons
+            const buttons = ['home', 'menu', 'orders', 'profile'];
+            buttons.forEach(btn => {
+                const element = document.getElementById(`nav-btn-${btn}`);
+                if (btn === tabId || (tabId === 'menu' && btn === 'menu') || (tabId === 'home' && btn === 'home')) {
+                    element.classList.add('text-brand-primary');
+                    element.classList.remove('text-brand-textMuted');
+                } else {
+                    element.classList.remove('text-brand-primary');
+                    element.classList.add('text-brand-textMuted');
+                }
+            });
+        }
+
+        // CATEGORY TABS
+        function renderCategories() {
+            const container = document.getElementById('categories-tabs');
+            container.innerHTML = '';
+            const dict = i18n[currentLang];
+            const list = ['all', 'breakfast', 'lunch', 'dinner', 'appetizer', 'main', 'dessert', 'drinks'];
+
+            list.forEach(cat => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.onclick = () => filterCategory(cat);
+                const isActive = activeCategory === cat;
+                button.className = `px-4 py-2 rounded-lg text-xs font-bold transition-all ${
+                    isActive
+                        ? 'bg-brand-primary text-white shadow-md'
+                        : 'bg-brand-card text-brand-textMuted border border-brand-border hover:bg-brand-cardHover'
+                }`;
+                button.textContent = dict.categories[cat];
+                container.appendChild(button);
+            });
+        }
+
+        function filterCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderFoods();
+        }
+
+        // SEARCH & SORT EVENT LISTENERS
+        document.getElementById('food-search').addEventListener('input', (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderFoods();
+        });
+
+        document.getElementById('sort-selector').addEventListener('change', (e) => {
+            sortOption = e.target.value;
+            renderFoods();
+        });
+
+        // PROMOS RENDER
+        function renderPromos() {
+            const container = document.getElementById('horizontal-promos');
+            container.innerHTML = '';
+            const dict = i18n[currentLang];
+
+            const promos = foodsData.filter(f => f.isChef || f.discount > 0);
+            promos.forEach(item => {
+                const name = currentLang === 'fa' ? item.nameFa : currentLang === 'en' ? item.nameEn : currentLang === 'ar' ? item.nameAr : item.nameTr;
+                const desc = currentLang === 'fa' ? item.descFa : currentLang === 'en' ? item.descEn : currentLang === 'ar' ? item.descAr : item.descTr;
+
+                const promoCard = document.createElement('div');
+                promoCard.className = 'min-w-[280px] max-w-[280px] bg-brand-card border border-brand-border rounded-lg overflow-hidden flex flex-col justify-between p-3 gap-2 relative shadow-md';
+                promoCard.innerHTML = `
+                    <div class="flex gap-3 text-right">
+                        <img src="${item.image}" alt="${name}" class="w-20 h-20 object-cover rounded-md flex-shrink-0">
+                        <div class="space-y-1 overflow-hidden">
+                            <span class="badge bg-brand-primary/20 text-brand-primary text-[8px] font-bold px-1.5 py-0.5 rounded-sm">
+                                ${item.isChef ? '👨‍🍳 ' + dict.badgeChef : '🔥 ' + dict.badgeDiscount + ' ' + item.discount + '%'}
+                            </span>
+                            <h3 class="text-xs font-bold text-brand-textHigh truncate">${name}</h3>
+                            <p class="text-[10px] text-brand-textMuted line-clamp-2 leading-tight">${desc}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-brand-border/40 pt-2">
+                        <div class="text-right">
+                            <span class="block text-[10px] text-brand-primary font-black">${item.price.toLocaleString()} ${dict.cartFloatTotal}</span>
+                        </div>
+                        <button onclick="openProductModal('${item.id}')" class="w-7 h-7 bg-brand-primary hover:bg-brand-primaryHover text-white rounded-full flex items-center justify-center font-bold text-md transition-all">+</button>
+                    </div>
+                `;
+                container.appendChild(promoCard);
+            });
+        }
+
+        // FOODS GRID RENDER
+        function renderFoods() {
+            const container = document.getElementById('foods-grid');
+            container.innerHTML = '';
+            const dict = i18n[currentLang];
+
+            // Filter
+            let filtered = foodsData;
+            if (activeCategory !== 'all') {
+                filtered = filtered.filter(f => f.category === activeCategory);
+            }
+            if (searchQuery !== '') {
+                filtered = filtered.filter(f => {
+                    const name = (f.nameFa + f.nameEn + f.nameAr + f.nameTr).toLowerCase();
+                    const desc = (f.descFa + f.descEn + f.descAr + f.descTr).toLowerCase();
+                    return name.includes(searchQuery) || desc.includes(searchQuery);
+                });
+            }
+
+            // Sort
+            if (sortOption === 'low-price') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortOption === 'high-price') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortOption === 'newest') {
+                // Mock latest order using id order
+                filtered.sort((a, b) => b.id.localeCompare(a.id));
+            } else {
+                // Popularity (Mock rating)
+                filtered.sort((a, b) => b.rating - a.rating);
+            }
+
+            // Update badge
+            document.getElementById('item-count-badge').textContent = `${filtered.length} ${dict.itemsAvailable}`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="text-center text-xs text-brand-textMuted py-8">موردی یافت نشد.</p>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const name = currentLang === 'fa' ? item.nameFa : currentLang === 'en' ? item.nameEn : currentLang === 'ar' ? item.nameAr : item.nameTr;
+                const desc = currentLang === 'fa' ? item.descFa : currentLang === 'en' ? item.descEn : currentLang === 'ar' ? item.descAr : item.descTr;
+
+                const card = document.createElement('div');
+                card.className = 'bg-brand-card border border-brand-border p-3 rounded-md flex gap-3 hover:border-brand-primary/40 transition-all duration-300 relative fade-in';
+                card.innerHTML = `
+                    <div class="relative w-24 h-24 flex-shrink-0 rounded-md overflow-hidden bg-brand-bg">
+                        <img src="${item.image}" alt="${name}" class="w-full h-full object-cover">
+                        ${item.isChef ? `<span class="absolute top-1 right-1 bg-brand-primary text-white text-[8px] font-bold px-1 rounded-sm">${dict.badgeChef}</span>` : ''}
+                    </div>
+                    <div class="flex-grow flex flex-col justify-between text-right overflow-hidden">
+                        <div class="space-y-1">
+                            <h4 class="text-xs font-black text-brand-textHigh truncate">${name}</h4>
+                            <p class="text-[10px] text-brand-textMuted line-clamp-2 leading-relaxed">${desc}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="text-xs font-black text-brand-primary">${item.price.toLocaleString()} ${dict.cartFloatTotal}</span>
+                            <div class="flex items-center gap-1.5 text-[10px] text-brand-textMuted">
+                                <span>⏱️ ${item.prepTime} ${dict.prepTimeMin}</span>
+                                <span>⭐ ${item.rating}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="openProductModal('${item.id}')" class="absolute bottom-3 left-3 w-8 h-8 bg-brand-primary hover:bg-brand-primaryHover text-white rounded-full flex items-center justify-center font-bold text-lg shadow transition-all active:scale-95">+</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // PULL TO REFRESH SIMULATION
+        let touchStart = 0;
+        function initPullToRefresh() {
+            const container = document.getElementById('main-scroll-container');
+            const pullIndicator = document.getElementById('pull-indicator');
+            const pullText = document.getElementById('pull-text');
+
+            window.addEventListener('touchstart', (e) => {
+                if (window.scrollY === 0) {
+                    touchStart = e.touches[0].clientY;
+                }
+            });
+
+            window.addEventListener('touchmove', (e) => {
+                const touchMove = e.touches[0].clientY;
+                const distance = touchMove - touchStart;
+
+                if (window.scrollY === 0 && distance > 0 && distance < 80) {
+                    pullIndicator.style.height = `${distance}px`;
+                    pullText.textContent = currentLang === 'fa' ? 'بکشید برای به‌روزرسانی...' : 'Pull to refresh...';
+                }
+            });
+
+            window.addEventListener('touchend', () => {
+                const currentHeight = parseInt(pullIndicator.style.height);
+                if (currentHeight > 50) {
+                    pullIndicator.style.height = '40px';
+                    pullText.textContent = currentLang === 'fa' ? 'در حال به‌روزرسانی...' : 'Updating...';
+
+                    // Show Skeleton loader
+                    document.getElementById('skeleton-loader').classList.remove('hidden');
+                    document.getElementById('foods-grid').classList.add('hidden');
+
+                    setTimeout(() => {
+                        pullIndicator.style.height = '0px';
+                        document.getElementById('skeleton-loader').classList.add('hidden');
+                        document.getElementById('foods-grid').classList.remove('hidden');
+                        renderFoods();
+                    }, 1200);
+                } else {
+                    pullIndicator.style.height = '0px';
+                }
+            });
+        }
+
+        // PRODUCT DETAIL MODAL MANAGEMENT
+        function openProductModal(foodId) {
+            const food = foodsData.find(f => f.id === foodId);
+            if (!food) return;
+
+            currentSelectedFood = food;
+            currentSelectedFoodQty = 1;
+            activeSpicyLevel = 'mild';
+
+            // Reset options checkboxes
+            document.getElementById('opt-extra-cheese').checked = false;
+            document.getElementById('opt-extra-sauce').checked = false;
+            document.getElementById('opt-remove-onion').checked = false;
+            document.getElementById('cooking-note-input').value = '';
+
+            const name = currentLang === 'fa' ? food.nameFa : currentLang === 'en' ? food.nameEn : currentLang === 'ar' ? food.nameAr : food.nameTr;
+            const desc = currentLang === 'fa' ? food.descFa : currentLang === 'en' ? food.descEn : currentLang === 'ar' ? food.descAr : food.descTr;
+            const ingredients = currentLang === 'fa' ? food.ingredientsFa : currentLang === 'en' ? food.ingredientsEn : currentLang === 'ar' ? food.ingredientsAr : food.ingredientsTr;
+            const allergens = currentLang === 'fa' ? food.allergensFa : currentLang === 'en' ? food.allergensEn : currentLang === 'ar' ? food.allergensAr : food.allergensTr;
+
+            document.getElementById('detail-img').src = food.image;
+            document.getElementById('detail-name').textContent = name;
+            document.getElementById('detail-desc').textContent = desc;
+            document.getElementById('detail-calories').textContent = `${food.calories} kcal`;
+            document.getElementById('detail-prep').textContent = `${food.prepTime} ${i18n[currentLang].prepTimeMin}`;
+            document.getElementById('detail-allergens').textContent = allergens;
+            document.getElementById('detail-ingredients').textContent = ingredients;
+
+            const badge = document.getElementById('detail-badge');
+            if (food.discount > 0) {
+                badge.textContent = `🔥 ${food.discount}% İndirim`;
+                badge.classList.remove('hidden');
+            } else if (food.isChef) {
+                badge.textContent = `👨‍🍳 Şefin Tercihi`;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            updateModalQtyDisplay();
+            setSpicyLevel('mild');
+
+            document.getElementById('product-detail-modal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-detail-modal').classList.add('hidden');
+        }
+
+        function changeModalQty(amount) {
+            currentSelectedFoodQty = Math.max(1, currentSelectedFoodQty + amount);
+            updateModalQtyDisplay();
+        }
+
+        function updateModalQtyDisplay() {
+            document.getElementById('modal-qty').textContent = currentSelectedFoodQty;
+
+            // Calculate active single price with additions
+            let base = currentSelectedFood.price;
+            if (document.getElementById('opt-extra-cheese').checked) base += 15000;
+            if (document.getElementById('opt-extra-sauce').checked) base += 8000;
+
+            const total = base * currentSelectedFoodQty;
+            const label = i18n[currentLang].addToCart;
+            document.getElementById('add-to-cart-btn').textContent = `${label} (${total.toLocaleString()} ${i18n[currentLang].cartFloatTotal})`;
+        }
+
+        // Attach listeners to checkboxes to instantly update modal CTA price
+        document.getElementById('opt-extra-cheese').addEventListener('change', updateModalQtyDisplay);
+        document.getElementById('opt-extra-sauce').addEventListener('change', updateModalQtyDisplay);
+
+        function setSpicyLevel(level) {
+            activeSpicyLevel = level;
+            const levels = ['mild', 'medium', 'spicy'];
+            levels.forEach(lvl => {
+                const btn = document.getElementById(`spicy-${lvl}`);
+                if (lvl === level) {
+                    btn.className = 'py-1.5 rounded bg-brand-primary text-white';
+                } else {
+                    btn.className = 'py-1.5 rounded bg-brand-card text-brand-textMuted';
+                }
+            });
+        }
+
+        function appendNote(noteText) {
+            const input = document.getElementById('cooking-note-input');
+            const spacer = input.value ? '، ' : '';
+            input.value += spacer + noteText;
+        }
+
+        // CONFIRM ADD TO CART
+        function confirmAddToCart() {
+            const cheese = document.getElementById('opt-extra-cheese').checked;
+            const sauce = document.getElementById('opt-extra-sauce').checked;
+            const onion = document.getElementById('opt-remove-onion').checked;
+            const note = document.getElementById('cooking-note-input').value.trim();
+
+            const extraDetails = [];
+            let priceAdjustment = 0;
+            if (cheese) {
+                extraDetails.push(i18n[currentLang].lblExtraCheese);
+                priceAdjustment += 15000;
+            }
+            if (sauce) {
+                extraDetails.push(i18n[currentLang].lblExtraSauce);
+                priceAdjustment += 8000;
+            }
+            if (onion) {
+                extraDetails.push(i18n[currentLang].lblRemoveOnion);
+            }
+
+            // Create unique cart identifier based on customizations
+            const cartItem = {
+                id: currentSelectedFood.id + '-' + cheese + '-' + sauce + '-' + onion + '-' + activeSpicyLevel + '-' + note,
+                foodId: currentSelectedFood.id,
+                qty: currentSelectedFoodQty,
+                unitPrice: currentSelectedFood.price + priceAdjustment,
+                cheese,
+                sauce,
+                onion,
+                spicy: activeSpicyLevel,
+                note,
+                extras: extraDetails
+            };
+
+            const existing = cart.find(item => item.id === cartItem.id);
+            if (existing) {
+                existing.qty += cartItem.qty;
+            } else {
+                cart.push(cartItem);
+            }
+
+            closeProductModal();
+            updateCartDisplay();
+        }
+
+        // UPDATE CART SYSTEM
+        function updateCartDisplay() {
+            const count = cart.reduce((total, item) => total + item.qty, 0);
+            const total = cart.reduce((total, item) => total + (item.unitPrice * item.qty), 0);
+            const dict = i18n[currentLang];
+
+            // Render floating banner visibility
+            const wrapper = document.getElementById('floating-cart-wrapper');
+            if (count > 0) {
+                wrapper.classList.remove('hidden');
+                document.getElementById('cart-float-count').textContent = `${count} ${dict.cartFloatCount}`;
+                document.getElementById('cart-float-total').textContent = `${total.toLocaleString()} ${dict.cartFloatTotal}`;
+            } else {
+                wrapper.classList.add('hidden');
+            }
+
+            // Update badge count on orders tab
+            const badge = document.getElementById('orders-badge-count');
+            if (count > 0) {
+                badge.classList.remove('hidden');
+                badge.textContent = count;
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // CART MODAL MANAGEMENT
+        function openCartModal() {
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+            const dict = i18n[currentLang];
+
+            cart.forEach(item => {
+                const food = foodsData.find(f => f.id === item.foodId);
+                const name = currentLang === 'fa' ? food.nameFa : currentLang === 'en' ? food.nameEn : currentLang === 'ar' ? food.nameAr : food.nameTr;
+
+                const itemRow = document.createElement('div');
+                itemRow.className = 'bg-brand-bg/60 p-3 rounded-md border border-brand-border flex items-center justify-between gap-3 text-right';
+                itemRow.innerHTML = `
+                    <div class="space-y-1 overflow-hidden flex-grow">
+                        <h4 class="text-xs font-black text-brand-textHigh truncate">${name}</h4>
+                        ${item.extras.length > 0 ? `<p class="text-[9px] text-brand-primary">${item.extras.join(' ، ')}</p>` : ''}
+                        ${item.note ? `<p class="text-[9px] text-brand-textMuted italic">📝 ${item.note}</p>` : ''}
+                        <span class="block text-xs font-bold text-brand-primary">${(item.unitPrice * item.qty).toLocaleString()} ${dict.cartFloatTotal}</span>
+                    </div>
+
+                    <!-- Qty adjuster -->
+                    <div class="flex items-center gap-2 bg-brand-card border border-brand-border rounded px-1.5 py-1 flex-shrink-0">
+                        <button onclick="changeCartItemQty('${item.id}', -1)" class="w-5 h-5 rounded bg-brand-bg flex items-center justify-center font-bold text-xs hover:bg-brand-border">-</button>
+                        <span class="text-xs font-bold text-brand-textHigh">${item.qty}</span>
+                        <button onclick="changeCartItemQty('${item.id}', 1)" class="w-5 h-5 rounded bg-brand-bg flex items-center justify-center font-bold text-xs hover:bg-brand-border">+</button>
+                    </div>
+                `;
+                container.appendChild(itemRow);
+            });
+
+            // Calculate totals
+            const total = cart.reduce((total, item) => total + (item.unitPrice * item.qty), 0);
+            document.getElementById('cart-val-total').textContent = `${total.toLocaleString()} ${dict.cartFloatTotal}`;
+
+            document.getElementById('cart-modal').classList.remove('hidden');
+        }
+
+        function closeCartModal() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+
+        function changeCartItemQty(id, amount) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+
+            item.qty += amount;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+
+            updateCartDisplay();
+            if (cart.length === 0) {
+                closeCartModal();
+            } else {
+                openCartModal();
+            }
+        }
+
+        // SUBMIT ORDER (Synchronized with Kitchen Display System mockup)
+        function submitOrder() {
+            if (cart.length === 0) return;
+
+            closeCartModal();
+            document.getElementById('order-success-modal').classList.remove('hidden');
+
+            // Render inside Live orders view
+            const liveOrdersList = document.getElementById('live-orders-list');
+            document.getElementById('orders-empty-state').classList.add('hidden');
+
+            const orderBlock = document.createElement('div');
+            orderBlock.className = 'bg-brand-card border border-brand-border p-4 rounded-lg space-y-3 slide-up text-right';
+
+            let itemsHtml = '';
+            const dict = i18n[currentLang];
+
+            cart.forEach(item => {
+                const food = foodsData.find(f => f.id === item.foodId);
+                const name = currentLang === 'fa' ? food.nameFa : currentLang === 'en' ? food.nameEn : currentLang === 'ar' ? food.nameAr : food.nameTr;
+                itemsHtml += `<li class="text-xs text-brand-textHigh flex justify-between">
+                    <span>${name} (${item.qty}x)</span>
+                    <span class="text-brand-textMuted">${(item.unitPrice * item.qty).toLocaleString()} ${dict.cartFloatTotal}</span>
+                </li>`;
+            });
+
+            const total = cart.reduce((total, item) => total + (item.unitPrice * item.qty), 0);
+
+            orderBlock.innerHTML = `
+                <div class="flex justify-between items-center border-b border-brand-border/40 pb-2">
+                    <span class="text-[10px] text-brand-primary font-black">#ORD-${Math.floor(Math.random() * 9000 + 1000)}</span>
+                    <span class="badge bg-brand-successSubtle text-brand-success text-[8px] font-bold px-1.5 py-0.5 rounded-sm">Cooking (KDS Live)</span>
+                </div>
+                <ul class="space-y-1.5 divide-y divide-brand-border/20">
+                    ${itemsHtml}
+                </ul>
+                <div class="border-t border-brand-border/40 pt-2 flex justify-between items-center text-xs">
+                    <span class="text-brand-textMuted">${dict.cartLblTotal}</span>
+                    <span class="font-black text-brand-primary">${total.toLocaleString()} ${dict.cartFloatTotal}</span>
+                </div>
+            `;
+
+            liveOrdersList.appendChild(orderBlock);
+
+            // Empty local cart
+            cart = [];
+            updateCartDisplay();
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('order-success-modal').classList.add('hidden');
+            switchTab('orders');
+        }
+
+        // Close on escape key
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProductModal();
+                closeCartModal();
+                document.getElementById('order-success-modal').classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منوی دیجیتال هوشمند اطلس | ویترین لوکس (View Only)</title>
+    <!-- Vazirmatn Font for Persian typography -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'peyda', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#0F1115',          // Luxury dark obsidian background
+                            card: '#181C24',        // Deep matte card surface
+                            cardHover: '#232936',   // Soft glass/hover effect
+                            primary: '#FF9F1C',     // Premium Golden saffron accent
+                            primaryHover: '#E0850D',
+                            textHigh: '#F5F7FA',    // Premium white text
+                            textMuted: '#9AA4B0',   // Subtly muted grey descriptor
+                            border: '#2C3545',      // Razor thin dark elegant border
+                            success: '#4BB543',     // Emerald Green
+                            danger: '#FF3333',      // Rose Red
+                        }
+                    },
+                    borderRadius: {
+                        'xs': '2px',
+                        'sm': '4px',
+                        'md': '14px',               // Atlassian Design System soft rounded corners
+                        'lg': '18px',
+                        'xl': '28px'
+                    },
+                    boxShadow: {
+                        'premium': '0 10px 30px rgba(0,0,0,0.5)',
+                        'sheet': '0 -15px 35px rgba(0,0,0,0.6)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Vazirmatn', 'peyda', sans-serif;
+            background-color: #080A0E;
+            color: #F5F7FA;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F1115;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2C3545;
+            border-radius: 2px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF9F1C;
+        }
+        /* Sticky horizontal categories hidden scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Bottom sheet slide animation */
+        .slide-up {
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-primary selection:text-white">
+
+    <!-- DESKTOP MOCK CONTAINER SHELL (Centers a beautiful 390px mobile container on desktop) -->
+    <div class="min-h-screen bg-[#080A0E] flex justify-center items-center py-6 px-4">
+
+        <!-- Elegant Mobile Device Shell Frame -->
+        <div class="w-full max-w-[390px] h-[844px] bg-brand-bg rounded-[40px] border-8 border-[#1C212C] shadow-premium overflow-hidden relative flex flex-col justify-between">
+
+            <!-- Mobile Camera Notch Detail -->
+            <div class="absolute top-0 inset-x-0 h-6 flex items-center justify-center z-50 pointer-events-none">
+                <div class="w-28 h-4 bg-black rounded-b-xl flex items-center justify-center gap-1.5 px-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-900"></span>
+                    <span class="w-10 h-1 bg-zinc-800 rounded-full"></span>
+                </div>
+            </div>
+
+            <!-- Scrollable Content Screen Area -->
+            <div class="flex-grow overflow-y-auto no-scrollbar pt-6 pb-20 text-right" id="screen-viewport">
+
+                <!-- Top Section / Branding Header -->
+                <header class="p-4 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <!-- Restaurant Info -->
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 bg-brand-primary text-black font-black rounded-md flex items-center justify-center text-xl shadow-md">
+                                🍕
+                            </div>
+                            <div class="text-right">
+                                <h1 class="font-extrabold text-sm text-brand-textHigh" id="top-title">کافه رستوران اطلس</h1>
+                                <p class="text-[9px] text-brand-textMuted flex items-center gap-1">
+                                    <span class="text-brand-primary">★ ۴.۹</span>
+                                    <span id="top-hours">ساعات کاری: ۱۲ الی ۲۴</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Language Switcher (ADS design) -->
+                        <div>
+                            <select id="lang-switcher" class="bg-brand-card text-brand-textHigh border border-brand-border text-[10px] font-bold py-1 px-2 rounded-md outline-none cursor-pointer focus:border-brand-primary transition-all">
+                                <option value="fa">فارسی</option>
+                                <option value="en">English</option>
+                                <option value="ar">العربية</option>
+                                <option value="tr">Türkçe</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Modern Search Bar -->
+                    <div class="relative">
+                        <input type="text" id="menu-search" placeholder="جستجوی غذا، سالاد، نوشیدنی..." class="w-full bg-brand-card border border-brand-border rounded-md py-2.5 px-9 text-xs outline-none focus:border-brand-primary text-brand-textHigh placeholder:text-brand-textMuted transition-all text-right">
+                        <div class="absolute inset-y-0 right-3 flex items-center pointer-events-none text-brand-textMuted">
+                            🔍
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Below Search Promos -->
+                <section class="px-4 space-y-3">
+                    <h2 class="text-xs font-black text-brand-primary uppercase tracking-wider" id="lbl-promo-section">👨‍🍳 پیشنهاد سرآشپز و تخفیف‌ها</h2>
+
+                    <!-- Horizontal Cards Scroll -->
+                    <div class="flex gap-3 overflow-x-auto pb-1 no-scrollbar scroll-smooth" id="promos-container">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </section>
+
+                <!-- Sticky Categories tabs horizontal scroll -->
+                <section class="sticky top-0 z-30 bg-brand-bg/95 backdrop-blur-md py-3 border-y border-brand-border/40 mt-5 no-scrollbar overflow-x-auto px-4">
+                    <div class="flex gap-2 whitespace-nowrap" id="categories-tabs">
+                        <!-- Populated dynamically -->
+                    </div>
+                </section>
+
+                <!-- Sorting options & Food list -->
+                <section class="p-4 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-bold text-brand-textHigh" id="lbl-menu-heading">منوی اصلی دیجیتال</h3>
+                        <!-- Mini sorting pill triggers -->
+                        <div class="flex gap-1 items-center">
+                            <select id="sort-selector" class="bg-brand-card text-brand-textHigh border border-brand-border text-[10px] font-semibold py-1 px-1.5 rounded-md outline-none cursor-pointer focus:border-brand-primary transition-all">
+                                <option value="popular">🔥 محبوب‌ترین</option>
+                                <option value="low-price">💰 ارزان‌ترین</option>
+                                <option value="high-price">💎 گران‌ترین</option>
+                                <option value="newest">⭐ جدیدترین</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Food Cards view lists -->
+                    <div class="space-y-3" id="menu-items-grid">
+                        <!-- Populated dynamically -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Bottom Navigation Bar (Fixed bottom menu mock) -->
+            <nav class="absolute bottom-0 inset-x-0 h-16 bg-brand-card/95 backdrop-blur-md border-t border-brand-border/80 flex items-center justify-around px-4 z-40 text-center" id="bottom-navigation">
+                <button onclick="switchTab('home')" class="flex flex-col items-center justify-center gap-1 text-brand-primary" id="nav-btn-home">
+                    <span class="text-lg">🏠</span>
+                    <span class="text-[9px] font-bold" id="nav-lbl-home">خانه</span>
+                </button>
+                <button onclick="switchTab('menu')" class="flex flex-col items-center justify-center gap-1 text-brand-textMuted hover:text-brand-primary" id="nav-btn-menu">
+                    <span class="text-lg">📋</span>
+                    <span class="text-[9px] font-bold" id="nav-lbl-menu">منو</span>
+                </button>
+                <button onclick="switchTab('about')" class="flex flex-col items-center justify-center gap-1 text-brand-textMuted hover:text-brand-primary" id="nav-btn-about">
+                    <span class="text-lg">ℹ️</span>
+                    <span class="text-[9px] font-bold" id="nav-lbl-about">درباره رستوران</span>
+                </button>
+                <button onclick="switchTab('contact')" class="flex flex-col items-center justify-center gap-1 text-brand-textMuted hover:text-brand-primary" id="nav-btn-contact">
+                    <span class="text-lg">📞</span>
+                    <span class="text-[9px] font-bold" id="nav-lbl-contact">تماس</span>
+                </button>
+            </nav>
+
+            <!-- Bottom sheet screens / View Covers -->
+            <!-- 1. About Screen Cover -->
+            <div id="view-about" class="hidden absolute inset-x-0 top-6 bottom-16 bg-[#0F1115] z-30 p-4 overflow-y-auto">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-brand-border pb-3">
+                        <h2 class="text-xs font-extrabold text-brand-textHigh" id="view-about-title">درباره رستوران اطلس</h2>
+                        <button onclick="switchTab('home')" class="text-[10px] text-brand-primary font-bold">بازگشت ←</button>
+                    </div>
+
+                    <div class="space-y-3 text-right">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=400&q=80" alt="دکور رستوران" class="w-full h-32 object-cover rounded-md border border-brand-border">
+                        <p class="text-xs text-brand-textHigh leading-relaxed" id="about-p1">کافه رستوران اطلس با فضایی لوکس و مدرن، میزبان شما در دلنشین‌ترین لحظات زندگی است. ما بهترین کیفیت طبخ کباب‌ها، پیتزاهای لذیذ ایتالیایی و پاستاهای دست‌ساز را برای شما ارائه می‌دهیم.</p>
+                        <p class="text-xs text-brand-textMuted leading-relaxed" id="about-p2">استفاده از تازه‌ترین مواد اولیه مرغوب روز، طبخ تحت نظارت سرآشپزهای بین‌المللی و استانداردهای بهداشتی سخت‌گیرانه، راز تمایز اطلس است.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Contact Screen Cover -->
+            <div id="view-contact" class="hidden absolute inset-x-0 top-6 bottom-16 bg-[#0F1115] z-30 p-4 overflow-y-auto">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-brand-border pb-3">
+                        <h2 class="text-xs font-extrabold text-brand-textHigh" id="view-contact-title">ارتباط با مدیریت و شعب</h2>
+                        <button onclick="switchTab('home')" class="text-[10px] text-brand-primary font-bold">بازگشت ←</button>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="bg-brand-card border border-brand-border p-3 rounded-md text-right text-xs space-y-1">
+                            <span class="block text-brand-primary font-bold" id="contact-lbl-address">📍 آدرس شعبه ونک</span>
+                            <p class="text-brand-textHigh" id="contact-val-address">تهران، بالاتر از میدان ونک، مجتمع تجاری اطلس، طبقه اول</p>
+                        </div>
+                        <div class="bg-brand-card border border-brand-border p-3 rounded-md text-right text-xs space-y-1">
+                            <span class="block text-brand-primary font-bold" id="contact-lbl-phone">📞 تلفن‌های رزرو</span>
+                            <p class="text-brand-textHigh">۰۲۱-۸۸۸۸۴۳۲۱<br>۰۲۱-۸۸۸۸۴۳۲۲</p>
+                        </div>
+                        <div class="bg-brand-card border border-brand-border p-3 rounded-md text-right text-xs space-y-1">
+                            <span class="block text-brand-primary font-bold" id="contact-lbl-email">✉️ ایمیل رسمی</span>
+                            <p class="text-brand-textHigh">info@atlasrestaurant.ir</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW DETAIL FOOD BOTTOM SHEET (Atlassian inspired Bottom Sheet) -->
+            <div id="food-detail-sheet" class="hidden fixed inset-0 bg-black/75 z-50 flex items-end justify-center backdrop-blur-xs transition-opacity duration-300">
+                <div class="w-full max-w-[390px] bg-brand-card rounded-t-xl overflow-hidden shadow-sheet flex flex-col justify-between max-h-[75vh] slide-up">
+
+                    <!-- Detail banner -->
+                    <div class="relative h-44 bg-brand-bg">
+                        <img id="detail-img" src="" alt="" class="w-full h-full object-cover">
+                        <!-- Close trigger -->
+                        <button onclick="closeFoodDetail()" class="absolute top-4 right-4 bg-black/60 hover:bg-black/85 text-white w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm">×</button>
+                        <span id="detail-badge" class="absolute bottom-3 right-3 bg-brand-primary text-black text-[9px] font-black px-2 py-0.5 rounded-sm"></span>
+                    </div>
+
+                    <!-- Details scroll body -->
+                    <div class="p-4 overflow-y-auto space-y-4 text-right flex-grow">
+                        <div>
+                            <h3 id="detail-name" class="text-sm font-black text-brand-textHigh">عنوان غذا</h3>
+                            <p id="detail-desc" class="text-xs text-brand-textMuted mt-1 leading-relaxed">توضیحات غذا</p>
+                        </div>
+
+                        <!-- Stats HUD -->
+                        <div class="grid grid-cols-3 gap-2 bg-brand-bg/80 p-2.5 rounded-md border border-brand-border/40 text-center">
+                            <div>
+                                <span class="block text-[8px] text-brand-textMuted" id="lbl-calories">کالری</span>
+                                <span id="detail-calories" class="block text-[10px] font-bold text-brand-primary"></span>
+                            </div>
+                            <div>
+                                <span class="block text-[8px] text-brand-textMuted" id="lbl-prep">زمان آماده‌سازی</span>
+                                <span id="detail-prep" class="block text-[10px] font-bold text-brand-textHigh"></span>
+                            </div>
+                            <div>
+                                <span class="block text-[8px] text-brand-textMuted" id="lbl-allergens">حساسیت‌زا</span>
+                                <span id="detail-allergens" class="block text-[10px] font-bold text-brand-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Ingredients -->
+                        <div class="space-y-1">
+                            <span class="text-[9px] font-bold text-brand-primary uppercase tracking-wider" id="lbl-ingredients">ترکیبات اصلی</span>
+                            <p id="detail-ingredients" class="text-xs text-brand-textMuted leading-relaxed"></p>
+                        </div>
+
+                        <!-- Order in person warning badge -->
+                        <div class="bg-brand-primary/10 border border-brand-primary/20 p-3 rounded-lg text-center">
+                            <span class="text-brand-primary text-xs font-bold" id="lbl-order-in-person">سفارش حضوری از طریق گارسون سالن</span>
+                        </div>
+                    </div>
+
+                    <!-- Bottom panel price info -->
+                    <div class="p-4 bg-brand-bg border-t border-brand-border flex items-center justify-between">
+                        <div class="text-right">
+                            <span class="block text-[9px] text-brand-textMuted" id="lbl-price">قیمت نهایی منو</span>
+                            <span id="detail-price" class="text-xs font-black text-brand-primary"></span>
+                        </div>
+                        <button onclick="closeFoodDetail()" class="bg-brand-primary hover:bg-brand-primaryHover text-black text-[10px] font-black px-5 py-2.5 rounded-md shadow-sm transition-all" id="btn-detail-confirm">
+                            تایید و بازگشت
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MOCK DATA & TRANSLATIONS CORE LOGIC -->
+    <script>
+        // TRANSLATIONS DICTIONARY
+        const i18n = {
+            fa: {
+                topTitle: 'کافه رستوران اطلس',
+                topHours: 'ساعات کاری: ۱۲ الی ۲۴',
+                searchPlaceholder: 'جستجوی غذا، سالاد، نوشیدنی...',
+                sortPopular: '🔥 محبوب‌ترین',
+                sortLowPrice: '💰 ارزان‌ترین',
+                sortHighPrice: '💎 گران‌ترین',
+                sortNewest: '⭐ جدیدترین',
+                lblPromoSection: '👨‍🍳 پیشنهاد سرآشپز و تخفیف‌ها',
+                lblMenuHeading: 'منوی اصلی دیجیتال',
+                navHome: 'خانه',
+                navMenu: 'منو',
+                navAbout: 'درباره رستوران',
+                navContact: 'تماس',
+                viewAboutTitle: 'درباره رستوران اطلس',
+                aboutP1: 'کافه رستوران اطلس با فضایی لوکس و مدرن، میزبان شما در دلنشین‌ترین لحظات زندگی است. ما بهترین کیفیت طبخ کباب‌ها، پیتزاهای لذیذ ایتالیایی و پاستاهای دست‌ساز را برای شما ارائه می‌دهیم.',
+                aboutP2: 'استفاده از تازه‌ترین مواد اولیه مرغوب روز، طبخ تحت نظارت سرآشپزهای بین‌المللی و استانداردهای بهداشتی سخت‌گیرانه، راز تمایز اطلس است.',
+                viewContactTitle: 'ارتباط با مدیریت و شعب',
+                contactLblAddress: '📍 آدرس شعبه ونک',
+                contactValAddress: 'تهران، بالاتر از میدان ونک، مجتمع تجاری اطلس، طبقه اول',
+                contactLblPhone: '📞 تلفن‌های رزرو',
+                contactLblEmail: '✉️ ایمیل رسمی',
+                lblCalories: 'کالری',
+                lblPrep: 'زمان آماده‌سازی',
+                lblAllergens: 'حساسیت‌زا',
+                lblIngredients: 'ترکیبات اصلی',
+                lblOrderInPerson: 'سفارش حضوری از طریق گارسون سالن',
+                lblPrice: 'قیمت نهایی منو',
+                btnDetailConfirm: 'تایید و بازگشت',
+                badgeChef: 'سرآشپز',
+                badgeDiscount: 'تخفیف',
+                badgeSoldOut: 'اتمام موجودی',
+                badgeAvailable: 'موجود',
+                priceUnit: 'تومان',
+                btnView: 'مشاهده',
+                prepTimeMin: 'دقیقه',
+                categories: {
+                    all: 'همه',
+                    breakfast: 'صبحانه',
+                    lunch: 'ناهار',
+                    dinner: 'شام',
+                    appetizer: 'پیش‌غذا',
+                    main: 'غذای اصلی',
+                    dessert: 'دسر',
+                    drinks: 'نوشیدنی'
+                }
+            },
+            en: {
+                topTitle: 'Atlas Cafe & Restaurant',
+                topHours: 'Working Hours: 12 PM - 12 AM',
+                searchPlaceholder: 'Search food, salads, drinks...',
+                sortPopular: '🔥 Popularity',
+                sortLowPrice: '💰 Lowest Price',
+                sortHighPrice: '💎 Highest Price',
+                sortNewest: '⭐ Newest',
+                lblPromoSection: '👨‍🍳 Chef Special & Discount Offers',
+                lblMenuHeading: 'Main Digital Menu',
+                navHome: 'Home',
+                navMenu: 'Menu',
+                navAbout: 'About Restaurant',
+                navContact: 'Contact',
+                viewAboutTitle: 'About Atlas Restaurant',
+                aboutP1: 'Atlas Cafe & Restaurant with a luxurious and modern atmosphere, welcomes you to the most pleasant moments of your life. We offer the finest quality of kebabs, delicious Italian pizzas, and handmade pastas.',
+                aboutP2: 'The secret to Atlas success lies in utilizing the freshest premium ingredients daily, under the strict supervision of international chefs.',
+                viewContactTitle: 'Contact Management & Branches',
+                contactLblAddress: '📍 Vanak Branch Address',
+                contactValAddress: 'Tehran, above Vanak Square, Atlas Commercial Center, 1st Floor',
+                contactLblPhone: '📞 Reservation Numbers',
+                contactLblEmail: '✉️ Official Email',
+                lblCalories: 'Calories',
+                lblPrep: 'Prep Time',
+                lblAllergens: 'Allergens',
+                lblIngredients: 'Main Ingredients',
+                lblOrderInPerson: 'Order In-Person via Waiter',
+                lblPrice: 'Menu Price',
+                btnDetailConfirm: 'Confirm & Return',
+                badgeChef: 'Chef Special',
+                badgeDiscount: 'Discount',
+                badgeSoldOut: 'Sold Out',
+                badgeAvailable: 'Available',
+                priceUnit: 'USD',
+                btnView: 'View',
+                prepTimeMin: 'mins',
+                categories: {
+                    all: 'All',
+                    breakfast: 'Breakfast',
+                    lunch: 'Lunch',
+                    dinner: 'Dinner',
+                    appetizer: 'Appetizers',
+                    main: 'Main Course',
+                    dessert: 'Desserts',
+                    drinks: 'Drinks'
+                }
+            },
+            ar: {
+                topTitle: 'مقهى ومطعم أطلس',
+                topHours: 'ساعات العمل: ۱۲ ظهراً - ۱۲ مساءً',
+                searchPlaceholder: 'البحث عن مأكولات، سلطات، مشروبات...',
+                sortPopular: '🔥 الأكثر شعبية',
+                sortLowPrice: '💰 الأقل سعراً',
+                sortHighPrice: '💎 الأعلى سعراً',
+                sortNewest: '⭐ الأحدث',
+                lblPromoSection: '👨‍🍳 اقتراح الشيف والعروض والخصومات',
+                lblMenuHeading: 'قائمة الطعام الرئيسية',
+                navHome: 'الرئيسية',
+                navMenu: 'القائمة',
+                navAbout: 'حول المطعم',
+                navContact: 'الاتصال',
+                viewAboutTitle: 'حول مطعم أطلس',
+                aboutP1: 'يرحب بكم مطعم أطلس في أجواء فاخرة وعصرية للاستمتاع بأرقى الأوقات. نقدم أفضل المشويات والبيتزا الإيطالية اللذيذة والباستا اليدوية.',
+                aboutP2: 'مكوناتنا اليومية الطازجة وتحت إشراف أمهر الطهاة الدوليين هي سر تميزنا المستمر.',
+                viewContactTitle: 'الاتصال بالإدارة والفروع',
+                contactLblAddress: '📍 عنوان فرع ونك',
+                contactValAddress: 'طهران، أعلى ميدان ونك، مجمع أطلس التجاري، الطابق الأول',
+                contactLblPhone: '📞 أرقام الحجز',
+                contactLblEmail: '✉️ البريد الإلكتروني',
+                lblCalories: 'سعرات حرارية',
+                lblPrep: 'وقت التحضير',
+                lblAllergens: 'مسببات الحساسية',
+                lblIngredients: 'المكونات الرئيسية',
+                lblOrderInPerson: 'طلب حضوري عبر النادل في الصالة',
+                lblPrice: 'السعر النهائي',
+                btnDetailConfirm: 'تأكيد والعودة',
+                badgeChef: 'الشيف الخاص',
+                badgeDiscount: 'خصم',
+                badgeSoldOut: 'نفذ',
+                badgeAvailable: 'متاح',
+                priceUnit: 'دينار',
+                btnView: 'عرض',
+                prepTimeMin: 'دقائق',
+                categories: {
+                    all: 'الكل',
+                    breakfast: 'فطور',
+                    lunch: 'غداء',
+                    dinner: 'عشاء',
+                    appetizer: 'مقبلات',
+                    main: 'طبق رئيسي',
+                    dessert: 'حلويات',
+                    drinks: 'مشروبات'
+                }
+            },
+            tr: {
+                topTitle: 'Atlas Kafe & Restoran',
+                topHours: 'Çalışma Saatleri: 12:00 - 24:00',
+                searchPlaceholder: 'Yiyecek, salata, içecek ara...',
+                sortPopular: '🔥 Popülerlik',
+                sortLowPrice: '💰 En Düşük Fiyat',
+                sortHighPrice: '💎 En Yüksek Fiyat',
+                sortNewest: '⭐ En Yeni',
+                lblPromoSection: '👨‍🍳 Şefin Tercihi ve Kampanyalar',
+                lblMenuHeading: 'Ana Dijital Menü',
+                navHome: 'Anasayfa',
+                navMenu: 'Menü',
+                navAbout: 'Hakkımızda',
+                navContact: 'İletişim',
+                viewAboutTitle: 'Atlas Restoranı Hakkında',
+                aboutP1: 'Lüks ve modern atmosferiyle Atlas Kafe & Restoran, hayatınızın en keyifli anlarında sizi ağırlar. En kaliteli kebapları, İtalyan pizzalarını ve el yapımı makarnaları sunuyoruz.',
+                aboutP2: 'Uluslararası şeflerin gözetiminde, günlük taze ve birinci sınıf malzemelerin kullanımı farkımızı oluşturur.',
+                viewContactTitle: 'Yönetim & Şubelerle İletişim',
+                contactLblAddress: '📍 Vanak Şubesi Adresi',
+                contactValAddress: 'Tahran, Vanak Meydanı üzeri, Atlas Alışveriş Merkezi, 1. Kat',
+                contactLblPhone: '📞 Rezervasyon Telefonları',
+                contactLblEmail: '✉️ Resmi E-posta',
+                lblCalories: 'Kalori',
+                lblPrep: 'Hazırlama Süresi',
+                lblAllergens: 'Alerjenler',
+                lblIngredients: 'Ana Malzemeler',
+                lblOrderInPerson: 'Salon Garsonu ile Sipariş Verilir',
+                lblPrice: 'Menü Fiyatı',
+                btnDetailConfirm: 'Onayla ve Dön',
+                badgeChef: 'Şef Özel',
+                badgeDiscount: 'İndirim',
+                badgeSoldOut: 'Tükendi',
+                badgeAvailable: 'Mevcut',
+                priceUnit: 'TL',
+                btnView: 'Görüntüle',
+                prepTimeMin: 'dk',
+                categories: {
+                    all: 'Tümü',
+                    breakfast: 'Kahvaltı',
+                    lunch: 'Öğle Yemeği',
+                    dinner: 'Akşam Yemeği',
+                    appetizer: 'Mezeler',
+                    main: 'Ana Yemekler',
+                    dessert: 'Tatlılar',
+                    drinks: 'İçecekler'
+                }
+            }
+        };
+
+        // MOCK FOOD DATA
+        const foodsData = [
+            {
+                id: 'food-1',
+                nameFa: 'همبرگر سلطنتی آتلاس',
+                nameEn: 'Atlas Royal Beef Burger',
+                nameAr: 'برجر لحم أطلس الملكي',
+                nameTr: 'Atlas Kraliyet Biftek Burger',
+                descFa: 'گوشت گوساله خالص ۱۵۰ گرمی به همراه پنیر گودا، کاهو، گوجه و سس باربیکیو اختصاصی اطلس.',
+                descEn: '150g pure beef patty, Gouda cheese, lettuce, tomato, and signature Atlas BBQ sauce.',
+                descAr: '۱۵۰ جرام لحم بقري صافي، جبنة جودا، خس، طماطم، وصلصة باربيكيو أطلس الخاصة.',
+                descTr: '150g saf dana köftesi, Gouda peyniri, marul, domates ve özel Atlas barbekü sosu.',
+                price: 185000,
+                prepTime: 15,
+                rating: 4.8,
+                availability: true,
+                discount: 15, // percent
+                isChef: true,
+                category: 'main',
+                image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80',
+                calories: 680,
+                ingredientsFa: 'گوشت گوساله، پنیر گودا، نان مکدونالد، سس باربیکیو، خیارشور',
+                ingredientsEn: 'Beef, Gouda cheese, Bun, BBQ sauce, Pickles',
+                ingredientsAr: 'لحم بقري، جبنة جودا، خبز، صلصة باربيكيو، مخلل',
+                ingredientsTr: 'Dana eti, Gouda peyniri, Burger ekmeği, Barbekü sosu, Turşu',
+                allergensFa: 'گلوتن، لاکتوز',
+                allergensEn: 'Gluten, Lactose',
+                allergensAr: 'الغلوتين، اللاكتوز',
+                allergensTr: 'Gluten, Laktoz'
+            },
+            {
+                id: 'food-2',
+                nameFa: 'پیتزا دیاوولا تند',
+                nameEn: 'Spicy Diavola Pizza',
+                nameAr: 'بيتزا ديافولا الحارة',
+                nameTr: 'Acılı Diavola Pizza',
+                descFa: 'پیتزا ایتالیایی نازک با سالامی تند، پنیر موزارلا، فلفل هالوپینو و سس گوجه فرنگی تند.',
+                descEn: 'Thin-crust Italian pizza with spicy salami, mozzarella, jalapeno, and spicy tomato sauce.',
+                descAr: 'بيتزا إيطالية رقيقة مع سلامي حار، موزاريللا، هالابينو، وصلصة طماطم حارة.',
+                descTr: 'İnce hamur İtalyan pizzası, acı salam, mozzarella, jalapeno ve acı domates sosu.',
+                price: 240000,
+                prepTime: 18,
+                rating: 4.9,
+                availability: true,
+                discount: 0,
+                isChef: true,
+                category: 'main',
+                image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80',
+                calories: 820,
+                ingredientsFa: 'خمیر دست‌ساز پیتزا، سالامی تند، موزارلا، هالوپینو، گوجه فرنگی',
+                ingredientsEn: 'Handmade dough, Spicy Salami, Mozzarella, Jalapeno, Tomatoes',
+                ingredientsAr: 'عجين يدوي، سلامي حار، موزاريللا، هالابينو، طماطم',
+                ingredientsTr: 'El yapımı hamur, Acı salam, Mozzarella, Jalapeno, Domates',
+                allergensFa: 'گلوتن، لاکتوز',
+                allergensEn: 'Gluten, Lactose',
+                allergensAr: 'الغلوتين، اللاكتوز',
+                allergensTr: 'Gluten, Laktoz'
+            },
+            {
+                id: 'food-3',
+                nameFa: 'پاستا آلفردو با مرغ',
+                nameEn: 'Chicken Fettuccine Alfredo',
+                nameAr: 'باستا ألفريدو بالدجاج',
+                nameTr: 'Tavuklu Fettuccine Alfredo',
+                descFa: 'پاستا فتوچینی لذیذ با سس خامه و قارچ، مرغ گریل شده مرینیت شده و پنیر پارمسان.',
+                descEn: 'Delicious fettuccine pasta with creamy mushroom sauce, grilled marinated chicken breast, and Parmesan.',
+                descAr: 'معكرونة فيتوتشيني اللذيذة بصلصة الفطر الكريمة، صدر دجاج متبل مشوي، وجبنة بارميزان.',
+                descTr: 'Kremalı mantar soslu fettuccine makarna, ızgara marine tavuk göğsü ve Parmesan peyniri.',
+                price: 195000,
+                prepTime: 20,
+                rating: 4.7,
+                availability: true,
+                discount: 10,
+                isChef: false,
+                category: 'lunch',
+                image: 'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=400&q=80',
+                calories: 740,
+                ingredientsFa: 'فتوچینی، سینه مرغ، قارچ تازه، خامه، پارمسان، سیر',
+                ingredientsEn: 'Fettuccine, Chicken breast, Mushroom, Cream, Parmesan, Garlic',
+                ingredientsAr: 'فيتوتشيني، صدر دجاج، فطر طازج، كريمة، بارميزان، ثوم',
+                ingredientsTr: 'Fettuccine, Tavuk göğsü, Mantar, Krema, Parmesan, Sarımsak',
+                allergensFa: 'لاکتوز، گلوتن',
+                allergensEn: 'Lactose, Gluten',
+                allergensAr: 'اللاكتوز، الغلوتين',
+                allergensTr: 'Laktoz, Gluten'
+            },
+            {
+                id: 'food-4',
+                nameFa: 'سیب زمینی سرخ شده مخصوص اطلس',
+                nameEn: 'Atlas Loaded Fries',
+                nameAr: 'بطاطا مقلية خاصة أطلس',
+                nameTr: 'Atlas Özel Soslu Patates Kızartması',
+                descFa: 'سیب زمینی سرخ شده ترد طلایی با ادویه مخصوص، سس پنیر چدار آب شده و پیازچه.',
+                descEn: 'Crispy golden French fries with signature spices, melted Cheddar cheese sauce, and chives.',
+                descAr: 'بطاطا مقلية مقرمشة مع توابل خاصة، صلصة جبنة تشيدر ذائبة، وبصل أخضر.',
+                descTr: 'Özel baharatlı çıtır patates kızartması, eritilmiş Cheddar peynir sosu ve frenk soğanı.',
+                price: 95000,
+                prepTime: 12,
+                rating: 4.6,
+                availability: true,
+                discount: 0,
+                isChef: false,
+                category: 'appetizer',
+                image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&q=80',
+                calories: 450,
+                ingredientsFa: 'سیب زمینی بلژیکی، چدار آب شده، پیازچه، ادویه نمکی',
+                ingredientsEn: 'Belgian Fries, Cheddar, Chives, Salt spices',
+                ingredientsAr: 'بطاطا بلجيكية، تشيدر، بصل أخضر، بهارات مملحة',
+                ingredientsTr: 'Belçika patatesi, Cheddar, Frenk soğanı, Tuzlu baharat',
+                allergensFa: 'لاکتوز',
+                allergensEn: 'Lactose',
+                allergensAr: 'اللاكتوز',
+                allergensTr: 'Laktoz'
+            },
+            {
+                id: 'food-5',
+                nameFa: 'کیک شکلاتی خیس بلژیکی',
+                nameEn: 'Belgian Fudge Lava Cake',
+                nameAr: 'كعكة الشوكولاتة البلجيكية',
+                nameTr: 'Belçika Çikolatalı Islak Kek',
+                descFa: 'دسر کیک شکلاتی گرم باشکوه با هسته شکلات بلژیکی آب شده جاری به همراه یک اسکوپ بستنی وانیلی.',
+                descEn: 'Warm rich chocolate lava cake with flowing melted Belgian chocolate core, served with vanilla ice cream.',
+                descAr: 'كعكة لاصهار الشوكولاتة الدافئة الغنية بالشوكولاتة البلجيكية، تقدم مع الآيس كريم بالفانيليا.',
+                descTr: 'Akan sıcak Belçika çikolatalı lav kek, yanında vanilyalı dondurma ile servis edilir.',
+                price: 110000,
+                prepTime: 10,
+                rating: 4.9,
+                availability: true,
+                discount: 20,
+                isChef: true,
+                category: 'dessert',
+                image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=400&q=80',
+                calories: 510,
+                ingredientsFa: 'آرد، شکلات بلژیکی ۷۰٪، تخم مرغ، شکر، کره، بستنی وانیلی',
+                ingredientsEn: 'Flour, 70% Belgian chocolate, Eggs, Sugar, Butter, Vanilla ice cream',
+                ingredientsAr: 'دقيق، شوكولاتة بلجيكية ۷۰٪، بيض، سكر، زبدة، آيس كريم فانيليا',
+                ingredientsTr: 'Un, %70 Belçika çikolatası, Yumurta, Şeker, Tereyağı, Vanilyalı dondurma',
+                allergensFa: 'تخم مرغ، گلوتن، لاکتوز',
+                allergensEn: 'Eggs, Gluten, Lactose',
+                allergensAr: 'البيض، الغلوتين، اللاكتوز',
+                allergensTr: 'Yumurta, Gluten, Laktoz'
+            },
+            {
+                id: 'food-6',
+                nameFa: 'موکتیل بلوبری موهیتو',
+                nameEn: 'Blueberry Mojito Mocktail',
+                nameAr: 'موكتيل بلوبري موهيتو',
+                nameTr: 'Yaban Mersinli Mojito Kokteyl',
+                descFa: 'نوشیدنی خنک و گوارا با عصاره بلوبری تازه، لیموترش، نعناع تازه و آب گازدار.',
+                descEn: 'Refreshing cold drink with fresh blueberry puree, lime, fresh mint, and sparkling soda.',
+                descAr: 'مشروب بارد ومنعش بلمسة بلوبيري طازج، ليمون، نعناع طازج، صودا فوارة.',
+                descTr: 'Yaban mersini püresi, misket limonu, taze nane ve maden suyu ile serinletici soğuk içecek.',
+                price: 75000,
+                prepTime: 5,
+                rating: 4.5,
+                availability: true,
+                discount: 0,
+                isChef: false,
+                category: 'drinks',
+                image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80',
+                calories: 180,
+                ingredientsFa: 'بلوبری، لیمو، نعناع، شکر قهوه‌ای، آب گازدار، یخ',
+                ingredientsEn: 'Blueberry, Lime, Mint, Brown sugar, Sparkling water, Ice',
+                ingredientsAr: 'بلوبيري، ليمون، نعناع، سكر بني، مياه فوارة، ثلج',
+                ingredientsTr: 'Yaban mersini, Misket limonu, Nane, Esmer şeker, Soda, Buz',
+                allergensFa: 'ندارد',
+                allergensEn: 'None',
+                allergensAr: 'لا يوجد',
+                allergensTr: 'Yok'
+            }
+        ];
+
+        // GLOBAL DYNAMIC STATES
+        let currentLang = 'fa';
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let sortOption = 'popular';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setupLangSwitcher();
+            applyLanguageStyle();
+            renderCategories();
+            renderPromos();
+            renderFoods();
+        });
+
+        // LANGUAGE CONTROLLER
+        function setupLangSwitcher() {
+            const switcher = document.getElementById('lang-switcher');
+            switcher.addEventListener('change', (e) => {
+                currentLang = e.target.value;
+                applyLanguageStyle();
+            });
+        }
+
+        function applyLanguageStyle() {
+            const dict = i18n[currentLang];
+            const isRTL = (currentLang === 'fa' || currentLang === 'ar');
+
+            // Apply mirror layout automatically
+            const screen = document.getElementById('screen-viewport');
+            screen.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
+            screen.classList.toggle('text-right', isRTL);
+            screen.classList.toggle('text-left', !isRTL);
+
+            // Change search text position
+            const searchInput = document.getElementById('menu-search');
+            searchInput.style.textAlign = isRTL ? 'right' : 'left';
+
+            // Top Header translations
+            document.getElementById('top-title').textContent = dict.topTitle;
+            document.getElementById('top-hours').textContent = dict.topHours;
+            document.getElementById('menu-search').placeholder = dict.searchPlaceholder;
+
+            // Labels section
+            document.getElementById('lbl-promo-section').textContent = dict.lblPromoSection;
+            document.getElementById('lbl-menu-heading').textContent = dict.lblMenuHeading;
+
+            // Sort Option translations
+            const sortSel = document.getElementById('sort-selector');
+            sortSel.options[0].text = dict.sortPopular;
+            sortSel.options[1].text = dict.sortLowPrice;
+            sortSel.options[2].text = dict.sortHighPrice;
+            sortSel.options[3].text = dict.sortNewest;
+
+            // Nav labels
+            document.getElementById('nav-lbl-home').textContent = dict.navHome;
+            document.getElementById('nav-lbl-menu').textContent = dict.navMenu;
+            document.getElementById('nav-lbl-about').textContent = dict.navAbout;
+            document.getElementById('nav-lbl-contact').textContent = dict.navContact;
+
+            // Covers Views
+            document.getElementById('view-about-title').textContent = dict.viewAboutTitle;
+            document.getElementById('about-p1').textContent = dict.aboutP1;
+            document.getElementById('about-p2').textContent = dict.aboutP2;
+            document.getElementById('view-contact-title').textContent = dict.viewContactTitle;
+            document.getElementById('contact-lbl-address').textContent = dict.contactLblAddress;
+            document.getElementById('contact-val-address').textContent = dict.contactValAddress;
+            document.getElementById('contact-lbl-phone').textContent = dict.contactLblPhone;
+            document.getElementById('contact-lbl-email').textContent = dict.contactLblEmail;
+
+            // Food details sheet labels
+            document.getElementById('lbl-calories').textContent = dict.lblCalories;
+            document.getElementById('lbl-prep').textContent = dict.lblPrep;
+            document.getElementById('lbl-allergens').textContent = dict.lblAllergens;
+            document.getElementById('lbl-ingredients').textContent = dict.lblIngredients;
+            document.getElementById('lbl-order-in-person').textContent = dict.lblOrderInPerson;
+            document.getElementById('lbl-price').textContent = dict.lblPrice;
+            document.getElementById('btn-detail-confirm').textContent = dict.btnDetailConfirm;
+
+            renderCategories();
+            renderPromos();
+            renderFoods();
+        }
+
+        // TAB SWITCHER (For about, contact covers)
+        function switchTab(tabId) {
+            document.getElementById('view-about').classList.toggle('hidden', tabId !== 'about');
+            document.getElementById('view-contact').classList.toggle('hidden', tabId !== 'contact');
+
+            const buttons = ['home', 'menu', 'about', 'contact'];
+            buttons.forEach(btn => {
+                const element = document.getElementById(`nav-btn-${btn}`);
+                if (btn === tabId || (tabId === 'menu' && btn === 'menu') || (tabId === 'home' && btn === 'home')) {
+                    element.classList.add('text-brand-primary');
+                    element.classList.remove('text-brand-textMuted');
+                } else {
+                    element.classList.remove('text-brand-primary');
+                    element.classList.add('text-brand-textMuted');
+                }
+            });
+        }
+
+        // CATEGORY SCROLL TABS
+        function renderCategories() {
+            const container = document.getElementById('categories-tabs');
+            container.innerHTML = '';
+            const dict = i18n[currentLang];
+            const list = ['all', 'breakfast', 'lunch', 'dinner', 'appetizer', 'main', 'dessert', 'drinks'];
+
+            list.forEach(cat => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.onclick = () => filterCategory(cat);
+                const isActive = activeCategory === cat;
+                button.className = `px-3.5 py-1.5 rounded-lg text-[10px] font-black transition-all ${
+                    isActive
+                        ? 'bg-brand-primary text-black shadow-md'
+                        : 'bg-brand-card text-brand-textMuted border border-brand-border hover:bg-brand-cardHover'
+                }`;
+                button.textContent = dict.categories[cat];
+                container.appendChild(button);
+            });
+        }
+
+        function filterCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderFoods();
+        }
+
+        // SEARCH & SORT EVENTS
+        document.getElementById('menu-search').addEventListener('input', (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderFoods();
+        });
+
+        document.getElementById('sort-selector').addEventListener('change', (e) => {
+            sortOption = e.target.value;
+            renderFoods();
+        });
+
+        // PROMO CARDS RENDER
+        function renderPromos() {
+            const container = document.getElementById('promos-container');
+            container.innerHTML = '';
+            const dict = i18n[currentLang];
+
+            const promos = foodsData.filter(f => f.isChef || f.discount > 0);
+            promos.forEach(item => {
+                const name = currentLang === 'fa' ? item.nameFa : currentLang === 'en' ? item.nameEn : currentLang === 'ar' ? item.nameAr : item.nameTr;
+
+                const card = document.createElement('div');
+                card.className = 'min-w-[150px] max-w-[150px] bg-brand-card border border-brand-border rounded-md overflow-hidden flex flex-col justify-between p-2.5 gap-2 relative shadow-md';
+                card.innerHTML = `
+                    <div class="relative w-full h-24 rounded-md overflow-hidden bg-brand-bg">
+                        <img src="${item.image}" alt="${name}" class="w-full h-full object-cover">
+                        <span class="absolute top-1 right-1 bg-brand-primary text-black text-[8px] font-black px-1.5 py-0.5 rounded-xs">
+                            ${item.isChef ? dict.badgeChef : '-' + item.discount + '%'}
+                        </span>
+                    </div>
+                    <div class="space-y-1 text-right">
+                        <h3 class="text-[10px] font-bold text-brand-textHigh truncate">${name}</h3>
+                        <span class="block text-[11px] font-black text-brand-primary">${item.price.toLocaleString()} ${dict.priceUnit}</span>
+                    </div>
+                    <button onclick="openFoodDetail('${item.id}')" class="w-full bg-brand-cardHover hover:bg-brand-border text-brand-textHigh text-[9px] font-bold py-1 rounded transition-all">
+                        ${dict.btnView}
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // FOODS GRID LIST
+        function renderFoods() {
+            const container = document.getElementById('menu-items-grid');
+            container.innerHTML = '';
+            const dict = i18n[currentLang];
+
+            let filtered = foodsData;
+            if (activeCategory !== 'all') {
+                filtered = filtered.filter(f => f.category === activeCategory);
+            }
+            if (searchQuery !== '') {
+                filtered = filtered.filter(f => {
+                    const name = (f.nameFa + f.nameEn + f.nameAr + f.nameTr).toLowerCase();
+                    const desc = (f.descFa + f.descEn + f.descAr + f.descTr).toLowerCase();
+                    return name.includes(searchQuery) || desc.includes(searchQuery);
+                });
+            }
+
+            // Sort
+            if (sortOption === 'low-price') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortOption === 'high-price') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortOption === 'newest') {
+                filtered.sort((a, b) => b.id.localeCompare(a.id));
+            } else {
+                filtered.sort((a, b) => b.rating - a.rating);
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="text-center text-[10px] text-brand-textMuted py-6">موردی یافت نشد.</p>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const name = currentLang === 'fa' ? item.nameFa : currentLang === 'en' ? item.nameEn : currentLang === 'ar' ? item.nameAr : item.nameTr;
+                const desc = currentLang === 'fa' ? item.descFa : currentLang === 'en' ? item.descEn : currentLang === 'ar' ? item.descAr : item.descTr;
+
+                const card = document.createElement('div');
+                card.className = 'bg-brand-card border border-brand-border p-2.5 rounded-md flex gap-3 hover:border-brand-primary/40 transition-all duration-300 relative fade-in';
+                card.innerHTML = `
+                    <img src="${item.image}" alt="${name}" class="w-18 h-18 object-cover rounded-md flex-shrink-0 bg-brand-bg">
+                    <div class="flex-grow flex flex-col justify-between text-right overflow-hidden pr-1">
+                        <div class="space-y-0.5">
+                            <h4 class="text-[11px] font-black text-brand-textHigh truncate">${name}</h4>
+                            <p class="text-[9px] text-brand-textMuted line-clamp-1 leading-normal">${desc}</p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-black text-brand-primary">${item.price.toLocaleString()} ${dict.priceUnit}</span>
+                            <span class="text-[8px] text-brand-textMuted">⭐ ${item.rating} • ${item.prepTime} ${dict.prepTimeMin}</span>
+                        </div>
+                    </div>
+                    <!-- View only button -->
+                    <button onclick="openFoodDetail('${item.id}')" class="absolute bottom-2 left-2 bg-brand-primary hover:bg-brand-primaryHover text-black text-[9px] font-black px-2.5 py-1 rounded transition-all">
+                        ${dict.btnView}
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // FOOD DETAIL MODAL BOTTOM SHEET
+        function openFoodDetail(id) {
+            const food = foodsData.find(f => f.id === id);
+            if (!food) return;
+
+            const name = currentLang === 'fa' ? food.nameFa : currentLang === 'en' ? food.nameEn : currentLang === 'ar' ? food.nameAr : food.nameTr;
+            const desc = currentLang === 'fa' ? food.descFa : currentLang === 'en' ? food.descEn : currentLang === 'ar' ? food.descAr : food.descTr;
+            const ingredients = currentLang === 'fa' ? food.ingredientsFa : currentLang === 'en' ? food.ingredientsEn : currentLang === 'ar' ? food.ingredientsAr : food.ingredientsTr;
+            const allergens = currentLang === 'fa' ? food.allergensFa : currentLang === 'en' ? food.allergensEn : currentLang === 'ar' ? food.allergensAr : food.allergensTr;
+
+            document.getElementById('detail-img').src = food.image;
+            document.getElementById('detail-name').textContent = name;
+            document.getElementById('detail-desc').textContent = desc;
+            document.getElementById('detail-calories').textContent = `${food.calories} kcal`;
+            document.getElementById('detail-prep').textContent = `${food.prepTime} ${i18n[currentLang].prepTimeMin}`;
+            document.getElementById('detail-allergens').textContent = allergens;
+            document.getElementById('detail-ingredients').textContent = ingredients;
+            document.getElementById('detail-price').textContent = `${food.price.toLocaleString()} ${i18n[currentLang].priceUnit}`;
+
+            const badge = document.getElementById('detail-badge');
+            if (food.discount > 0) {
+                badge.textContent = `🔥 -${food.discount}%`;
+                badge.classList.remove('hidden');
+            } else if (food.isChef) {
+                badge.textContent = `👨‍🍳 ${i18n[currentLang].badgeChef}`;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            document.getElementById('food-detail-sheet').classList.remove('hidden');
+        }
+
+        function closeFoodDetail() {
+            document.getElementById('food-detail-sheet').classList.add('hidden');
+        }
+
+        // Close on escape key
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeFoodDetail();
+            }
+        });
+    </script>
+</body>
+</html>
