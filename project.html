@@ -211,65 +211,83 @@
                 <!-- MAIN COLUMN (Right Column on RTL) - occupying 8 cols -->
                 <section class="lg:col-span-8 space-y-8 order-2 lg:order-1">
 
-                    <!-- Browser Mockup Representation -->
-                    <div class="bg-white border border-brand-border rounded-lg overflow-hidden shadow-card">
-                        <!-- Browser Header -->
-                        <div class="flex items-center justify-between px-4 py-3 bg-brand-bgNeutral border-b border-brand-border/60">
-                            <div class="flex items-center gap-1.5">
-                                <span class="w-3 h-3 rounded-full bg-brand-danger/80 inline-block"></span>
-                                <span class="w-3 h-3 rounded-full bg-brand-warning/80 inline-block"></span>
-                                <span class="w-3 h-3 rounded-full bg-brand-success/80 inline-block"></span>
+                    <!-- Premium Slider Representation (No Browser Header, Clean & Beautiful) -->
+                    <div class="bg-white border border-brand-border rounded-lg overflow-hidden shadow-card relative group/slider">
+                        <!-- Slider Container Area displaying SVG Mockups -->
+                        <div class="p-8 flex items-center justify-center bg-brand-bgSubtle/20 min-h-[320px] md:min-h-[420px] max-h-[500px] overflow-hidden relative">
+                            <div id="slider-wrapper" class="w-full h-full flex items-center justify-center relative">
+                                <img id="project-image" src="" alt="تصویر پروژه" class="max-h-[380px] max-w-full object-contain transition-all duration-500 ease-in-out">
                             </div>
-                            <div class="bg-white border border-brand-border/50 rounded-sm px-6 py-1 text-xs text-brand-subtleText font-mono w-72 text-center truncate shadow-inner">
-                                https://atlastalent.ir/portfolio/<span id="browser-url-id">id</span>
-                            </div>
-                            <div class="w-12"></div>
+
+                            <!-- Slider Nav Buttons (Beautiful Minimal Circular Hover buttons) -->
+                            <button id="slider-prev" class="absolute left-4 p-2.5 rounded-full bg-white/90 border border-brand-border/60 text-brand-text shadow-sm hover:bg-brand-primary hover:text-white transition-all duration-200 opacity-0 group-hover/slider:opacity-100 hidden sm:block">
+                                <svg class="w-5 h-5 transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </button>
+                            <button id="slider-next" class="absolute right-4 p-2.5 rounded-full bg-white/90 border border-brand-border/60 text-brand-text shadow-sm hover:bg-brand-primary hover:text-white transition-all duration-200 opacity-0 group-hover/slider:opacity-100 hidden sm:block">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </button>
                         </div>
-                        <!-- Browser Content Area displaying SVG Mockup -->
-                        <div class="p-8 flex items-center justify-center bg-brand-bgSubtle/20 min-h-[320px] md:min-h-[420px] max-h-[500px] overflow-hidden">
-                            <img id="project-image" src="" alt="شبیه‌ساز تصویر پروژه" class="max-h-full max-w-full object-contain transition-transform duration-500 hover:scale-[1.02]">
+
+                        <!-- Dots/Indicators container -->
+                        <div id="slider-dots" class="flex justify-center gap-1.5 py-3.5 bg-brand-bgSubtle/50 border-t border-brand-border/40">
+                            <!-- Injected Dynamically -->
                         </div>
                     </div>
 
-                    <!-- Editorial Content blocks -->
-                    <div class="bg-white border border-brand-border/80 rounded-md p-6 sm:p-8 space-y-8 shadow-sm text-right">
+                    <!-- Spacious, Beautiful Visual Capabilities Grid ("کاربر باید بیشتر قابلیت‌ها رو ببینه و نه این‌که اون‌ها رو بخونه") -->
+                    <div id="capabilities-card" class="bg-white border border-brand-border/80 rounded-md p-6 sm:p-8 shadow-sm space-y-6 text-right">
+                        <div class="border-b border-brand-border/50 pb-3 flex items-center gap-2">
+                            <span class="text-xl">⭐️</span>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-brand-text">قابلیت‌ها و ویژگی‌های کلیدی این محصول</h2>
+                        </div>
+                        <div id="capabilities-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Dynamic lozenge-style features will be injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Editorial Content blocks with larger text and high readability -->
+                    <div class="bg-white border border-brand-border/80 rounded-md p-6 sm:p-8 space-y-10 shadow-sm text-right">
 
                         <!-- 1. Overview -->
-                        <div class="space-y-3">
-                            <h2 class="text-lg font-extrabold text-brand-text flex items-center gap-2 pb-2 border-b border-brand-border/50">
+                        <div class="space-y-4">
+                            <h2 class="text-lg sm:text-xl font-extrabold text-brand-text flex items-center gap-2 pb-2 border-b border-brand-border/50">
                                 <span class="text-brand-primary">■</span> معرفی خلاصه پروژه (Overview)
                             </h2>
-                            <p id="project-overview" class="text-sm sm:text-base text-brand-subtleText leading-relaxed">
+                            <p id="project-overview" class="text-base sm:text-lg text-brand-subtleText leading-relaxed">
                                 توضیحات کلی در خصوص پروژه...
                             </p>
                         </div>
 
                         <!-- 2. The Challenge -->
-                        <div class="space-y-3">
-                            <h2 class="text-lg font-extrabold text-brand-text flex items-center gap-2 pb-2 border-b border-brand-border/50">
+                        <div class="space-y-4">
+                            <h2 class="text-lg sm:text-xl font-extrabold text-brand-text flex items-center gap-2 pb-2 border-b border-brand-border/50">
                                 <span class="text-brand-danger">■</span> چالش جدی کسب‌وکار (The Challenge)
                             </h2>
-                            <p id="project-challenge" class="text-sm sm:text-base text-brand-subtleText leading-relaxed">
+                            <p id="project-challenge" class="text-base sm:text-lg text-brand-subtleText leading-relaxed">
                                 جزئیات چالش فنی و تجاری پروژه...
                             </p>
                         </div>
 
                         <!-- 3. The Solution -->
-                        <div class="space-y-3">
-                            <h2 class="text-lg font-extrabold text-brand-text flex items-center gap-2 pb-2 border-b border-brand-border/50">
+                        <div class="space-y-4">
+                            <h2 class="text-lg sm:text-xl font-extrabold text-brand-text flex items-center gap-2 pb-2 border-b border-brand-border/50">
                                 <span class="text-brand-primary">■</span> راه‌حل عمیق مهندسی ما (The Solution)
                             </h2>
-                            <p id="project-solution" class="text-sm sm:text-base text-brand-subtleText leading-relaxed">
+                            <p id="project-solution" class="text-base sm:text-lg text-brand-subtleText leading-relaxed">
                                 فرآیندها، معماری‌ها و تصمیمات مهندسی اتخاذ شده برای حل چالش‌ها...
                             </p>
                         </div>
 
                         <!-- 4. The Impact -->
-                        <div class="space-y-3">
-                            <h2 class="text-lg font-extrabold text-brand-text flex items-center gap-2 pb-2 border-b border-brand-border/50">
+                        <div class="space-y-4">
+                            <h2 class="text-lg sm:text-xl font-extrabold text-brand-text flex items-center gap-2 pb-2 border-b border-brand-border/50">
                                 <span class="text-brand-success">■</span> تاثیر تجاری و نتایج پس از استقرار (The Impact)
                             </h2>
-                            <p id="project-impact" class="text-sm sm:text-base text-brand-subtleText leading-relaxed">
+                            <p id="project-impact" class="text-base sm:text-lg text-brand-subtleText leading-relaxed">
                                 آمارهای درخشان رضایت، سودآوری و سرعت که برای کارفرما ایجاد شدند...
                             </p>
                         </div>
@@ -472,7 +490,6 @@
             document.title = `${activeProject.title} | استودیو توسعه نرم‌افزار اطلس`;
             document.getElementById("breadcrumb-current").textContent = activeProject.title;
             document.getElementById("project-title").textContent = activeProject.title;
-            document.getElementById("browser-url-id").textContent = activeProject.id;
 
             document.getElementById("project-category-label").textContent = activeProject.categoryLabel;
 
@@ -488,9 +505,82 @@
                 statusLabel.classList.add("bg-brand-successSubtle", "text-brand-success");
             }
 
-            // Image
-            document.getElementById("project-image").src = activeProject.image;
-            document.getElementById("project-image").alt = activeProject.title;
+            // Set up Multi-Image Slider logic
+            const imageList = activeProject.images || [activeProject.image];
+            let currentImageIdx = 0;
+
+            const projectImg = document.getElementById("project-image");
+            projectImg.src = imageList[currentImageIdx];
+            projectImg.alt = activeProject.title;
+
+            const prevBtn = document.getElementById("slider-prev");
+            const nextBtn = document.getElementById("slider-next");
+            const dotsContainer = document.getElementById("slider-dots");
+
+            function updateSliderImage() {
+                // Smooth fade effect via temporary opacity change
+                projectImg.style.opacity = 0;
+                setTimeout(() => {
+                    projectImg.src = imageList[currentImageIdx];
+                    projectImg.style.opacity = 1;
+                }, 150);
+
+                // Update dots highlights
+                const dots = dotsContainer.querySelectorAll('.slider-dot');
+                dots.forEach((dot, idx) => {
+                    if (idx === currentImageIdx) {
+                        dot.classList.add('bg-brand-primary', 'w-5');
+                        dot.classList.remove('bg-brand-border/80', 'w-2.5');
+                    } else {
+                        dot.classList.add('bg-brand-border/80', 'w-2.5');
+                        dot.classList.remove('bg-brand-primary', 'w-5');
+                    }
+                });
+            }
+
+            // Generate Slider Dots
+            dotsContainer.innerHTML = "";
+            imageList.forEach((_, idx) => {
+                const dot = document.createElement("button");
+                dot.className = `slider-dot h-2.5 rounded-full transition-all duration-300 ${idx === 0 ? 'bg-brand-primary w-5' : 'bg-brand-border/80 w-2.5'}`;
+                dot.setAttribute("aria-label", `اسلاید شماره ${idx + 1}`);
+                dot.addEventListener("click", () => {
+                    currentImageIdx = idx;
+                    updateSliderImage();
+                });
+                dotsContainer.appendChild(dot);
+            });
+
+            // Slider Next / Prev Listeners
+            prevBtn.addEventListener("click", () => {
+                currentImageIdx = (currentImageIdx - 1 + imageList.length) % imageList.length;
+                updateSliderImage();
+            });
+
+            nextBtn.addEventListener("click", () => {
+                currentImageIdx = (currentImageIdx + 1) % imageList.length;
+                updateSliderImage();
+            });
+
+            // Dynamic key capabilities / features grid
+            const capabilitiesGrid = document.getElementById("capabilities-grid");
+            const capabilitiesCard = document.getElementById("capabilities-card");
+            capabilitiesGrid.innerHTML = "";
+            const features = activeProject.features || [];
+            if (features.length > 0) {
+                capabilitiesCard.classList.remove("hidden");
+                features.forEach(feat => {
+                    const featDiv = document.createElement("div");
+                    featDiv.className = "flex items-start gap-3 bg-brand-bgSubtle/60 p-3.5 border border-brand-border/40 rounded-sm hover:border-brand-primary/20 transition-all";
+                    featDiv.innerHTML = `
+                        <span class="text-brand-success text-base flex-shrink-0">✓</span>
+                        <span class="text-sm font-bold text-brand-text leading-relaxed">${feat}</span>
+                    `;
+                    capabilitiesGrid.appendChild(featDiv);
+                });
+            } else {
+                capabilitiesCard.classList.add("hidden");
+            }
 
             // Overview, Challenge, Solution, Impact
             document.getElementById("project-overview").textContent = activeProject.overview;

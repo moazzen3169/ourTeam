@@ -27,34 +27,24 @@ const ProjectCard = {
             .map(tech => `<span class="text-[10px] bg-brand-bgNeutral text-brand-text px-2 py-0.5 rounded-xs font-semibold border border-brand-border/30">${tech}</span>`)
             .join("\n");
 
-        // Beautiful Browser Frame Mockup around the SVG representation
-        const browserFrame = `
-            <div class="relative w-full bg-brand-bgSubtle border-b border-brand-border/60 overflow-hidden group">
-                <!-- Browser Header -->
-                <div class="flex items-center justify-between px-4 py-2 bg-brand-bgNeutral/50 border-b border-brand-border/40">
-                    <div class="flex items-center gap-1.5">
-                        <span class="w-2.5 h-2.5 rounded-full bg-brand-danger/80 inline-block"></span>
-                        <span class="w-2.5 h-2.5 rounded-full bg-brand-warning/80 inline-block"></span>
-                        <span class="w-2.5 h-2.5 rounded-full bg-brand-success/80 inline-block"></span>
-                    </div>
-                    <div class="bg-white/80 border border-brand-border/30 rounded-xs px-3 py-0.5 text-[9px] text-brand-subtleText font-mono w-44 text-center truncate">
-                        atlastalent.ir/${project.id}
-                    </div>
-                    <div class="w-10"></div>
-                </div>
-                <!-- Mockup Content -->
-                <div class="p-4 flex items-center justify-center bg-white transition-colors duration-300 group-hover:bg-brand-bgSubtle/30 h-48 overflow-hidden relative">
-                    <img src="${project.image}" alt="${project.title}" class="max-h-full max-w-full object-contain transform group-hover:scale-102 transition-transform duration-500" loading="lazy">
-                </div>
-            </div>
+        // Two images for the hover transition effect
+        const primaryImg = project.image || "";
+        const secondaryImg = (project.images && project.images.length > 1) ? project.images[1] : primaryImg;
+
+        // Image container with hover logic and clickable link
+        const imageArea = `
+            <a href="project.html?id=${project.id}" class="block relative w-full overflow-hidden h-48 bg-white flex items-center justify-center group/img">
+                <img src="${primaryImg}" alt="${project.title}" class="absolute inset-0 w-full h-full object-contain p-4 transition-all duration-500 ease-in-out opacity-100 group-hover/img:opacity-0 group-hover/img:scale-105" loading="lazy">
+                <img src="${secondaryImg}" alt="${project.title} - تصویر دوم" class="absolute inset-0 w-full h-full object-contain p-4 transition-all duration-500 ease-in-out opacity-0 group-hover/img:opacity-100 group-hover/img:scale-105" loading="lazy">
+            </a>
         `;
 
-        // Atlassian Design System structural Card layout
+        // Atlassian Design System structural Card layout with title and image linking to details page
         return `
             <div class="project-card bg-white border border-brand-border/80 rounded-md overflow-hidden flex flex-col justify-between hover:shadow-card hover:border-brand-primary/30 transition-all duration-300" data-category="${project.category}">
                 <div>
-                    <!-- Visual Mockup Container -->
-                    ${browserFrame}
+                    <!-- Visual Image Container -->
+                    ${imageArea}
 
                     <!-- Content Area -->
                     <div class="p-5 space-y-3 text-right">
@@ -67,9 +57,11 @@ const ProjectCard = {
                             </span>
                         </div>
 
-                        <h3 class="text-base sm:text-lg font-extrabold text-brand-text group-hover:text-brand-primary transition-colors duration-200">
-                            ${project.title}
-                        </h3>
+                        <a href="project.html?id=${project.id}" class="block group/title">
+                            <h3 class="text-base sm:text-lg font-extrabold text-brand-text group-hover/title:text-brand-primary transition-colors duration-200">
+                                ${project.title}
+                            </h3>
+                        </a>
 
                         <p class="text-xs sm:text-sm text-brand-subtleText leading-relaxed line-clamp-3">
                             ${project.shortDescription}
