@@ -107,6 +107,8 @@
         }
     </style>
 </head>
+
+
 <body class="antialiased selection:bg-brand-primary selection:text-white">
 
     <!-- ROOT CONTAINER (Centered mobile shell on desktop) -->
@@ -187,7 +189,7 @@
                 </section>
 
                 <!-- 2. Sticky Categories Navigation (Horizontal Scrollable Tabs) -->
-                <section class="sticky top-[110px] z-30 bg-brand-bg/95 py-2 border-b border-brand-border/40 no-scrollbar overflow-x-auto -mx-4 px-4">
+                <section class="sticky top-[118px] z-30 bg-brand-bg/95 py-2 border-b border-brand-border/40 no-scrollbar overflow-x-auto -mx-4 px-4">
                     <div class="flex gap-2 whitespace-nowrap" id="categories-tabs">
                         <!-- Renders dynamically -->
                     </div>
@@ -228,25 +230,7 @@
             </main>
 
             <!-- Bottom Navigation Bar (Fixed in mobile container) -->
-            <nav class="absolute bottom-0 inset-x-0 bg-brand-card/95 backdrop-blur-md border-t border-brand-border/80 h-16 flex items-center justify-around px-4 z-40 text-center" id="bottom-navigation">
-                <button onclick="switchTab('home')" class="flex flex-col items-center justify-center gap-1 text-brand-primary" id="nav-btn-home">
-                    <span class="text-xl">🏠</span>
-                    <span class="text-[10px] font-bold" id="nav-lbl-home">خانه</span>
-                </button>
-                <button onclick="switchTab('menu')" class="flex flex-col items-center justify-center gap-1 text-brand-textMuted hover:text-brand-primary" id="nav-btn-menu">
-                    <span class="text-xl">📋</span>
-                    <span class="text-[10px] font-bold" id="nav-lbl-menu">منو</span>
-                </button>
-                <button onclick="switchTab('orders')" class="flex flex-col items-center justify-center gap-1 text-brand-textMuted hover:text-brand-primary relative" id="nav-btn-orders">
-                    <span class="text-xl">🛎️</span>
-                    <span class="text-[10px] font-bold" id="nav-lbl-orders">سفارشات</span>
-                    <span class="absolute top-1 right-2 bg-brand-primary text-white text-[8px] font-bold w-4 h-4 rounded-full flex items-center justify-center hidden" id="orders-badge-count">0</span>
-                </button>
-                <button onclick="switchTab('profile')" class="flex flex-col items-center justify-center gap-1 text-brand-textMuted hover:text-brand-primary" id="nav-btn-profile">
-                    <span class="text-xl">👤</span>
-                    <span class="text-[10px] font-bold" id="nav-lbl-profile">پروفایل</span>
-                </button>
-            </nav>
+
 
             <!-- Floating Cart Button (Always visible) -->
             <div class="absolute bottom-20 left-4 right-4 z-40" id="floating-cart-wrapper">
@@ -506,6 +490,25 @@
 
         </div>
     </div>
+    <nav class="sticky bottom-0 inset-x-0 bg-brand-card/95 backdrop-blur-md border-t border-brand-border/80 h-16 flex items-center justify-around px-4 z-40 text-center" id="bottom-navigation">
+        <button onclick="switchTab('home')" class="flex flex-col items-center justify-center gap-1 text-brand-primary" id="nav-btn-home">
+            <span class="text-xl">🏠</span>
+            <span class="text-[10px] font-bold" id="nav-lbl-home">خانه</span>
+        </button>
+        <button onclick="switchTab('menu')" class="flex flex-col items-center justify-center gap-1 text-brand-textMuted hover:text-brand-primary" id="nav-btn-menu">
+            <span class="text-xl">📋</span>
+            <span class="text-[10px] font-bold" id="nav-lbl-menu">منو</span>
+        </button>
+        <button onclick="switchTab('orders')" class="flex flex-col items-center justify-center gap-1 text-brand-textMuted hover:text-brand-primary relative" id="nav-btn-orders">
+            <span class="text-xl">🛎️</span>
+            <span class="text-[10px] font-bold" id="nav-lbl-orders">سفارشات</span>
+            <span class="absolute top-1 right-2 bg-brand-primary text-white text-[8px] font-bold w-4 h-4 rounded-full flex items-center justify-center hidden" id="orders-badge-count">0</span>
+        </button>
+        <button onclick="switchTab('profile')" class="flex flex-col items-center justify-center gap-1 text-brand-textMuted hover:text-brand-primary" id="nav-btn-profile">
+            <span class="text-xl">👤</span>
+            <span class="text-[10px] font-bold" id="nav-lbl-profile">پروفایل</span>
+        </button>
+    </nav>
 
     <!-- MOCK DATA & SCRIPT CORE LOGICS -->
     <script>
