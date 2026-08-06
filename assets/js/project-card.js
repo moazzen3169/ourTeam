@@ -34,8 +34,8 @@ const ProjectCard = {
         // Image container with hover logic and clickable link
         const imageArea = `
             <a href="project.html?id=${project.id}" class="block relative w-full overflow-hidden h-48 bg-white flex items-center justify-center group/img">
-                <img src="${primaryImg}" alt="${project.title}" class="absolute inset-0 w-full h-full object-contain p-4 transition-all duration-500 ease-in-out opacity-100 group-hover/img:opacity-0 group-hover/img:scale-105" loading="lazy">
-                <img src="${secondaryImg}" alt="${project.title} - تصویر دوم" class="absolute inset-0 w-full h-full object-contain p-4 transition-all duration-500 ease-in-out opacity-0 group-hover/img:opacity-100 group-hover/img:scale-105" loading="lazy">
+                <img src="${primaryImg}" alt="${project.title}" class="absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-in-out opacity-100 group-hover/img:opacity-0 group-hover/img:scale-105" loading="lazy">
+                <img src="${secondaryImg}" alt="${project.title} - تصویر دوم" class="absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-in-out opacity-0 group-hover/img:opacity-100 group-hover/img:scale-105" loading="lazy">
             </a>
         `;
 

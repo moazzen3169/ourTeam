@@ -12,7 +12,7 @@ const projectsData = {
         status: "تکمیل شده",
         statusColor: "success", // success, warning, primary
         image: "/assets/image/flower.svg", // SVG mockup representation
-        images: ["/assets/image/flower.svg", "/assets/image/Flower-2.svg"],
+        images: ["/assets/image/flower.svg", "/assets/image/flowerll.svg"],
         shortDescription: "سیستم انتقال وجه و ثبت تراکنش‌های مالی با سرعت فوق‌العاده بالا، امنیت تضمین‌شده و کاربری بسیار ساده برای انواع کسب‌وکارهای کوچک و بزرگ.",
         client: "هلدینگ خدمات مالی پارس",
         duration: "۴ ماه",
@@ -93,7 +93,7 @@ const projectsData = {
         status: "تکمیل شده",
         statusColor: "success",
         image: "/assets/image/Flower-2.svg",
-        images: ["/assets/image/Flower-2.svg", "/assets/image/flower.svg"],
+        images: ["/assets/image/Flower-2.svg", "/assets/image/flowerll.svg"],
         shortDescription: "طراحی یک تابلوی آماری آنلاین و زیبا برای رصد میزان فروش، تعداد بازدیدکنندگان و بررسی رفتارهای خرید مشتریان به صورت نمودارهای خوانا و گویا.",
         client: "هلدینگ صنعتی و تجاری رادین",
         duration: "۵ ماه",
