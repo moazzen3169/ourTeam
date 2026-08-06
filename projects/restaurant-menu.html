@@ -6,13 +6,14 @@
     <title>منوی دیجیتال هوشمند اطلس | ویترین لوکس (View Only)</title>
     <!-- Vazirmatn Font for Persian typography -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Vazirmatn', 'peyda', 'system-ui', '-apple-system', 'sans-serif'],
+                        sans: [ 'peyda'],
                     },
                     colors: {
                         brand: {
@@ -44,8 +45,11 @@
         }
     </script>
     <style>
+        *{
+            font-family: "peyda"  !important;
+
+        }
         body {
-            font-family: 'Vazirmatn', 'peyda', sans-serif;
             background-color: #080A0E;
             color: #F5F7FA;
             user-select: none;
@@ -91,7 +95,7 @@
         }
     </style>
 </head>
-<body class="antialiased selection:bg-brand-primary selection:text-white">
+<body class="antialiased font-peyda selection:bg-brand-primary selection:text-white">
 
     <!-- DESKTOP MOCK CONTAINER SHELL (Centers a beautiful 390px mobile container on desktop) -->
     <div class="min-h-screen bg-[#080A0E] flex justify-center items-center py-6 px-4">
