@@ -1,0 +1,10 @@
+127.0.0.1 - - [06/Aug/2026 13:01:21] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [06/Aug/2026 13:01:21] "GET /assets/js/project-card.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Aug/2026 13:01:21] "GET /assets/js/projects-mock.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Aug/2026 13:01:21] "GET /tailwindcss.com HTTP/1.1" 200 -
+127.0.0.1 - - [06/Aug/2026 13:01:23] "GET /assets/image/Flower-2.svg HTTP/1.1" 200 -
+127.0.0.1 - - [06/Aug/2026 13:01:23] "GET /assets/image/Furniture.svg HTTP/1.1" 200 -
+127.0.0.1 - - [06/Aug/2026 13:01:23] "GET /assets/image/flower.svg HTTP/1.1" 200 -
+127.0.0.1 - - [06/Aug/2026 13:01:23] "GET /assets/image/Cabinet.svg HTTP/1.1" 200 -
+127.0.0.1 - - [06/Aug/2026 13:01:26] "GET /project.html?id=project-1 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Aug/2026 13:01:29] "GET /project.html?id=project-flower HTTP/1.1" 200 -
