@@ -24,6 +24,7 @@
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="/assets/css/home-page.css" />
+<link rel="stylesheet" href="/assets/css/style.css" />
 </head>
 
 <body>
@@ -163,7 +164,7 @@
 </section>
 
 <!-- ============ خدمات ============ -->
-<section id="services" class="section">
+<!-- <section id="services" class="section">
   <div class="mx-auto w-full max-w-[1400px] px-6">
     <div class="max-w-2xl" data-reveal>
       <span class="eyebrow"><i class="dot"></i> خدمات</span>
@@ -183,7 +184,7 @@
       <article class="glass edge-light glow-border sheen tilt service-card" data-reveal="scale" data-delay="540"><span class="sheen-layer"></span><div class="icon-badge">◷</div><h3 class="mt-4 font-semibold">پشتیبانی</h3><p class="mt-2 text-sm text-[color:var(--muted)]">نگهداری بلندمدت با تعهد زمانی مشخص.</p></article>
     </div>
   </div>
-</section>
+</section> -->
 
 <!-- ============ نمونه‌کارها ============ -->
 <section id="portfolio" class="section">
@@ -193,7 +194,6 @@
         <span class="eyebrow"><i class="dot"></i> نمونه‌کارهای منتخب</span>
         <h2 class="section-title mt-6">محصولاتی که با <span class="brand-text">افتخار</span> امضا می‌کنیم.</h2>
       </div>
-      <p class="text-[color:var(--muted-dim)] max-w-sm text-sm">بر اساس تخصص فیلتر کنید. تمام پروژه‌های زیر روی محیط عملیاتی منتشر شده‌اند و توسط همان تیم سازنده نگهداری می‌شوند.</p>
     </div>
 
     <div class="mt-10 flex flex-wrap gap-3" role="group" aria-label="فیلتر پروژه‌ها">
@@ -365,10 +365,8 @@
 
     <form id="project-form" class="glass edge-light mt-12 p-6 md:p-10 grid md:grid-cols-2 gap-5" novalidate data-reveal>
       <div class="field"><input id="name" name="name" type="text" placeholder=" " autocomplete="name" required /><label for="name">نام و نام خانوادگی</label><span class="error"></span></div>
-      <div class="field"><input id="company" name="company" type="text" placeholder=" " autocomplete="organization" /><label for="company">نام شرکت</label><span class="error"></span></div>
       <div class="field"><input id="email" name="email" type="email" placeholder=" " autocomplete="email" required dir="ltr" style="text-align:right" /><label for="email">ایمیل</label><span class="error"></span></div>
       <div class="field"><input id="phone" name="phone" type="tel" placeholder=" " autocomplete="tel" dir="ltr" style="text-align:right" /><label for="phone">شماره تماس</label><span class="error"></span></div>
-      <div class="field"><input id="country" name="country" type="text" placeholder=" " autocomplete="country-name" /><label for="country">کشور</label><span class="error"></span></div>
 
       <div class="field">
         <select id="projectType" name="projectType" required>
@@ -380,32 +378,11 @@
           <option value=""></option><option>تا ۱۵۰ میلیون تومان</option><option>۱۵۰ تا ۴۰۰ میلیون تومان</option><option>۴۰۰ میلیون تا ۱ میلیارد تومان</option><option>بیش از ۱ میلیارد تومان</option>
         </select><label for="budget">بودجه</label><span class="error"></span>
       </div>
-      <div class="field"><input id="deadline" name="deadline" type="date" placeholder=" " /><label for="deadline" class="is-float">مهلت تحویل</label><span class="error"></span></div>
 
-      <div class="field md:col-span-2"><textarea id="description" name="description" placeholder=" " required></textarea><label for="description">توضیح پروژه</label><span class="error"></span></div>
 
-      <div class="md:col-span-2">
-        <p class="text-xs text-[color:var(--muted-dim)] mb-3">تکنولوژی‌های مورد نظر</p>
-        <div id="tech-chips" class="flex flex-wrap gap-2">
-          <button type="button" class="chip latin" aria-pressed="false">React</button>
-          <button type="button" class="chip latin" aria-pressed="false">Next.js</button>
-          <button type="button" class="chip latin" aria-pressed="false">Node.js</button>
-          <button type="button" class="chip latin" aria-pressed="false">Go</button>
-          <button type="button" class="chip latin" aria-pressed="false">PostgreSQL</button>
-          <button type="button" class="chip latin" aria-pressed="false">AWS</button>
-          <button type="button" class="chip latin" aria-pressed="false">Figma</button>
-        </div>
-      </div>
 
-      <div class="md:col-span-2">
-        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="بارگذاری فایل بریف">
-          <p class="text-sm">فایل بریف را اینجا رها کنید یا <span class="brand-text font-semibold">انتخاب کنید</span></p>
-          <p id="file-name" class="mt-2 text-xs text-[color:var(--muted-dim)]">فایلی انتخاب نشده است</p>
-        </div>
-        <input id="file" name="file" type="file" class="hidden" accept=".pdf,.doc,.docx,.png,.jpg,.zip" />
-      </div>
 
-      <div class="field md:col-span-2">
+      <div class="field ">
         <select id="priority" name="priority"><option value=""></option><option>عادی</option><option>بالا</option><option>فوری — شروع در همین ماه</option></select>
         <label for="priority">اولویت</label><span class="error"></span>
       </div>

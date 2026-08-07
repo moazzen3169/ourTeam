@@ -6,7 +6,7 @@
 
 /* ---------- ۱. توکن‌های طراحی — تم مشکی خالص ---------- */
 :root {
-  --bg: #000000;
+  --bg: #0e101a;
   --bg-2: #070707;
   --bg-3: #0c0c0d;
   --card: rgba(255, 255, 255, 0.035);
@@ -18,11 +18,11 @@
   --muted-dim: #5f5f66;
 
   /* رنگ‌ها فقط به‌عنوان «نور» استفاده می‌شوند، نه سطح */
-  --light-violet: 168, 130, 255;
-  --light-blue: 96, 145, 255;
-  --light-cyan: 90, 224, 240;
+  --light-violet: 93, 39, 218;
+  --light-blue: 46, 23, 99 ;
+  --light-cyan: 73, 10, 119 ;
 
-  --grad-brand: linear-gradient(115deg, rgb(var(--light-violet)) 0%, rgb(var(--light-blue)) 50%, rgb(var(--light-cyan)) 100%);
+  --grad-brand: linear-gradient(115deg, rgb(156 113 255)  0%,   rgb(104 17 167) 100%);
   --grad-text: linear-gradient(120deg, #ffffff 0%, #d8d8dd 55%, #a9a9b2 100%);
   --grad-line: linear-gradient(90deg, transparent, rgba(var(--light-violet), 0.5), rgba(var(--light-cyan), 0.5), transparent);
   --grad-edge: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
@@ -501,14 +501,14 @@ img { max-width: 100%; display: block; }
 
 .giant {
   font-size: clamp(2.8rem, 12vw, 12rem);
-  line-height: 1.1;
-  font-weight: 700;
+  line-height: 1.2;
+  font-weight: 900;
   letter-spacing: -0.02em;
 }
 .giant-outline {
     text-align: center;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.20);
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.20);
 }
 .giant-word {
   display: block;
