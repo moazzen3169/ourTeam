@@ -17,7 +17,7 @@
                 bg: "#161B22", // Ultra-dark premium slate
                 card: "#21262D", // Dark card background
                 cardHover: "#30363D", // Dark card hover state
-                primary: "#FF7452", // Atlassian Orange / culinary accent
+                primary: "#e0701a", // Atlassian Orange / culinary accent
                 primaryHover: "#E55C3C",
                 textHigh: "#F0F6FC", // Near white high contrast text
                 textMuted: "#8B949E", // Soft grey text
@@ -47,19 +47,23 @@
     <style>
       body {
         font-family: peyda;
-        background-color: #0d1117;
+        background-color: #280202;
         color: #f0f6fc;
         user-select: none;
         -webkit-tap-highlight-color: transparent;
       }
-      #add-to-cart-btn {
-        border-radius: 2rem;
-      }
+
       #detail-name {
         font-size: 1.3rem;
       }
       #detail-desc {
         font-size: 0.9rem;
+      }
+      #sort-selector{
+        height: 50px;
+      }
+      #food-search{
+        height: 50px;
       }
       .time-raite {
         position: absolute;
@@ -70,7 +74,7 @@
       optgroup,
       select,
       textarea {
-        font-size: 14px !important;
+        font-size: 14px ;
         font-weight: 500;
       }
       /* Custom scrollbars */
@@ -113,6 +117,7 @@
       }
       #view-orders {
         z-index: 40;
+        max-height: 80dvh;
       }
       @keyframes loading {
         0% {
@@ -150,11 +155,11 @@
     </style>
   </head>
 
-  <body class="antialiased selection:bg-brand-primary selection:text-white">
+  <body class="antialiased bg-[#0D1117] selection:bg-brand-primary selection:text-white">
     <!-- ROOT CONTAINER (Centered mobile shell on desktop) -->
     <div class="min-h-screen bg-[#0D1117] flex justify-center items-start">
       <div
-        class="w-full max-w-md min-h-screen bg-[#161B22] border-x border-brand-border/40 flex flex-col justify-between relative shadow-premium pb-24"
+        class="w-full max-w-[560px] min-h-screen bg-[#161B22] border-x border-brand-border/40 flex flex-col justify-between relative shadow-premium pb-24"
       >
         <!-- Pull to Refresh Indicator -->
         <div
@@ -281,7 +286,7 @@
 
           <!-- 2. Sticky Categories Navigation (Horizontal Scrollable Tabs) -->
           <section
-            class="sticky top-[118px] z-30 bg-brand-bg/95 py-2 border-b border-brand-border/40 no-scrollbar overflow-x-auto -mx-4 px-4"
+            class="backdrop-blur-md sticky top-[130px] z-30 bg-brand-bg/95 py-2 border-b border-brand-border/40 no-scrollbar overflow-x-auto -mx-4 px-4"
           >
             <div class="flex gap-2 whitespace-nowrap" id="categories-tabs">
               <!-- Renders dynamically -->
@@ -502,7 +507,7 @@
           class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-xs transition-opacity duration-300"
         >
           <div
-            class="w-full max-w-md bg-brand-card rounded-t-xl overflow-hidden shadow-modal flex flex-col justify-between max-h-[85vh] slide-up"
+            class="w-full max-w-[560px] bg-brand-card rounded-t-xl overflow-hidden shadow-modal flex flex-col justify-between max-h-[85vh] slide-up"
           >
             <!-- Header -->
             <div class="relative h-48 bg-brand-bg">
@@ -557,39 +562,39 @@
 
               <!-- Stats Badge indicators (Calories, prep time, allergens) -->
               <div
-                class="grid grid-cols-3 gap-2 bg-brand-bg/60 p-[16px] rounded-md border border-brand-border/40 text-center"
+                class="grid grid-cols-3 gap-2 bg-brand-bg/60 p-[16px] rounded-md border border-brand-border/40 text-center text-[14px]"
               >
                 <div>
                   <span
-                    class="block text-[9px] text-brand-textMuted"
+                    class="block text-[12px] text-brand-textMuted mb-[6px]"
                     id="lbl-calories"
                     >کالری</span
                   >
                   <span
                     id="detail-calories"
-                    class="block text-[11px] font-bold text-brand-primary"
+                    class="block text-[16px] font-bold text-brand-primary"
                   ></span>
                 </div>
                 <div>
                   <span
-                    class="block text-[9px] text-brand-textMuted"
+                    class="block text-[12px] text-brand-textMuted mb-[6px]"
                     id="lbl-prep"
                     >زمان آماده‌سازی</span
                   >
                   <span
                     id="detail-prep"
-                    class="block text-[11px] font-bold text-brand-textHigh"
+                    class="block text-[16px] font-bold text-brand-textHigh"
                   ></span>
                 </div>
                 <div>
                   <span
-                    class="block text-[9px] text-brand-textMuted"
+                    class="block text-[12px] text-brand-textMuted mb-[6px]"
                     id="lbl-allergens"
                     >حساسیت‌زا</span
                   >
                   <span
                     id="detail-allergens"
-                    class="block text-[10px] font-bold text-brand-danger"
+                    class="block text-[16px] font-bold text-brand-danger"
                   ></span>
                 </div>
               </div>
@@ -665,7 +670,7 @@
                 <!-- Spicy Level Selector -->
                 <div class="space-y-1.5 bg-brand-bg/40 p-[16px] rounded-md">
                   <label
-                    class="text-[11px] font-bold text-brand-textHigh block"
+                    class="text-[16px] font-medium text-brand-textHigh block"
                     id="lbl-opt-spicy"
                     >میزان تندی غذا</label
                   >
@@ -710,21 +715,21 @@
                     <button
                       type="button"
                       onclick="appendNote('بدون پیاز')"
-                      class="text-[9px] bg-brand-bg hover:bg-brand-primary hover:text-white px-2 py-1 rounded border border-brand-border text-brand-textMuted"
+                      class="text-[14px] bg-brand-bg hover:bg-brand-primary hover:text-white px-2 py-3 px-6 rounded-[10px] border border-brand-border text-brand-textMuted"
                     >
                       بدون پیاز
                     </button>
                     <button
                       type="button"
                       onclick="appendNote('سس اضافه')"
-                      class="text-[9px] bg-brand-bg hover:bg-brand-primary hover:text-white px-2 py-1 rounded border border-brand-border text-brand-textMuted"
+                      class="text-[14px] bg-brand-bg hover:bg-brand-primary hover:text-white px-2 py-3 px-6 rounded-[10px] border border-brand-border text-brand-textMuted"
                     >
                       سس اضافه
                     </button>
                     <button
                       type="button"
                       onclick="appendNote('خیلی برشته')"
-                      class="text-[9px] bg-brand-bg hover:bg-brand-primary hover:text-white px-2 py-1 rounded border border-brand-border text-brand-textMuted"
+                      class="text-[14px] bg-brand-bg hover:bg-brand-primary hover:text-white px-2 py-3 px-6 rounded-[10px] border border-brand-border text-brand-textMuted"
                     >
                       خیلی برشته
                     </button>
@@ -733,7 +738,7 @@
                     type="text"
                     id="cooking-note-input"
                     placeholder="مثال: سس فلفل اضافه ریخته شود..."
-                    class="w-full bg-brand-bg border border-brand-border rounded-md py-2 px-3 text-xs outline-none focus:border-brand-primary text-brand-textHigh placeholder:text-brand-textMuted text-right"
+                    class="w-full bg-brand-bg border border-brand-border rounded-md py-4 px-3 text-xs outline-none focus:border-brand-primary text-brand-textHigh placeholder:text-brand-textMuted text-right"
                   />
                 </div>
               </div>
@@ -745,7 +750,7 @@
             >
               <!-- Quantity Selector -->
               <div
-                class="flex items-center gap-3 bg-brand-card border border-brand-border rounded-lg px-2 py-1.5"
+                class="flex items-center gap-3 bg-brand-card border border-brand-border rounded-[10px] px-2 py-1.5"
               >
                 <button
                   onclick="changeModalQty(-1)"
@@ -796,7 +801,7 @@
               <button
                 id="add-to-cart-btn"
                 onclick="confirmAddToCart()"
-                class="flex-grow bg-brand-primary hover:bg-brand-primaryHover text-white py-3.5 rounded-lg text-xs font-bold shadow-md transition-all"
+                class="flex-grow bg-brand-primary hover:bg-brand-primaryHover text-white py-3.5 rounded-[10px] text-xs font-bold shadow-md transition-all"
               >
                 افزودن به سبد خرید
               </button>
@@ -810,7 +815,7 @@
           class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-xs transition-opacity duration-300"
         >
           <div
-            class="w-full max-w-md bg-brand-card rounded-t-xl overflow-hidden shadow-modal flex flex-col justify-between max-h-[85vh] slide-up"
+            class="w-full max-w-[560px] bg-brand-card rounded-t-xl overflow-hidden shadow-modal flex flex-col justify-between max-h-[85vh] slide-up"
           >
             <!-- Header -->
             <div
@@ -952,7 +957,7 @@
       </div>
     </div>
     <nav
-      class="sticky max-w-md m-auto bottom-0 inset-x-0 bg-brand-card/95 backdrop-blur-md border-t border-brand-border/80 h-16 flex items-center justify-around px-4 z-40 text-center"
+      class="sticky max-w-[560px] m-auto bottom-0 inset-x-0 bg-brand-card/95 backdrop-blur-md border-t border-brand-border/80 h-16 flex items-center justify-around px-4 z-40 text-center"
       id="bottom-navigation"
     >
       <button
@@ -1534,7 +1539,7 @@
         const isRTL = currentLang === "fa" || currentLang === "ar";
 
         // Apply direction and fonts
-        const rootContainer = document.querySelector(".max-w-md");
+        const rootContainer = document.querySelector(".max-w-[560px]");
         rootContainer.setAttribute("dir", isRTL ? "rtl" : "ltr");
         rootContainer.classList.toggle("text-right", isRTL);
         rootContainer.classList.toggle("text-left", !isRTL);
@@ -1710,7 +1715,7 @@
           button.type = "button";
           button.onclick = () => filterCategory(cat);
           const isActive = activeCategory === cat;
-          button.className = `px-4 py-2 rounded-lg text-xs font-bold transition-all ${
+          button.className = `px-4 py-2 rounded-lg text-xs font-medium transition-all ${
             isActive
               ? "bg-brand-primary text-white shadow-md"
               : "bg-brand-card text-brand-textMuted border border-brand-border hover:bg-brand-cardHover"
@@ -1796,7 +1801,10 @@
                         </div>
                         <button onclick="openProductModal('${
                           item.id
-                        }')" class="w-7 h-7 bg-brand-primary hover:bg-brand-primaryHover text-white rounded-full flex items-center justify-center font-bold text-md transition-all">+</button>
+                        }')" class="w-7 h-7 bg-brand-primary hover:bg-brand-primaryHover text-white rounded-full flex items-center justify-center font-bold text-md transition-all"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+</svg>
+</button>
                     </div>
                 `;
           container.appendChild(promoCard);
@@ -1897,7 +1905,7 @@
                             <p  class="text-[14px] text-brand-textMuted line-clamp-3 leading-relaxed">${desc}</p>
                         </div>
                         <div class="flex items-center justify-between pt-1">
-                            <span class="text-xs font-black text-brand-primary">${item.price.toLocaleString()} ${
+                            <span class="text-x font-bolf text-brand-primary">${item.price.toLocaleString()} ${
             dict.cartFloatTotal
           }</span>
 
