@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/*
+ * Design system — premium restaurant SaaS (Toast-inspired).
+ * Vanilla build: Tailwind v4 browser CDN + these tokens.
+ * Never hardcode colors in markup; use the semantic tokens below.
+ */
+
+@theme inline {
+  --radius: 0.875rem;
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: oklch(0.981 0.003 264);
+  --color-foreground: oklch(0.185 0.014 264);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.185 0.014 264);
+
+  --color-primary: oklch(0.702 0.187 45.5);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-soft: oklch(0.965 0.028 60);
+
+  --color-secondary: oklch(0.279 0.028 258);
+  --color-secondary-foreground: oklch(0.985 0.002 264);
+
+  --color-muted: oklch(0.968 0.004 264);
+  --color-muted-foreground: oklch(0.512 0.017 262);
+
+  --color-destructive: oklch(0.583 0.212 25.5);
+  --color-success: oklch(0.553 0.135 154);
+  --color-success-foreground: oklch(1 0 0);
+  --color-success-soft: oklch(0.962 0.03 158);
+  --color-warning: oklch(0.72 0.16 72);
+  --color-warning-foreground: oklch(0.24 0.05 62);
+  --color-warning-soft: oklch(0.972 0.038 85);
+
+  --color-border: oklch(0.925 0.006 264);
+  --color-input: oklch(0.918 0.006 264);
+  --color-ring: oklch(0.702 0.187 45.5);
+
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --shadow-card: 0 1px 2px 0 oklch(0.2 0.03 260 / 0.04);
+  --shadow-raised: 0 4px 16px -6px oklch(0.2 0.03 260 / 0.12);
+  --shadow-sheet: 0 -12px 40px -12px oklch(0.2 0.03 260 / 0.18);
+}
+
+:root {
+  /* Primary */
+  --primary: #F97120;
+  --primary-soft: #FFF0E1;
+  --primary-foreground: #ffffff;
+
+  /* Secondary */
+  --secondary: #202936;
+  --secondary-foreground: #f9fafb;
+
+  --color-border: #e4e6ea;
+  /* Surface */
+  --card: #ffffff;
+  --muted: #f3f4f6;
+  --border: #e5e7eb;
+
+  /* Text */
+  --foreground: #111827;
+  --muted-foreground: #6b7280;
+  --destructive: #dc2626;
+
+  /* Focus */
+  --ring: #3b82f6;
+}
+
+/* Hide scrollbar for all elements */
+* {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari, Opera */
+}
+
+.bg-primary {
+  background-color: var(--primary);
+}
+
+.bg-primary-soft {
+  background-color: var(--primary-soft);
+}
+
+.bg-secondary {
+  background-color: var(--secondary);
+}
+
+.bg-card {
+  background-color: var(--card);
+}
+
+.bg-muted {
+  background-color: var(--muted);
+}
+
+.bg-border {
+  background-color: var(--color-border);
+}
+
+.text-primary {
+  color: var(--primary);
+}
+
+.text-primary-foreground {
+  color: var(--primary-foreground);
+}
+
+.text-secondary-foreground {
+  color: var(--secondary-foreground);
+}
+
+.text-foreground {
+  color: var(--foreground);
+}
+
+.text-muted-foreground {
+  color: var(--muted-foreground);
+}
+
+.text-destructive {
+  color: var(--destructive);
+}
+
+.hairline {
+  border: 1px solid var(--border);
+}
+
+.border-primary {
+  border-color: var(--primary);
+}
+
+.border-ring {
+  border-color: var(--border);
+}
+
+.border-transparent {
+  border-color: transparent;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: "peyda" !important;
+    background-color: #F8F9FB !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.01em;
+  }
+}
+
+.bg-card {
+  background-color: #fff;
+}
+
+.bg-secondary {
+  background-color: #202937;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility hairline {
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--color-border);
+}
+
+
+
+/*  */
