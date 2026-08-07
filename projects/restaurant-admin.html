@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>پنل مدیریت هوشمند رستوران اطلس</title>
+    <!-- Tailwind CSS with custom branding -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                bg: "#0A0D14", // Ultra-dark rich luxury background
+                card: "#121620", // Deep dark card background
+                cardHover: "#1A202E", // Elegant premium hover state
+                primary: "#D4AF37", // Exquisite Metallic Gold accent
+                primaryHover: "#F3CD5F", // Bright golden hover highlight
+                textHigh: "#F5F5F7", // Pure clean high contrast white-grey
+                textMuted: "#9CA3AF", // Soft premium readable slate-grey
+                border: "#242C3D", // Refined dark border
+                borderFocus: "#D4AF37", // Elegant gold focus
+                success: "#10B981", // Deep premium success green
+                successSubtle: "#102A24",
+                warning: "#F59E0B",
+                danger: "#EF4444",
+              },
+            },
+            borderRadius: {
+              xs: "2px",
+              sm: "4px",
+              md: "12px",
+              lg: "16px",
+              xl: "24px",
+            },
+            boxShadow: {
+              premium: "0 4px 24px rgba(0, 0, 0, 0.4)",
+              modal: "0 20px 40px rgba(0, 0, 0, 0.6)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: 'Peyda', sans-serif;
+        background-color: #0A0D14;
+        color: #F5F5F7;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* Custom scrollbars */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0A0D14;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #242C3D;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #D4AF37;
+      }
+      .slide-up {
+        animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      @keyframes slideUp {
+        from {
+          transform: translateY(20px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body class="antialiased bg-[#020408] selection:bg-brand-primary selection:text-white">
+    <!-- ROOT CONTAINER (Centered clean layout on desktop and mobile) -->
+    <div class="min-h-screen bg-[#020408] flex justify-center items-start">
+      <div class="w-full max-w-[800px] min-h-screen bg-[#0A0D14] border-x border-brand-border/40 flex flex-col justify-between relative shadow-premium pb-16">
+
+        <!-- Header -->
+        <header class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur-md border-b border-brand-border/60 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div id="header-logo" class="w-12 h-12 bg-brand-primary/10 border border-brand-primary/40 text-brand-primary font-bold rounded-xl flex items-center justify-center text-2xl shadow-md">
+              ⚜️
+            </div>
+            <div class="text-right">
+              <h1 id="header-title" class="font-black text-lg text-brand-textHigh tracking-wide">رستوران لوکس آتلاس</h1>
+              <p class="text-xs text-brand-primary font-bold">پنل مدیریت هوشمند و کنترل زنده</p>
+            </div>
+          </div>
+
+          <!-- Quick view details link -->
+          <a href="restaurant-ordering.html" target="_blank" class="bg-brand-card hover:bg-brand-cardHover text-brand-primary border border-brand-border px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2">
+            <span>🌐 مشاهده منوی مشتری</span>
+            <span>←</span>
+          </a>
+        </header>
+
+        <!-- Main Navigation Bar -->
+        <nav class="bg-brand-card border-b border-brand-border flex items-center justify-around px-4 h-14 sticky top-[88px] z-30">
+          <button onclick="switchTab('orders')" id="tab-btn-orders" class="flex items-center gap-2 text-brand-primary border-b-2 border-brand-primary h-full px-4 text-xs font-black transition-all">
+            <span>🛎️</span>
+            <span>مدیریت سفارشات</span>
+            <span id="orders-count-badge" class="bg-brand-danger text-white text-[10px] px-1.5 py-0.5 rounded-full hidden">0</span>
+          </button>
+          <button onclick="switchTab('menu')" id="tab-btn-menu" class="flex items-center gap-2 text-brand-textMuted h-full px-4 text-xs font-black transition-all">
+            <span>📋</span>
+            <span>مدیریت منو و غذاها</span>
+          </button>
+          <button onclick="switchTab('settings')" id="tab-btn-settings" class="flex items-center gap-2 text-brand-textMuted h-full px-4 text-xs font-black transition-all">
+            <span>⚙️</span>
+            <span>تنظیمات رستوران</span>
+          </button>
+        </nav>
+
+        <!-- Content Area -->
+        <main class="p-5 flex-grow space-y-6">
+
+          <!-- TAB 1: ORDERS MANAGEMENT -->
+          <div id="tab-orders" class="space-y-6">
+            <!-- Filter & Sort Row -->
+            <div class="bg-brand-card border border-brand-border p-4 rounded-xl flex flex-col sm:flex-row gap-3 justify-between items-center">
+              <div class="flex gap-2">
+                <button onclick="filterOrders('all')" id="order-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-primary text-[#0A0D14]">همه</button>
+                <button onclick="filterOrders('pending')" id="order-filter-pending" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-bg text-brand-textMuted hover:text-brand-textHigh">در انتظار</button>
+                <button onclick="filterOrders('preparing')" id="order-filter-preparing" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-bg text-brand-textMuted hover:text-brand-textHigh">آماده‌سازی</button>
+                <button onclick="filterOrders('ready')" id="order-filter-ready" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-bg text-brand-textMuted hover:text-brand-textHigh">آماده</button>
+                <button onclick="filterOrders('delivered')" id="order-filter-delivered" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-bg text-brand-textMuted hover:text-brand-textHigh">تحویل شده</button>
+              </div>
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <span class="text-xs text-brand-textMuted font-bold shrink-0">مرتب‌سازی:</span>
+                <select id="order-sorter" onchange="loadOrders()" class="bg-brand-bg text-brand-textHigh border border-brand-border text-xs py-2 px-3 rounded-lg outline-none cursor-pointer focus:border-brand-primary w-full sm:w-auto">
+                  <option value="newest">⭐ جدیدترین سفارشات</option>
+                  <option value="oldest">⌛ قدیمی‌ترین سفارشات</option>
+                  <option value="highest-price">💎 بیشترین قیمت</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Active Orders List -->
+            <div id="orders-list-container" class="space-y-4">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- TAB 2: MENU MANAGEMENT -->
+          <div id="tab-menu" class="hidden space-y-6">
+            <!-- Actions row -->
+            <div class="flex flex-col sm:flex-row gap-3 justify-between items-center">
+              <div class="relative w-full sm:max-w-xs">
+                <input type="text" id="menu-search-input" oninput="loadMenu()" placeholder="جستجوی غذا یا دسر..." class="w-full bg-brand-card border border-brand-border rounded-lg py-3 px-10 text-xs outline-none focus:border-brand-primary text-brand-textHigh placeholder:text-brand-textMuted text-right" />
+                <div class="absolute inset-y-0 right-3.5 flex items-center pointer-events-none text-brand-textMuted text-sm">🔍</div>
+              </div>
+              <button onclick="openMenuModal()" class="w-full sm:w-auto bg-brand-primary hover:bg-brand-primaryHover text-[#0A0D14] text-xs font-black py-3 px-5 rounded-lg flex items-center justify-center gap-2 transition-all">
+                <span>➕ افزودن غذای جدید</span>
+              </button>
+            </div>
+
+            <!-- Categories Tabs -->
+            <div class="backdrop-blur-md bg-brand-bg/50 py-2 border-b border-brand-border/40 overflow-x-auto no-scrollbar">
+              <div class="flex gap-2 whitespace-nowrap" id="menu-categories-tabs">
+                <!-- Renders dynamically -->
+              </div>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-grid-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- TAB 3: RESTAURANT SETTINGS -->
+          <div id="tab-settings" class="hidden space-y-6 slide-up">
+            <div class="bg-brand-card border border-brand-border p-5 rounded-2xl space-y-5 text-right shadow-sm">
+              <h3 class="text-sm font-black text-brand-primary flex items-center gap-2">
+                <span>✨</span> اطلاعات و هویت بصری رستوران
+              </h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-brand-textHigh block">نام رستوران</label>
+                  <input type="text" id="setting-rest-name" class="w-full bg-[#0A0D14] border border-brand-border rounded-lg py-3 px-4 text-xs outline-none focus:border-brand-primary text-brand-textHigh text-right" placeholder="رستوران لوکس آتلاس" />
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-brand-textHigh block">لوگو / ایموجی برند</label>
+                  <input type="text" id="setting-rest-logo" class="w-full bg-[#0A0D14] border border-brand-border rounded-lg py-3 px-4 text-xs outline-none focus:border-brand-primary text-brand-textHigh text-center" placeholder="⚜️" />
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="text-xs font-bold text-brand-textHigh block">آدرس دقیق رستوران</label>
+                <input type="text" id="setting-rest-address" class="w-full bg-[#0A0D14] border border-brand-border rounded-lg py-3 px-4 text-xs outline-none focus:border-brand-primary text-brand-textHigh text-right" placeholder="تهران، بالاتر از میدان ونک، مجتمع تجاری اطلس، طبقه اول" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-brand-textHigh block">شماره تلفن تماس</label>
+                  <input type="tel" id="setting-rest-phone" class="w-full bg-[#0A0D14] border border-brand-border rounded-lg py-3 px-4 text-xs outline-none focus:border-brand-primary text-brand-textHigh text-left" dir="ltr" placeholder="021-88884321" />
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-brand-textHigh block">سوشال مدیا (اینستاگرام)</label>
+                  <input type="text" id="setting-rest-social" class="w-full bg-[#0A0D14] border border-brand-border rounded-lg py-3 px-4 text-xs outline-none focus:border-brand-primary text-brand-textHigh text-left" dir="ltr" placeholder="instagram.com/atlas" />
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="text-xs font-bold text-brand-textHigh block">ساعات کاری و توضیحات هدر</label>
+                <input type="text" id="setting-rest-hours" class="w-full bg-[#0A0D14] border border-brand-border rounded-lg py-3 px-4 text-xs outline-none focus:border-brand-primary text-brand-textHigh text-right" placeholder="۱۲ الی ۲۴" />
+              </div>
+
+              <div class="pt-4 border-t border-brand-border/40">
+                <button onclick="saveSettings()" class="w-full bg-brand-primary hover:bg-brand-primaryHover text-[#0A0D14] text-xs font-black py-3.5 rounded-lg shadow-md transition-all active:scale-95 duration-200">
+                  💾 ذخیره نهایی تنظیمات و به‌روزرسانی منوها
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+
+    <!-- MODAL 1: ADD / EDIT FOOD -->
+    <div id="food-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+      <div class="bg-brand-card border border-brand-border rounded-xl max-w-lg w-full p-6 text-right space-y-4 shadow-modal overflow-y-auto max-h-[90vh] slide-up">
+        <div class="flex items-center justify-between border-b border-brand-border pb-3">
+          <h3 id="food-modal-title" class="text-sm font-black text-brand-primary">افزودن غذای جدید به منو</h3>
+          <button onclick="closeMenuModal()" class="text-brand-textMuted hover:text-brand-primary text-lg font-black">&times;</button>
+        </div>
+
+        <form id="food-form" onsubmit="saveFoodItem(event)" class="space-y-4">
+          <input type="hidden" id="food-form-id" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-brand-textHigh">نام غذا (فارسی)</label>
+              <input type="text" id="food-name-fa" required class="w-full bg-[#0A0D14] border border-brand-border rounded-lg py-2.5 px-3 text-xs outline-none focus:border-brand-primary text-brand-textHigh text-right" placeholder="مثال: کباب بره مخصوص" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-brand-textHigh">نام غذا (انگلیسی)</label>
+              <input type="text" id="food-name-en" required class="w-full bg-[#0A0D14] border border-brand-border rounded-lg py-2.5 px-3 text-xs outline-none focus:border-brand-primary text-brand-textHigh text-left" dir="ltr" placeholder="e.g. Special Lamb Kebab" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-brand-textHigh">دسته‌بندی</label>
+              <select id="food-category" required class="w-full bg-[#0A0D14] border border-brand-border rounded-lg py-2.5 px-3 text-xs outline-none focus:border-brand-primary text-brand-textHigh text-right">
+                <option value="main">غذای اصلی</option>
+                <option value="breakfast">صبحانه</option>
+                <option value="lunch">ناهار</option>
+                <option value="dinner">شام</option>
+                <option value="appetizer">پیش‌غذا</option>
+                <option value="dessert">دسر</option>
+                <option value="drinks">نوشیدنی</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-brand-textHigh">قیمت (تومان)</label>
+              <input type="number" id="food-price" required class="w-full bg-[#0A0D14] border border-brand-border rounded-lg py-2.5 px-3 text-xs outline-none focus:border-brand-primary text-brand-textHigh text-left" dir="ltr" placeholder="185000" />
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-bold text-brand-textHigh">توضیحات کوتاه (فارسی)</label>
+            <textarea id="food-desc-fa" required rows="2" class="w-full bg-[#0A0D14] border border-brand-border rounded-lg py-2.5 px-3 text-xs outline-none focus:border-brand-primary text-brand-textHigh text-right" placeholder="مثال: طبخ شده با گوشت گوسفندی تازه و ادویه کوهی..."></textarea>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-bold text-brand-textHigh">آدرس تصویر (URL)</label>
+            <input type="url" id="food-image" required class="w-full bg-[#0A0D14] border border-brand-border rounded-lg py-2.5 px-3 text-xs outline-none focus:border-brand-primary text-brand-textHigh text-left" dir="ltr" placeholder="https://images.unsplash.com/..." />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-brand-textHigh">کالری (Kcal)</label>
+              <input type="number" id="food-calories" class="w-full bg-[#0A0D14] border border-brand-border rounded-lg py-2.5 px-3 text-xs outline-none focus:border-brand-primary text-brand-textHigh text-center" placeholder="680" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-brand-textHigh">زمان طبخ (دقیقه)</label>
+              <input type="number" id="food-prep" class="w-full bg-[#0A0D14] border border-brand-border rounded-lg py-2.5 px-3 text-xs outline-none focus:border-brand-primary text-brand-textHigh text-center" placeholder="15" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-brand-textHigh">تخفیف (درصد)</label>
+              <input type="number" id="food-discount" class="w-full bg-[#0A0D14] border border-brand-border rounded-lg py-2.5 px-3 text-xs outline-none focus:border-brand-primary text-brand-textHigh text-center" placeholder="0" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 pt-2">
+            <label class="flex items-center gap-2 cursor-pointer bg-brand-bg p-3 rounded-lg border border-brand-border">
+              <input type="checkbox" id="food-is-chef" class="w-4 h-4 accent-brand-primary" />
+              <span class="text-xs font-bold text-brand-textHigh">پیشنهاد ویژه سرآشپز</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer bg-brand-bg p-3 rounded-lg border border-brand-border">
+              <input type="checkbox" id="food-availability" checked class="w-4 h-4 accent-brand-primary" />
+              <span class="text-xs font-bold text-brand-textHigh">موجود در منوی روزانه</span>
+            </label>
+          </div>
+
+          <div class="pt-4 border-t border-brand-border flex gap-3">
+            <button type="submit" class="flex-grow bg-brand-primary hover:bg-brand-primaryHover text-[#0A0D14] py-3 rounded-lg text-xs font-black shadow-md transition-all active:scale-95 duration-200">💾 ذخیره تغییرات</button>
+            <button type="button" onclick="closeMenuModal()" class="bg-brand-card hover:bg-brand-cardHover border border-brand-border text-brand-textHigh px-5 py-3 rounded-lg text-xs font-bold">انصراف</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 2: EDIT ORDER -->
+    <div id="order-edit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+      <div class="bg-brand-card border border-brand-border rounded-xl max-w-lg w-full p-6 text-right space-y-4 shadow-modal overflow-y-auto max-h-[90vh] slide-up">
+        <div class="flex items-center justify-between border-b border-brand-border pb-3">
+          <h3 class="text-sm font-black text-brand-primary">ویرایش محتویات سفارش</h3>
+          <button onclick="closeOrderEditModal()" class="text-brand-textMuted hover:text-brand-primary text-lg font-black">&times;</button>
+        </div>
+
+        <div id="order-edit-items-container" class="space-y-3">
+          <!-- Renders dynamically -->
+        </div>
+
+        <div class="pt-4 border-t border-brand-border flex justify-between items-center text-xs font-bold">
+          <span class="text-brand-textMuted">جمع کل سفارش:</span>
+          <span id="order-edit-total-val" class="font-black text-sm text-brand-primary">۰ تومان</span>
+        </div>
+
+        <div class="pt-4 flex gap-3">
+          <button onclick="saveEditedOrder()" class="flex-grow bg-brand-primary hover:bg-brand-primaryHover text-[#0A0D14] py-3 rounded-lg text-xs font-black shadow-md transition-all">💾 اعمال تغییرات</button>
+          <button type="button" onclick="closeOrderEditModal()" class="bg-brand-card hover:bg-brand-cardHover border border-brand-border text-brand-textHigh px-5 py-3 rounded-lg text-xs font-bold">انصراف</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN LOGIC SCRIPT -->
+    <script>
+      let currentTab = "orders";
+      let activeOrderFilter = "all";
+      let activeMenuCategory = "all";
+      let editingOrderId = null;
+      let tempOrderItems = [];
+
+      // DEFAULT FOOD DATA
+      const defaultFoodsData = [
+        {
+          id: "food-1",
+          nameFa: "همبرگر سلطنتی آتلاس",
+          nameEn: "Atlas Royal Beef Burger",
+          descFa: "گوشت گوساله خالص ۱۵۰ گرمی به همراه پنیر گودا، کاهو، گوجه و سس باربیکیو اختصاصی اطلس.",
+          price: 185000,
+          prepTime: 15,
+          rating: 4.8,
+          availability: true,
+          discount: 15, // percent
+          isChef: true,
+          category: "main",
+          image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80",
+          calories: 680
+        },
+        {
+          id: "food-2",
+          nameFa: "پیتزا دیاوولا تند",
+          nameEn: "Spicy Diavola Pizza",
+          descFa: "پیتزا ایتالیایی نازک با سالامی تند، پنیر موزارلا، فلفل هالوپینو و سس گوجه فرنگی تند.",
+          price: 240000,
+          prepTime: 18,
+          rating: 4.9,
+          availability: true,
+          discount: 0,
+          isChef: true,
+          category: "main",
+          image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80",
+          calories: 820
+        },
+        {
+          id: "food-3",
+          nameFa: "پاستا آلفردو با مرغ",
+          nameEn: "Chicken Fettuccine Alfredo",
+          descFa: "پاستا فتوچینی لذیذ با سس خامه و قارچ، مرغ گریل شده مرینیت شده و پنیر پارمسان.",
+          price: 195000,
+          prepTime: 20,
+          rating: 4.7,
+          availability: true,
+          discount: 10,
+          isChef: false,
+          category: "lunch",
+          image: "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=400&q=80",
+          calories: 740
+        }
+      ];
+
+      // Ensure localStorage has menu items
+      if (!localStorage.getItem("atlas_menu_items")) {
+        localStorage.setItem("atlas_menu_items", JSON.stringify(defaultFoodsData));
+      }
+
+      // CATEGORIES LIST
+      const categoriesList = {
+        all: "همه",
+        breakfast: "صبحانه",
+        lunch: "ناهار",
+        dinner: "شام",
+        appetizer: "پیش‌غذا",
+        main: "غذای اصلی",
+        dessert: "دسر",
+        drinks: "نوشیدنی"
+      };
+
+      // INITIAL LOAD
+      document.addEventListener("DOMContentLoaded", () => {
+        loadSettingsInputs();
+        renderMenuCategories();
+        loadOrders();
+        loadMenu();
+
+        // Periodically refresh orders to capture customer submissions
+        setInterval(() => {
+          loadOrders();
+        }, 3000);
+      });
+
+      // TAB SWITCHER
+      function switchTab(tabId) {
+        currentTab = tabId;
+        document.getElementById("tab-orders").classList.toggle("hidden", tabId !== "orders");
+        document.getElementById("tab-menu").classList.toggle("hidden", tabId !== "menu");
+        document.getElementById("tab-settings").classList.toggle("hidden", tabId !== "settings");
+
+        const buttons = ["orders", "menu", "settings"];
+        buttons.forEach((btn) => {
+          const element = document.getElementById(`tab-btn-${btn}`);
+          if (btn === tabId) {
+            element.className = "flex items-center gap-2 text-brand-primary border-b-2 border-brand-primary h-full px-4 text-xs font-black transition-all";
+          } else {
+            element.className = "flex items-center gap-2 text-brand-textMuted h-full px-4 text-xs font-black transition-all";
+          }
+        });
+      }
+
+      // RESTAURANT SETTINGS MANAGER
+      function loadSettingsInputs() {
+        const settings = JSON.parse(localStorage.getItem("atlas_restaurant_settings")) || {
+          name: "رستوران لوکس آتلاس",
+          logo: "⚜️",
+          address: "تهران، بالاتر از میدان ونک، مجتمع تجاری اطلس، طبقه اول",
+          phone: "021-88884321",
+          social: "instagram.com/atlas",
+          hours: "۱۲ الی ۲۴"
+        };
+
+        document.getElementById("setting-rest-name").value = settings.name;
+        document.getElementById("setting-rest-logo").value = settings.logo;
+        document.getElementById("setting-rest-address").value = settings.address;
+        document.getElementById("setting-rest-phone").value = settings.phone;
+        document.getElementById("setting-rest-social").value = settings.social;
+        document.getElementById("setting-rest-hours").value = settings.hours;
+
+        // Apply visual settings to headers instantly
+        document.getElementById("header-title").textContent = settings.name;
+        document.getElementById("header-logo").textContent = settings.logo;
+      }
+
+      function saveSettings() {
+        const settings = {
+          name: document.getElementById("setting-rest-name").value.trim() || "رستوران لوکس آتلاس",
+          logo: document.getElementById("setting-rest-logo").value.trim() || "⚜️",
+          address: document.getElementById("setting-rest-address").value.trim() || "",
+          phone: document.getElementById("setting-rest-phone").value.trim() || "",
+          social: document.getElementById("setting-rest-social").value.trim() || "",
+          hours: document.getElementById("setting-rest-hours").value.trim() || ""
+        };
+
+        localStorage.setItem("atlas_restaurant_settings", JSON.stringify(settings));
+        loadSettingsInputs();
+        alert("تنظیمات رستوران با موفقیت ذخیره شد و به سرعت با تمام دستگاه‌های مشتریان همگام‌سازی خواهد شد.");
+      }
+
+      // LIVE ORDERS ENGINE
+      function filterOrders(status) {
+        activeOrderFilter = status;
+        const filters = ["all", "pending", "preparing", "ready", "delivered"];
+        filters.forEach(fl => {
+          const btn = document.getElementById(`order-filter-${fl}`);
+          if (fl === status) {
+            btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-primary text-[#0A0D14]";
+          } else {
+            btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-bg text-brand-textMuted hover:text-brand-textHigh";
+          }
+        });
+        loadOrders();
+      }
+
+      function loadOrders() {
+        const container = document.getElementById("orders-list-container");
+        const orders = JSON.parse(localStorage.getItem("atlas_live_orders")) || [];
+        const sorter = document.getElementById("order-sorter").value;
+
+        // Filter status
+        let filtered = orders;
+        if (activeOrderFilter !== "all") {
+          filtered = filtered.filter(o => o.status === activeOrderFilter);
+        }
+
+        // Sort option
+        if (sorter === "oldest") {
+          filtered.sort((a, b) => new Date(a.rawTime) - new Date(b.rawTime));
+        } else if (sorter === "highest-price") {
+          filtered.sort((a, b) => b.total - a.total);
+        } else {
+          filtered.sort((a, b) => new Date(b.rawTime) - new Date(a.rawTime));
+        }
+
+        // Update badge count in Tab header
+        const activeCount = orders.filter(o => o.status !== "delivered").length;
+        const badge = document.getElementById("orders-count-badge");
+        if (activeCount > 0) {
+          badge.classList.remove("hidden");
+          badge.textContent = activeCount;
+        } else {
+          badge.classList.add("hidden");
+        }
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-12 bg-brand-card border border-brand-border rounded-xl space-y-4">
+              <div class="text-4xl">📭</div>
+              <p class="text-xs text-brand-textMuted">هیچ سفارش فعالی در این بخش یافت نشد.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = "";
+        filtered.forEach(order => {
+          const card = document.createElement("div");
+          card.className = "bg-brand-card border border-brand-border p-5 rounded-2xl space-y-4 slide-up text-right shadow-sm relative";
+
+          let itemsHtml = "";
+          order.items.forEach(it => {
+            const extStr = it.extras && it.extras.length > 0 ? `<span class="text-[10px] text-brand-primary mr-1">(${it.extras.join("، ")})</span>` : "";
+            const noteStr = it.note ? `<p class="text-[10px] text-brand-textMuted italic mt-0.5">📝 یادداشت: ${it.note}</p>` : "";
+            itemsHtml += `
+              <li class="py-2 flex justify-between items-start text-xs border-b border-brand-border/20 last:border-0">
+                <div>
+                  <span class="font-extrabold text-brand-textHigh">${it.name}</span>
+                  <span class="text-brand-primary font-black ml-1">x${it.qty}</span>
+                  ${extStr}
+                  ${noteStr}
+                </div>
+                <span class="text-brand-textMuted font-bold">${(it.unitPrice * it.qty).toLocaleString()} تومان</span>
+              </li>
+            `;
+          });
+
+          // Build status badge
+          let statusBadge = "";
+          if (order.status === "pending") {
+            statusBadge = `<span class="bg-brand-danger/10 text-brand-danger border border-brand-danger/20 text-[10px] font-black px-2.5 py-1 rounded-md">🛎️ در انتظار تایید</span>`;
+          } else if (order.status === "preparing") {
+            statusBadge = `<span class="bg-brand-warning/10 text-brand-warning border border-brand-warning/20 text-[10px] font-black px-2.5 py-1 rounded-md">👨‍🍳 در حال آماده‌سازی</span>`;
+          } else if (order.status === "ready") {
+            statusBadge = `<span class="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 text-[10px] font-black px-2.5 py-1 rounded-md">📦 آماده تحویل</span>`;
+          } else if (order.status === "delivered") {
+            statusBadge = `<span class="bg-brand-success/10 text-brand-success border border-brand-success/20 text-[10px] font-black px-2.5 py-1 rounded-md">✓ تحویل داده شده</span>`;
+          }
+
+          card.innerHTML = `
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-brand-border/40 pb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-brand-primary font-black bg-brand-primary/10 px-2.5 py-1 rounded border border-brand-primary/20">#${order.id}</span>
+                <span class="text-xs text-brand-textMuted font-bold">میز ${order.table}</span>
+                <span class="text-xs text-brand-textMuted" dir="ltr">${order.time}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                ${statusBadge}
+              </div>
+            </div>
+
+            <ul class="space-y-1">
+              ${itemsHtml}
+            </ul>
+
+            <div class="border-t border-brand-border/40 pt-3 flex flex-col sm:flex-row justify-between items-center gap-3">
+              <div class="text-xs font-bold text-brand-textMuted">
+                جمع کل: <span class="font-black text-sm text-brand-primary">${order.total.toLocaleString()} تومان</span>
+              </div>
+              <div class="flex gap-2 w-full sm:w-auto">
+                <button onclick="openOrderEditModal('${order.id}')" class="flex-grow sm:flex-grow-0 bg-brand-border/50 hover:bg-brand-border text-brand-textHigh px-3 py-2 rounded-lg text-xs font-bold transition-all">📝 ویرایش اقلام</button>
+                <select onchange="updateOrderStatus('${order.id}', this.value)" class="flex-grow sm:flex-grow-0 bg-brand-bg text-brand-textHigh border border-brand-border text-xs py-2 px-3 rounded-lg outline-none cursor-pointer focus:border-brand-primary">
+                  <option value="pending" ${order.status === "pending" ? "selected" : ""}>تغییر وضعیت: در انتظار</option>
+                  <option value="preparing" ${order.status === "preparing" ? "selected" : ""}>درحال آماده‌سازی</option>
+                  <option value="ready" ${order.status === "ready" ? "selected" : ""}>آماده است</option>
+                  <option value="delivered" ${order.status === "delivered" ? "selected" : ""}>تحویل داده شد</option>
+                </select>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function updateOrderStatus(orderId, newStatus) {
+        const orders = JSON.parse(localStorage.getItem("atlas_live_orders")) || [];
+        const index = orders.findIndex(o => o.id === orderId);
+        if (index !== -1) {
+          orders[index].status = newStatus;
+          localStorage.setItem("atlas_live_orders", JSON.stringify(orders));
+          loadOrders();
+        }
+      }
+
+      // ORDER EDITING PANEL
+      function openOrderEditModal(orderId) {
+        editingOrderId = orderId;
+        const orders = JSON.parse(localStorage.getItem("atlas_live_orders")) || [];
+        const order = orders.find(o => o.id === orderId);
+        if (!order) return;
+
+        tempOrderItems = JSON.parse(JSON.stringify(order.items)); // Deep copy
+        renderOrderEditItems();
+        document.getElementById("order-edit-modal").classList.remove("hidden");
+      }
+
+      function closeOrderEditModal() {
+        document.getElementById("order-edit-modal").classList.add("hidden");
+        editingOrderId = null;
+      }
+
+      function renderOrderEditItems() {
+        const container = document.getElementById("order-edit-items-container");
+        container.innerHTML = "";
+
+        if (tempOrderItems.length === 0) {
+          container.innerHTML = `<p class="text-xs text-brand-textMuted py-4 text-center">سبد سفارش خالی است. برای حذف کامل سفارش وضعیت را تغییر دهید.</p>`;
+          return;
+        }
+
+        tempOrderItems.forEach((item, index) => {
+          const row = document.createElement("div");
+          row.className = "bg-[#0A0D14] border border-brand-border p-3 rounded-xl flex items-center justify-between gap-3 text-right";
+
+          row.innerHTML = `
+            <div class="flex-grow overflow-hidden">
+              <h4 class="text-xs font-extrabold text-brand-textHigh truncate">${item.name}</h4>
+              <p class="text-[10px] text-brand-primary font-bold mt-1">${(item.unitPrice * item.qty).toLocaleString()} تومان</p>
+            </div>
+
+            <div class="flex items-center gap-2 bg-brand-card border border-brand-border rounded-lg px-2 py-1 flex-shrink-0">
+              <button type="button" onclick="changeTempItemQty(${index}, -1)" class="w-6 h-6 rounded bg-[#0A0D14] text-brand-textMuted hover:text-brand-primary flex items-center justify-center font-bold text-xs">-</button>
+              <span class="text-xs font-black text-brand-textHigh">${item.qty}</span>
+              <button type="button" onclick="changeTempItemQty(${index}, 1)" class="w-6 h-6 rounded bg-[#0A0D14] text-brand-textMuted hover:text-brand-primary flex items-center justify-center font-bold text-xs">+</button>
+            </div>
+
+            <button type="button" onclick="deleteTempItem(${index})" class="text-brand-danger hover:text-red-500 font-bold text-xs px-2 py-1">حذف</button>
+          `;
+          container.appendChild(row);
+        });
+
+        // Compute temp total
+        const total = tempOrderItems.reduce((acc, it) => acc + (it.unitPrice * it.qty), 0);
+        document.getElementById("order-edit-total-val").textContent = `${total.toLocaleString()} تومان`;
+      }
+
+      function changeTempItemQty(index, amount) {
+        tempOrderItems[index].qty = Math.max(1, tempOrderItems[index].qty + amount);
+        renderOrderEditItems();
+      }
+
+      function deleteTempItem(index) {
+        tempOrderItems.splice(index, 1);
+        renderOrderEditItems();
+      }
+
+      function saveEditedOrder() {
+        const orders = JSON.parse(localStorage.getItem("atlas_live_orders")) || [];
+        const index = orders.findIndex(o => o.id === editingOrderId);
+        if (index !== -1) {
+          if (tempOrderItems.length === 0) {
+            // Delete order if empty
+            orders.splice(index, 1);
+          } else {
+            orders[index].items = tempOrderItems;
+            orders[index].total = tempOrderItems.reduce((acc, it) => acc + (it.unitPrice * it.qty), 0);
+          }
+          localStorage.setItem("atlas_live_orders", JSON.stringify(orders));
+          closeOrderEditModal();
+          loadOrders();
+        }
+      }
+
+
+      // TAB 2: MENU & CRUD OPERATIONS
+      function renderMenuCategories() {
+        const container = document.getElementById("menu-categories-tabs");
+        container.innerHTML = "";
+
+        Object.keys(categoriesList).forEach((cat) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.onclick = () => {
+            activeMenuCategory = cat;
+            renderMenuCategories();
+            loadMenu();
+          };
+          const isActive = activeMenuCategory === cat;
+          btn.className = `px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+            isActive
+              ? "bg-brand-primary text-[#0A0D14] font-black shadow-md"
+              : "bg-brand-card text-brand-textMuted border border-brand-border hover:bg-brand-cardHover hover:text-brand-textHigh"
+          }`;
+          btn.textContent = categoriesList[cat];
+          container.appendChild(btn);
+        });
+      }
+
+      function loadMenu() {
+        const container = document.getElementById("menu-grid-container");
+        const query = document.getElementById("menu-search-input").value.toLowerCase().trim();
+        const menuItems = JSON.parse(localStorage.getItem("atlas_menu_items")) || [];
+
+        let filtered = menuItems;
+        if (activeMenuCategory !== "all") {
+          filtered = filtered.filter(f => f.category === activeMenuCategory);
+        }
+        if (query) {
+          filtered = filtered.filter(f => f.nameFa.toLowerCase().includes(query) || f.nameEn.toLowerCase().includes(query));
+        }
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="col-span-full text-center py-12 bg-brand-card border border-brand-border rounded-xl">
+              <p class="text-xs text-brand-textMuted">هیچ آیتمی در منو یافت نشد.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = "";
+        filtered.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "bg-brand-card border border-brand-border p-4 rounded-xl flex gap-4 hover:border-brand-primary/40 transition-all duration-300 relative text-right shadow-sm";
+
+          const chefBadge = item.isChef ? `<span class="bg-brand-primary text-[#0A0D14] text-[9px] font-black px-1.5 py-0.5 rounded mr-1">👨‍🍳 سرآشپز</span>` : "";
+          const availBadge = item.availability ? `<span class="bg-brand-success/10 text-brand-success text-[9px] font-black px-1.5 py-0.5 rounded border border-brand-success/20">موجود</span>` : `<span class="bg-brand-danger/10 text-brand-danger text-[9px] font-black px-1.5 py-0.5 rounded border border-brand-danger/20">ناموجود</span>`;
+
+          card.innerHTML = `
+            <img src="${item.image}" alt="${item.nameFa}" class="w-20 h-20 object-cover rounded-lg flex-shrink-0 bg-brand-bg" />
+            <div class="flex-grow flex flex-col justify-between overflow-hidden">
+              <div>
+                <h4 class="text-sm font-extrabold text-brand-textHigh truncate">${item.nameFa}</h4>
+                <p class="text-xs text-brand-textMuted truncate mt-0.5" dir="ltr">${item.nameEn}</p>
+                <div class="flex gap-1.5 mt-1.5">
+                  ${availBadge}
+                  ${chefBadge}
+                </div>
+              </div>
+              <div class="flex justify-between items-center mt-2 border-t border-brand-border/30 pt-2">
+                <span class="text-xs font-black text-brand-primary">${item.price.toLocaleString()} تومان</span>
+                <div class="flex gap-2">
+                  <button onclick="editFoodItem('${item.id}')" class="bg-brand-border/60 hover:bg-brand-border text-brand-textHigh px-2.5 py-1 rounded text-[11px] font-bold">ویرایش</button>
+                  <button onclick="deleteFoodItem('${item.id}')" class="bg-brand-danger/10 hover:bg-brand-danger hover:text-white text-brand-danger px-2.5 py-1 rounded text-[11px] font-bold">حذف</button>
+                </div>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      // FOOD ITEM ADD/EDIT CONTROLLERS
+      function openMenuModal() {
+        document.getElementById("food-modal-title").textContent = "افزودن غذای جدید به منو";
+        document.getElementById("food-form").reset();
+        document.getElementById("food-form-id").value = "";
+        document.getElementById("food-modal").classList.remove("hidden");
+      }
+
+      function closeMenuModal() {
+        document.getElementById("food-modal").classList.add("hidden");
+      }
+
+      function editFoodItem(id) {
+        const menuItems = JSON.parse(localStorage.getItem("atlas_menu_items")) || [];
+        const item = menuItems.find(f => f.id === id);
+        if (!item) return;
+
+        document.getElementById("food-modal-title").textContent = "ویرایش مشخصات غذا";
+        document.getElementById("food-form-id").value = item.id;
+        document.getElementById("food-name-fa").value = item.nameFa;
+        document.getElementById("food-name-en").value = item.nameEn;
+        document.getElementById("food-category").value = item.category;
+        document.getElementById("food-price").value = item.price;
+        document.getElementById("food-desc-fa").value = item.descFa;
+        document.getElementById("food-image").value = item.image;
+        document.getElementById("food-calories").value = item.calories || "";
+        document.getElementById("food-prep").value = item.prepTime || "";
+        document.getElementById("food-discount").value = item.discount || "0";
+        document.getElementById("food-is-chef").checked = !!item.isChef;
+        document.getElementById("food-availability").checked = !!item.availability;
+
+        document.getElementById("food-modal").classList.remove("hidden");
+      }
+
+      function saveFoodItem(event) {
+        event.preventDefault();
+        const menuItems = JSON.parse(localStorage.getItem("atlas_menu_items")) || [];
+        const formId = document.getElementById("food-form-id").value;
+
+        const newItem = {
+          id: formId || `food-${Date.now()}`,
+          nameFa: document.getElementById("food-name-fa").value.trim(),
+          nameEn: document.getElementById("food-name-en").value.trim(),
+          nameAr: document.getElementById("food-name-fa").value.trim(), // simple duplication for other lang support
+          nameTr: document.getElementById("food-name-en").value.trim(),
+          descFa: document.getElementById("food-desc-fa").value.trim(),
+          descEn: document.getElementById("food-desc-fa").value.trim(),
+          descAr: document.getElementById("food-desc-fa").value.trim(),
+          descTr: document.getElementById("food-desc-fa").value.trim(),
+          price: parseInt(document.getElementById("food-price").value) || 0,
+          category: document.getElementById("food-category").value,
+          image: document.getElementById("food-image").value.trim(),
+          calories: parseInt(document.getElementById("food-calories").value) || 300,
+          prepTime: parseInt(document.getElementById("food-prep").value) || 15,
+          discount: parseInt(document.getElementById("food-discount").value) || 0,
+          isChef: document.getElementById("food-is-chef").checked,
+          availability: document.getElementById("food-availability").checked,
+          rating: 4.8,
+          ingredientsFa: "مواد اولیه اعلا، سس مخصوص دست ساز",
+          ingredientsEn: "Premium ingredients, signature sauce",
+          ingredientsAr: "المكونات الممتازة ، صلصة التوقيع",
+          ingredientsTr: "Birinci sınıf malzemeler, imza sosu",
+          allergensFa: "لاکتوز",
+          allergensEn: "Lactose",
+          allergensAr: "لاكتوز",
+          allergensTr: "Laktoz"
+        };
+
+        if (formId) {
+          const idx = menuItems.findIndex(f => f.id === formId);
+          if (idx !== -1) menuItems[idx] = newItem;
+        } else {
+          menuItems.push(newItem);
+        }
+
+        localStorage.setItem("atlas_menu_items", JSON.stringify(menuItems));
+        closeMenuModal();
+        loadMenu();
+      }
+
+      function deleteFoodItem(id) {
+        if (confirm("آیا از حذف این غذا از منوی آنلاین مطمئن هستید؟")) {
+          const menuItems = JSON.parse(localStorage.getItem("atlas_menu_items")) || [];
+          const updated = menuItems.filter(f => f.id !== id);
+          localStorage.setItem("atlas_menu_items", JSON.stringify(updated));
+          loadMenu();
+        }
+      }
+    </script>
+  </body>
+</html>
