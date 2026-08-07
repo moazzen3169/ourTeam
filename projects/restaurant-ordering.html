@@ -14,19 +14,19 @@
           extend: {
             colors: {
               brand: {
-                bg: "#161B22", // Ultra-dark premium slate
-                card: "#21262D", // Dark card background
-                cardHover: "#30363D", // Dark card hover state
-                primary: "#e0701a", // Atlassian Orange / culinary accent
-                primaryHover: "#E55C3C",
-                textHigh: "#F0F6FC", // Near white high contrast text
-                textMuted: "#8B949E", // Soft grey text
-                border: "#30363D", // Clean dark borders
-                borderFocus: "#FF7452",
-                success: "#57F287", // Positive green
-                successSubtle: "#1F2C20",
-                warning: "#FEE75C",
-                danger: "#ED4245",
+                bg: "#0A0D14", // Ultra-dark rich luxury background
+                card: "#121620", // Deep dark card background
+                cardHover: "#1A202E", // Elegant premium hover state
+                primary: "#D4AF37", // Exquisite Metallic Gold accent
+                primaryHover: "#F3CD5F", // Bright golden hover highlight
+                textHigh: "#F5F5F7", // Pure clean high contrast white-grey
+                textMuted: "#9CA3AF", // Soft premium readable slate-grey
+                border: "#242C3D", // Refined dark border
+                borderFocus: "#D4AF37", // Elegant gold focus
+                success: "#10B981", // Deep premium success green
+                successSubtle: "#102A24",
+                warning: "#F59E0B",
+                danger: "#EF4444",
               },
             },
             borderRadius: {
@@ -46,24 +46,26 @@
     </script>
     <style>
       body {
-        font-family: peyda;
-        background-color: #280202;
-        color: #f0f6fc;
+        font-family: 'Peyda', sans-serif;
+        background-color: #0A0D14;
+        color: #F5F5F7;
         user-select: none;
         -webkit-tap-highlight-color: transparent;
       }
 
       #detail-name {
-        font-size: 1.3rem;
+        font-size: 1.45rem;
+        line-height: 2rem;
       }
       #detail-desc {
-        font-size: 0.9rem;
+        font-size: 1rem;
+        line-height: 1.6rem;
       }
       #sort-selector{
-        height: 50px;
+        height: 52px;
       }
       #food-search{
-        height: 50px;
+        height: 52px;
       }
       .time-raite {
         position: absolute;
@@ -83,14 +85,14 @@
         height: 4px;
       }
       ::-webkit-scrollbar-track {
-        background: #161b22;
+        background: #0A0D14;
       }
       ::-webkit-scrollbar-thumb {
-        background: #30363d;
+        background: #242C3D;
         border-radius: 2px;
       }
       ::-webkit-scrollbar-thumb:hover {
-        background: #ff7452;
+        background: #D4AF37;
       }
       /* Sticky Categories Scrolling without showing scrollbar */
       .no-scrollbar::-webkit-scrollbar {
@@ -108,16 +110,12 @@
       .skeleton {
         background: linear-gradient(
           90deg,
-          #21262d 25%,
-          #30363d 50%,
-          #21262d 75%
+          #121620 25%,
+          #242C3D 50%,
+          #121620 75%
         );
         background-size: 200% 100%;
         animation: loading 1.5s infinite;
-      }
-      #view-orders {
-        z-index: 40;
-        max-height: 80dvh;
       }
       @keyframes loading {
         0% {
@@ -155,211 +153,214 @@
     </style>
   </head>
 
-  <body class="antialiased bg-[#0D1117] selection:bg-brand-primary selection:text-white">
+  <body class="antialiased bg-[#020408] selection:bg-brand-primary selection:text-white">
     <!-- ROOT CONTAINER (Centered mobile shell on desktop) -->
-    <div class="min-h-screen bg-[#0D1117] flex justify-center items-start">
+    <div class="min-h-screen bg-[#020408] flex justify-center items-start">
       <div
-        class="w-full max-w-[560px] min-h-screen bg-[#161B22] border-x border-brand-border/40 flex flex-col justify-between relative shadow-premium pb-24"
+        class="w-full max-w-[560px] min-h-screen bg-[#0A0D14] border-x border-brand-border/40 flex flex-col justify-between relative shadow-premium pb-24"
       >
-        <!-- Pull to Refresh Indicator -->
-        <div
-          id="pull-indicator"
-          class="h-0 overflow-hidden flex items-center justify-center bg-[#0D1117] text-brand-primary text-xs font-bold gap-2"
-        >
-          <svg
-            class="w-4 h-4 animate-spin"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+        <!-- VIEW MENU SCREEN (Enclosing header and main catalog) -->
+        <div id="view-menu" class="w-full flex flex-col flex-grow">
+          <!-- Pull to Refresh Indicator -->
+          <div
+            id="pull-indicator"
+            class="h-0 overflow-hidden flex items-center justify-center bg-[#0D1117] text-brand-primary text-xs font-bold gap-2"
           >
-            <circle
-              class="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
+            <svg
+              class="w-4 h-4 animate-spin"
+              fill="none"
               stroke="currentColor"
-              stroke-width="4"
-            ></circle>
-            <path
-              class="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-            ></path>
-          </svg>
-          <span id="pull-text">در حال به‌روزرسانی...</span>
-        </div>
-
-        <!-- Header Section (Sticky) -->
-        <header
-          class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur-md border-b border-brand-border/60 p-4 space-y-3"
-        >
-          <div class="flex items-center justify-between">
-            <!-- Logo & Restaurant Name -->
-            <div class="flex items-center gap-3">
-              <div
-                class="w-9 h-9 bg-brand-primary text-white font-bold rounded-lg flex items-center justify-center text-lg shadow-md"
-              >
-                🍔
-              </div>
-              <div class="text-right">
-                <h1
-                  class="font-extrabold text-sm text-brand-textHigh tracking-tight"
-                  id="rest-name"
-                >
-                  رستوران لوکس آتلاس
-                </h1>
-                <p
-                  class="text-[10px] text-brand-primary font-bold flex items-center gap-1"
-                >
-                  <span
-                    class="inline-block w-1.5 h-1.5 rounded-full bg-brand-primary animate-ping"
-                  ></span>
-                  <span id="header-table-no">میز شماره ۱۲</span>
-                </p>
-              </div>
-            </div>
-
-            <!-- Language Selector (ADS Style) -->
-            <div class="relative">
-              <select
-                id="lang-switcher"
-                class="bg-brand-card text-brand-textHigh border border-brand-border text-[11px] font-bold py-1.5 px-3 rounded-md outline-none cursor-pointer focus:border-brand-primary transition-all"
-              >
-                <option value="fa">فارسی</option>
-                <option value="en">English</option>
-                <option value="ar">العربية</option>
-                <option value="tr">Türkçe</option>
-              </select>
-            </div>
+              viewBox="0 0 24 24"
+            >
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+              ></circle>
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+              ></path>
+            </svg>
+            <span id="pull-text">در حال به‌روزرسانی...</span>
           </div>
 
-          <!-- Search Bar & Sorting Button Row -->
-          <div class="grid grid-cols-12 gap-2">
-            <div class="col-span-8 relative">
-              <input
-                type="text"
-                id="food-search"
-                placeholder="جستجوی غذا، نوشیدنی..."
-                class="w-full bg-brand-card border border-brand-border rounded-md py-2 px-9 text-xs outline-none focus:border-brand-primary text-brand-textHigh placeholder:text-brand-textMuted transition-all text-right"
-              />
-              <!-- Search Icon -->
-              <div
-                class="absolute inset-y-0 right-3 flex items-center pointer-events-none text-brand-textMuted"
-              >
-                🔍
-              </div>
-            </div>
-            <!-- Sorting Dropdown -->
-            <div class="col-span-4">
-              <select
-                id="sort-selector"
-                class="w-full bg-brand-card text-brand-textHigh border border-brand-border text-[11px] font-semibold py-2.5 px-2 rounded-md outline-none cursor-pointer focus:border-brand-primary transition-all"
-              >
-                <option value="popular">🔥 محبوب‌ترین</option>
-                <option value="low-price">💰 ارزان‌ترین</option>
-                <option value="high-price">💎 گران‌ترین</option>
-                <option value="newest">⭐ جدیدترین</option>
-              </select>
-            </div>
-          </div>
-        </header>
-
-        <!-- Main Content Area -->
-        <main class="p-4 space-y-6" id="main-scroll-container">
-          <!-- 1. Horizontal Promos Section -->
-          <section class="space-y-3">
-            <h2
-              class="text-xs font-black text-brand-primary uppercase tracking-wider flex items-center gap-1.5"
-              id="promo-heading"
-            >
-              <span>👨‍🍳</span> پیشنهاد سرآشپز و تخفیف‌ها
-            </h2>
-
-            <!-- Horizontal Scroll Container -->
-            <div
-              class="flex gap-4 overflow-x-auto pb-2 no-scrollbar scroll-smooth"
-              id="horizontal-promos"
-            >
-              <!-- Promos will render dynamically here -->
-            </div>
-          </section>
-
-          <!-- 2. Sticky Categories Navigation (Horizontal Scrollable Tabs) -->
-          <section
-            class="backdrop-blur-md sticky top-[130px] z-30 bg-brand-bg/95 py-2 border-b border-brand-border/40 no-scrollbar overflow-x-auto -mx-4 px-4"
+          <!-- Header Section (Sticky) -->
+          <header
+            class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur-md border-b border-brand-border/60 p-4 space-y-3"
           >
-            <div class="flex gap-2 whitespace-nowrap" id="categories-tabs">
-              <!-- Renders dynamically -->
-            </div>
-          </section>
-
-          <!-- 3. Foods Listing with Skeleton Loader representation -->
-          <section class="space-y-4">
             <div class="flex items-center justify-between">
-              <h3
-                class="text-sm font-bold text-brand-textHigh"
-                id="menu-title-heading"
-              >
-                منوی غذا و نوشیدنی
-              </h3>
-              <span
-                class="text-[10px] text-brand-textMuted font-bold"
-                id="item-count-badge"
-                >۱۲ مورد موجود</span
-              >
-            </div>
-
-            <!-- Skeleton Loader Grid (shown on pull-to-refresh or load) -->
-            <div id="skeleton-loader" class="hidden space-y-3">
-              <div
-                class="bg-brand-card border border-brand-border p-3 rounded-md flex gap-3"
-              >
-                <div class="w-24 h-24 skeleton rounded-md"></div>
-                <div class="flex-grow space-y-2">
-                  <div class="h-4 w-2/3 skeleton rounded"></div>
-                  <div class="h-3 w-5/6 skeleton rounded"></div>
-                  <div class="h-4 w-1/3 skeleton rounded mt-4"></div>
+              <!-- Logo & Restaurant Name -->
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 bg-brand-primary/10 border border-brand-primary/40 text-brand-primary font-bold rounded-lg flex items-center justify-center text-xl shadow-md"
+                >
+                  ⚜️
+                </div>
+                <div class="text-right">
+                  <h1
+                    class="font-black text-base text-brand-textHigh tracking-wide"
+                    id="rest-name"
+                  >
+                    رستوران لوکس آتلاس
+                  </h1>
+                  <p
+                    class="text-xs text-brand-primary font-bold flex items-center gap-1.5 mt-0.5"
+                  >
+                    <span
+                      class="inline-block w-2 h-2 rounded-full bg-brand-primary animate-ping"
+                    ></span
+                    ><span id="header-table-no">میز شماره ۱۲</span>
+                  </p>
                 </div>
               </div>
-              <div
-                class="bg-brand-card border border-brand-border p-3 rounded-md flex gap-3"
-              >
-                <div class="w-24 h-24 skeleton rounded-md"></div>
-                <div class="flex-grow space-y-2">
-                  <div class="h-4 w-2/3 skeleton rounded"></div>
-                  <div class="h-3 w-5/6 skeleton rounded"></div>
-                  <div class="h-4 w-1/3 skeleton rounded mt-4"></div>
-                </div>
+
+              <!-- Language Selector (ADS Style) -->
+              <div class="relative">
+                <select
+                  id="lang-switcher"
+                  class="bg-brand-card text-brand-textHigh border border-brand-border text-xs font-bold py-2 px-3.5 rounded-lg outline-none cursor-pointer focus:border-brand-primary transition-all shadow-sm"
+                >
+                  <option value="fa">فارسی</option>
+                  <option value="en">English</option>
+                  <option value="ar">العربية</option>
+                  <option value="tr">Türkçe</option>
+                </select>
               </div>
             </div>
 
-            <!-- Actual Foods List Grid -->
-            <div class="space-y-3" id="foods-grid">
-              <!-- Food Cards loaded dynamically -->
+            <!-- Search Bar & Sorting Button Row -->
+            <div class="grid grid-cols-12 gap-3">
+              <div class="col-span-8 relative">
+                <input
+                  type="text"
+                  id="food-search"
+                  placeholder="جستجوی غذا، نوشیدنی..."
+                  class="w-full bg-brand-card border border-brand-border rounded-lg py-3.5 px-10 text-sm outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary text-brand-textHigh placeholder:text-brand-textMuted transition-all text-right"
+                />
+                <!-- Search Icon -->
+                <div
+                  class="absolute inset-y-0 right-3.5 flex items-center pointer-events-none text-brand-textMuted text-base"
+                >
+                  🔍
+                </div>
+              </div>
+              <!-- Sorting Dropdown -->
+              <div class="col-span-4">
+                <select
+                  id="sort-selector"
+                  class="w-full bg-brand-card text-brand-textHigh border border-brand-border text-xs font-bold py-3.5 px-3 rounded-lg outline-none cursor-pointer focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all shadow-sm"
+                >
+                  <option value="popular">🔥 محبوب‌ترین</option>
+                  <option value="low-price">💰 ارزان‌ترین</option>
+                  <option value="high-price">💎 گران‌ترین</option>
+                  <option value="newest">⭐ جدیدترین</option>
+                </select>
+              </div>
             </div>
-          </section>
-        </main>
+          </header>
+
+          <!-- Main Content Area -->
+          <main class="p-4 space-y-8" id="main-scroll-container">
+            <!-- 1. Horizontal Promos Section -->
+            <section class="space-y-4">
+              <h2
+                class="text-sm font-black text-brand-primary uppercase tracking-wider flex items-center gap-2"
+                id="promo-heading"
+              >
+                <span>👨‍🍳</span> پیشنهاد سرآشپز و تخفیف‌ها
+              </h2>
+
+              <!-- Horizontal Scroll Container -->
+              <div
+                class="flex gap-4 overflow-x-auto pb-3 no-scrollbar scroll-smooth"
+                id="horizontal-promos"
+              >
+                <!-- Promos will render dynamically here -->
+              </div>
+            </section>
+
+            <!-- 2. Sticky Categories Navigation (Horizontal Scrollable Tabs) -->
+            <section
+              class="backdrop-blur-md sticky top-[138px] z-30 bg-brand-bg/95 py-3 border-b border-brand-border/40 no-scrollbar overflow-x-auto -mx-4 px-4"
+            >
+              <div class="flex gap-2.5 whitespace-nowrap" id="categories-tabs">
+                <!-- Renders dynamically -->
+              </div>
+            </section>
+
+            <!-- 3. Foods Listing with Skeleton Loader representation -->
+            <section class="space-y-5">
+              <div class="flex items-center justify-between">
+                <h3
+                  class="text-base font-bold text-brand-textHigh"
+                  id="menu-title-heading"
+                >
+                  منوی غذا و نوشیدنی
+                </h3>
+                <span
+                  class="text-xs text-brand-textMuted font-bold bg-brand-card px-2.5 py-1.5 rounded-md border border-brand-border"
+                  id="item-count-badge"
+                  >۱۲ مورد موجود</span
+                >
+              </div>
+
+              <!-- Skeleton Loader Grid (shown on pull-to-refresh or load) -->
+              <div id="skeleton-loader" class="hidden space-y-3">
+                <div
+                  class="bg-brand-card border border-brand-border p-3 rounded-md flex gap-3"
+                >
+                  <div class="w-24 h-24 skeleton rounded-md"></div>
+                  <div class="flex-grow space-y-2">
+                    <div class="h-4 w-2/3 skeleton rounded"></div>
+                    <div class="h-3 w-5/6 skeleton rounded"></div>
+                    <div class="h-4 w-1/3 skeleton rounded mt-4"></div>
+                  </div>
+                </div>
+                <div
+                  class="bg-brand-card border border-brand-border p-3 rounded-md flex gap-3"
+                >
+                  <div class="w-24 h-24 skeleton rounded-md"></div>
+                  <div class="flex-grow space-y-2">
+                    <div class="h-4 w-2/3 skeleton rounded"></div>
+                    <div class="h-3 w-5/6 skeleton rounded"></div>
+                    <div class="h-4 w-1/3 skeleton rounded mt-4"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Actual Foods List Grid -->
+              <div class="space-y-3" id="foods-grid">
+                <!-- Food Cards loaded dynamically -->
+              </div>
+            </section>
+          </main>
+        </div>
 
         <!-- Bottom Navigation Bar (Fixed in mobile container) -->
 
         <!-- Floating Cart Button (Always visible) -->
         <div
-          class="sticky w-full m-auto bottom-[64px] p-1  absolute bottom-20 left-4 right-4 z-40"
+          class="sticky w-full m-auto bottom-[64px] p-2 absolute bottom-20 left-4 right-4 z-40"
           id="floating-cart-wrapper"
         >
           <button
             onclick="openCartModal()"
-            class=" w-full bg-brand-primary hover:bg-brand-primaryHover text-white px-5 py-4 rounded-lg flex items-center justify-between shadow-premium transition-all active:scale-95 duration-200"
+            class="w-full bg-brand-primary hover:bg-brand-primaryHover text-[#0A0D14] px-6 py-4 rounded-xl flex items-center justify-between shadow-premium transition-all active:scale-95 duration-200"
           >
             <div class="flex items-center gap-3">
               <div
-                class="w-7 h-7 bg-white/20 rounded-md flex items-center justify-center text-md font-bold"
+                class="w-8 h-8 bg-[#0A0D14]/20 rounded-lg flex items-center justify-center text-lg font-black"
               >
                 🛒
               </div>
               <div class="text-right">
                 <span
-                  class="block text-[10px] uppercase font-bold tracking-wider"
+                  class="block text-[10px] uppercase font-black tracking-wider text-[#0A0D14]/80"
                   id="cart-float-sub"
                   >سبد سفارش شما</span
                 >
@@ -375,11 +376,11 @@
           </button>
         </div>
 
-        <!-- Interactive Tab View Covers -->
-        <!-- 1. Orders View Cover (Modal-like full viewport or section) -->
+        <!-- Interactive Tab Views (No absolute layout overlay scroll bugs) -->
+        <!-- 1. Orders View Cover -->
         <div
           id="view-orders"
-          class="hidden absolute inset-0 bg-[#161B22] z-30 p-4 overflow-y-auto pb-24"
+          class="hidden w-full flex-grow p-4 space-y-6 slide-up"
         >
           <div class="space-y-4">
             <div
@@ -392,28 +393,42 @@
                 لیست سفارشات زنده شما
               </h2>
               <button
-                onclick="switchTab('home')"
+                onclick="switchTab('menu')"
                 class="text-xs text-brand-primary font-bold"
               >
                 بازگشت ←
               </button>
             </div>
 
-            <div id="orders-empty-state" class="text-center py-12 space-y-3">
-              <span class="text-5xl">📄</span>
-              <h3
-                class="text-sm font-bold text-brand-textHigh"
-                id="orders-empty-title"
-              >
-                سفارشی ثبت نشده است
-              </h3>
-              <p
-                class="text-xs text-brand-textMuted max-w-xs mx-auto"
-                id="orders-empty-desc"
-              >
-                شما هنوز غذایی سفارش نداده‌اید. به صفحه منو رفته و سفارش خود را
-                تکمیل کنید.
-              </p>
+            <div id="orders-empty-state" class="text-center py-16 px-6 bg-brand-card border border-brand-border rounded-2xl space-y-5 shadow-sm">
+              <div class="w-20 h-20 bg-brand-primary/10 border border-brand-primary/30 rounded-full flex items-center justify-center text-4xl mx-auto text-brand-primary shadow-inner">
+                📜
+              </div>
+              <div class="space-y-2">
+                <h3
+                  class="text-base font-black text-brand-textHigh"
+                  id="orders-empty-title"
+                >
+                  سفارشی ثبت نشده است
+                </h3>
+                <p
+                  class="text-xs text-brand-textMuted max-w-xs mx-auto leading-relaxed"
+                  id="orders-empty-desc"
+                >
+                  شما هنوز غذایی سفارش نداده‌اید. به صفحه منو رفته و سفارش خود را
+                  تکمیل کنید.
+                </p>
+              </div>
+              <div>
+                <button
+                  type="button"
+                  onclick="switchTab('menu')"
+                  id="empty-cta-btn"
+                  class="bg-brand-primary hover:bg-brand-primaryHover text-[#0A0D14] text-xs font-black px-6 py-3 rounded-lg shadow-md transition-all active:scale-95 duration-200"
+                >
+                  مشاهده منوی مجلل آتلاس
+                </button>
+              </div>
             </div>
 
             <!-- Live orders queue -->
@@ -426,7 +441,7 @@
         <!-- 2. Profile View Cover -->
         <div
           id="view-profile"
-          class="hidden absolute inset-0 bg-[#161B22] z-30 p-4 overflow-y-auto pb-24"
+          class="hidden w-full flex-grow p-4 space-y-6 slide-up"
         >
           <div class="space-y-6">
             <div
@@ -439,63 +454,117 @@
                 پروفایل کاربری
               </h2>
               <button
-                onclick="switchTab('home')"
+                onclick="switchTab('menu')"
                 class="text-xs text-brand-primary font-bold"
               >
                 بازگشت ←
               </button>
             </div>
 
+            <!-- Premium Loyalty Club Membership Card / Header -->
             <div
-              class="bg-brand-card border border-brand-border p-4 rounded-md text-center space-y-3"
+              id="profile-vip-card"
+              class="bg-gradient-to-br from-brand-card to-[#1B2233] border border-brand-border p-5 rounded-2xl text-center space-y-4 shadow-premium relative overflow-hidden"
             >
+              <!-- Decorative Luxury Background Watermark -->
+              <div class="absolute -right-12 -top-12 text-[10rem] opacity-[0.03] select-none pointer-events-none">⚜️</div>
+
               <div
-                class="w-16 h-16 bg-brand-primary/20 rounded-full flex items-center justify-center text-3xl mx-auto text-brand-primary"
+                class="w-20 h-20 bg-brand-primary/10 border border-brand-primary/30 rounded-full flex items-center justify-center text-4xl mx-auto text-brand-primary shadow-inner"
               >
                 👤
               </div>
-              <h3
-                class="text-sm font-bold text-brand-textHigh"
-                id="profile-user-title"
-              >
-                مهمان میز شماره ۱۲
-              </h3>
-              <span
-                class="badge bg-brand-primary/15 text-brand-primary text-[10px] font-bold px-2.5 py-1 rounded-sm"
-                >کاربر موقت QR</span
-              >
+              <div>
+                <h3
+                  class="text-base font-black text-brand-textHigh tracking-wide"
+                  id="profile-user-title"
+                >
+                  مهمان میز شماره ۱۲
+                </h3>
+                <p id="profile-welcome-desc" class="text-xs text-brand-textMuted mt-1">عضو باشگاه مشتریان وفادار اطلس</p>
+              </div>
+              <div>
+                <span
+                  id="loyalty-badge"
+                  class="inline-block bg-brand-primary/10 text-brand-primary border border-brand-primary/30 text-xs font-black px-4 py-2 rounded-lg"
+                >
+                  کاربر موقت QR
+                </span>
+              </div>
             </div>
 
+            <!-- Loyal Customer Subscription / Details Form -->
+            <div class="bg-brand-card border border-brand-border p-5 rounded-2xl space-y-4 shadow-sm text-right">
+              <h3 id="form-title" class="text-sm font-black text-brand-primary flex items-center gap-2">
+                <span>✨</span> ثبت‌نام در باشگاه مشتریان وفادار
+              </h3>
+              <p id="form-desc" class="text-xs text-brand-textMuted leading-relaxed">
+                با وارد کردن اطلاعات خود، عضو خانواده مشتریان ثابت رستوران لوکس آتلاس شوید و از تخفیف‌های طلایی و پیشنهادات ویژه ما بهره‌مند گردید.
+              </p>
+
+              <div class="space-y-3">
+                <div class="space-y-1.5">
+                  <label id="lbl-cust-name" class="text-xs font-bold text-brand-textHigh block">نام و نام خانوادگی</label>
+                  <input
+                    type="text"
+                    id="cust-name-input"
+                    placeholder="مثال: امیرحسین کریمی"
+                    class="w-full bg-[#0A0D14] border border-brand-border rounded-lg py-3 px-4 text-sm outline-none focus:border-brand-primary text-brand-textHigh placeholder:text-brand-textMuted transition-all text-right"
+                  />
+                </div>
+                <div class="space-y-1.5">
+                  <label id="lbl-cust-phone" class="text-xs font-bold text-brand-textHigh block">شماره تلفن همراه</label>
+                  <input
+                    type="tel"
+                    id="cust-phone-input"
+                    placeholder="مثال: 09123456789"
+                    class="w-full bg-[#0A0D14] border border-brand-border rounded-lg py-3 px-4 text-sm outline-none focus:border-brand-primary text-brand-textHigh placeholder:text-brand-textMuted transition-all text-left"
+                    dir="ltr"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onclick="saveLoyaltyProfile()"
+                  id="btn-save-profile"
+                  class="w-full bg-brand-primary hover:bg-brand-primaryHover text-[#0A0D14] text-xs font-black py-3 rounded-lg shadow-md transition-all active:scale-95 duration-200 mt-2"
+                >
+                  عضویت در باشگاه طلایی آتلاس
+                </button>
+              </div>
+            </div>
+
+            <!-- Standard metadata table -->
             <div
-              class="bg-brand-card border border-brand-border rounded-md divide-y divide-brand-border"
+              class="bg-brand-card border border-brand-border rounded-2xl divide-y divide-brand-border overflow-hidden shadow-sm"
             >
-              <div class="p-3 flex items-center justify-between text-xs">
-                <span class="text-brand-textMuted" id="profile-lbl-lang"
+              <div class="p-4 flex items-center justify-between text-xs">
+                <span class="text-brand-textMuted font-bold" id="profile-lbl-lang"
                   >زبان ترجیحی</span
                 >
                 <span
-                  class="font-bold text-brand-textHigh"
+                  class="font-black text-brand-textHigh"
                   id="profile-val-lang"
                   >فارسی (RTL)</span
                 >
               </div>
-              <div class="p-3 flex items-center justify-between text-xs">
-                <span class="text-brand-textMuted" id="profile-lbl-table"
+              <div class="p-4 flex items-center justify-between text-xs">
+                <span class="text-brand-textMuted font-bold" id="profile-lbl-table"
                   >شماره میز فعلی</span
                 >
                 <span
-                  class="font-bold text-brand-primary"
+                  class="font-black text-brand-primary bg-brand-primary/10 px-2 py-1 rounded border border-brand-primary/20"
                   id="profile-val-table"
                   >میز ۱۲ (ثبت هوشمند)</span
                 >
               </div>
-              <div class="p-3 flex items-center justify-between text-xs">
-                <span class="text-brand-textMuted" id="profile-lbl-kds"
+              <div class="p-4 flex items-center justify-between text-xs">
+                <span class="text-brand-textMuted font-bold" id="profile-lbl-kds"
                   >اتصال به سیستم آشپزخانه (KDS)</span
                 >
-                <span class="text-brand-success font-bold" id="profile-val-kds"
-                  >فعال و همگام‌سازی شده</span
-                >
+                <span class="text-brand-success font-black flex items-center gap-1.5" id="profile-val-kds">
+                  <span class="w-2 h-2 rounded-full bg-brand-success animate-pulse"></span>
+                  فعال و همگام‌سازی شده
+                </span>
               </div>
             </div>
           </div>
@@ -562,126 +631,126 @@
 
               <!-- Stats Badge indicators (Calories, prep time, allergens) -->
               <div
-                class="grid grid-cols-3 gap-2 bg-brand-bg/60 p-[16px] rounded-md border border-brand-border/40 text-center text-[14px]"
+                class="grid grid-cols-3 gap-3 bg-[#0A0D14]/80 p-4 rounded-xl border border-brand-border text-center text-sm"
               >
                 <div>
                   <span
-                    class="block text-[12px] text-brand-textMuted mb-[6px]"
+                    class="block text-xs text-brand-textMuted mb-1"
                     id="lbl-calories"
                     >کالری</span
                   >
                   <span
                     id="detail-calories"
-                    class="block text-[16px] font-bold text-brand-primary"
+                    class="block text-sm font-extrabold text-brand-primary"
                   ></span>
                 </div>
                 <div>
                   <span
-                    class="block text-[12px] text-brand-textMuted mb-[6px]"
+                    class="block text-xs text-brand-textMuted mb-1"
                     id="lbl-prep"
                     >زمان آماده‌سازی</span
                   >
                   <span
                     id="detail-prep"
-                    class="block text-[16px] font-bold text-brand-textHigh"
+                    class="block text-sm font-extrabold text-brand-textHigh"
                   ></span>
                 </div>
                 <div>
                   <span
-                    class="block text-[12px] text-brand-textMuted mb-[6px]"
+                    class="block text-xs text-brand-textMuted mb-1"
                     id="lbl-allergens"
                     >حساسیت‌زا</span
                   >
                   <span
                     id="detail-allergens"
-                    class="block text-[16px] font-bold text-brand-danger"
+                    class="block text-sm font-extrabold text-brand-danger"
                   ></span>
                 </div>
               </div>
 
               <!-- Ingredients -->
-              <div class="space-y-1">
+              <div class="space-y-2">
                 <span
-                  class="text-[10px] font-bold text-brand-primary uppercase tracking-wider"
+                  class="text-xs font-black text-brand-primary uppercase tracking-wider"
                   id="lbl-ingredients"
                   >ترکیبات اصلی</span
                 >
                 <p
                   id="detail-ingredients"
-                  class="text-xs text-brand-textMuted leading-relaxed"
+                  class="text-sm text-brand-textMuted leading-relaxed"
                 ></p>
               </div>
 
               <!-- Customization Options -->
-              <div class="space-y-3 pt-2 border-t border-brand-border/40">
+              <div class="space-y-4 pt-3 border-t border-brand-border/40">
                 <span
-                  class="text-xs font-bold text-brand-textHigh block"
+                  class="text-sm font-black text-brand-textHigh block"
                   id="lbl-customizations"
                   >شخصی‌سازی غذا</span
                 >
 
                 <!-- Extra Cheese Checkbox -->
                 <div
-                  class="flex items-center justify-between bg-brand-bg/40 p-[16px] rounded-md text-xs"
+                  class="flex items-center justify-between bg-brand-bg/40 p-4 rounded-xl text-sm"
                 >
-                  <label class="flex items-center gap-2 cursor-pointer">
+                  <label class="flex items-center gap-3 cursor-pointer">
                     <input
                       type="checkbox"
                       id="opt-extra-cheese"
-                      class="w-4 h-4 accent-brand-primary rounded bg-brand-card"
+                      class="w-5 h-5 accent-brand-primary rounded bg-brand-card cursor-pointer"
                     />
-                    <span id="lbl-opt-cheese">پنیر اضافه</span>
+                    <span id="lbl-opt-cheese" class="text-sm font-bold text-brand-textHigh">پنیر اضافه</span>
                   </label>
-                  <span class="font-bold text-brand-primary"
+                  <span class="font-extrabold text-sm text-brand-primary"
                     >+۱۵,۰۰۰ تومان</span
                   >
                 </div>
 
                 <!-- Extra Sauce Checkbox -->
                 <div
-                  class="flex items-center justify-between bg-brand-bg/40 p-[16px] rounded-md text-xs"
+                  class="flex items-center justify-between bg-brand-bg/40 p-4 rounded-xl text-sm"
                 >
-                  <label class="flex items-center gap-2 cursor-pointer">
+                  <label class="flex items-center gap-3 cursor-pointer">
                     <input
                       type="checkbox"
                       id="opt-extra-sauce"
-                      class="w-4 h-4 accent-brand-primary rounded bg-brand-card"
+                      class="w-5 h-5 accent-brand-primary rounded bg-brand-card cursor-pointer"
                     />
-                    <span id="lbl-opt-sauce">سس اضافه</span>
+                    <span id="lbl-opt-sauce" class="text-sm font-bold text-brand-textHigh">سس اضافه</span>
                   </label>
-                  <span class="font-bold text-brand-primary">+۸,۰۰۰ تومان</span>
+                  <span class="font-extrabold text-sm text-brand-primary">+۸,۰۰۰ تومان</span>
                 </div>
 
                 <!-- Remove Onion Checkbox -->
                 <div
-                  class="flex items-center justify-between bg-brand-bg/40 p-[16px] rounded-md text-xs"
+                  class="flex items-center justify-between bg-brand-bg/40 p-4 rounded-xl text-sm"
                 >
-                  <label class="flex items-center gap-2 cursor-pointer">
+                  <label class="flex items-center gap-3 cursor-pointer">
                     <input
                       type="checkbox"
                       id="opt-remove-onion"
-                      class="w-4 h-4 accent-brand-primary rounded bg-brand-card"
+                      class="w-5 h-5 accent-brand-primary rounded bg-brand-card cursor-pointer"
                     />
-                    <span id="lbl-opt-onion">بدون پیاز</span>
+                    <span id="lbl-opt-onion" class="text-sm font-bold text-brand-textHigh">بدون پیاز</span>
                   </label>
-                  <span class="font-bold text-brand-textMuted">رایگان</span>
+                  <span class="font-bold text-sm text-brand-textMuted">رایگان</span>
                 </div>
 
                 <!-- Spicy Level Selector -->
-                <div class="space-y-1.5 bg-brand-bg/40 p-[16px] rounded-md">
+                <div class="space-y-2 bg-brand-bg/40 p-4 rounded-xl">
                   <label
-                    class="text-[16px] font-medium text-brand-textHigh block"
+                    class="text-sm font-black text-brand-textHigh block"
                     id="lbl-opt-spicy"
                     >میزان تندی غذا</label
                   >
                   <div
-                    class="grid grid-cols-3 gap-2 text-center text-[10px] font-bold"
+                    class="grid grid-cols-3 gap-3 text-center text-xs font-bold"
                   >
                     <button
                       type="button"
                       onclick="setSpicyLevel('mild')"
                       id="spicy-mild"
-                      class="py-1.5 rounded bg-brand-primary text-white"
+                      class="py-2.5 rounded-lg bg-brand-primary text-[#0A0D14]"
                     >
                       معمولی
                     </button>
@@ -689,7 +758,7 @@
                       type="button"
                       onclick="setSpicyLevel('medium')"
                       id="spicy-medium"
-                      class="py-1.5 rounded bg-brand-card text-brand-textMuted"
+                      class="py-2.5 rounded-lg bg-brand-card text-brand-textMuted hover:text-brand-textHigh transition-colors"
                     >
                       متوسط
                     </button>
@@ -697,7 +766,7 @@
                       type="button"
                       onclick="setSpicyLevel('spicy')"
                       id="spicy-spicy"
-                      class="py-1.5 rounded bg-brand-card text-brand-textMuted"
+                      class="py-2.5 rounded-lg bg-brand-card text-brand-textMuted hover:text-brand-textHigh transition-colors"
                     >
                       خیلی تند 🔥
                     </button>
@@ -705,31 +774,31 @@
                 </div>
 
                 <!-- Cooking Notes Input (Quick triggers: بدون پیاز، سس اضافه، خیلی برشته) -->
-                <div class="space-y-1.5">
+                <div class="space-y-3">
                   <label
-                    class="text-[11px] font-bold text-brand-textHigh block"
+                    class="text-sm font-black text-brand-textHigh block"
                     id="lbl-cooking-notes"
                     >یادداشت برای آشپزخانه</label
                   >
-                  <div class="flex flex-wrap gap-1.5">
+                  <div class="flex flex-wrap gap-2">
                     <button
                       type="button"
                       onclick="appendNote('بدون پیاز')"
-                      class="text-[14px] bg-brand-bg hover:bg-brand-primary hover:text-white px-2 py-3 px-6 rounded-[10px] border border-brand-border text-brand-textMuted"
+                      class="text-xs font-bold bg-brand-bg hover:bg-brand-primary hover:text-[#0A0D14] px-4 py-2 rounded-lg border border-brand-border text-brand-textMuted transition-all duration-300"
                     >
                       بدون پیاز
                     </button>
                     <button
                       type="button"
                       onclick="appendNote('سس اضافه')"
-                      class="text-[14px] bg-brand-bg hover:bg-brand-primary hover:text-white px-2 py-3 px-6 rounded-[10px] border border-brand-border text-brand-textMuted"
+                      class="text-xs font-bold bg-brand-bg hover:bg-brand-primary hover:text-[#0A0D14] px-4 py-2 rounded-lg border border-brand-border text-brand-textMuted transition-all duration-300"
                     >
                       سس اضافه
                     </button>
                     <button
                       type="button"
                       onclick="appendNote('خیلی برشته')"
-                      class="text-[14px] bg-brand-bg hover:bg-brand-primary hover:text-white px-2 py-3 px-6 rounded-[10px] border border-brand-border text-brand-textMuted"
+                      class="text-xs font-bold bg-brand-bg hover:bg-brand-primary hover:text-[#0A0D14] px-4 py-2 rounded-lg border border-brand-border text-brand-textMuted transition-all duration-300"
                     >
                       خیلی برشته
                     </button>
@@ -738,7 +807,7 @@
                     type="text"
                     id="cooking-note-input"
                     placeholder="مثال: سس فلفل اضافه ریخته شود..."
-                    class="w-full bg-brand-bg border border-brand-border rounded-md py-4 px-3 text-xs outline-none focus:border-brand-primary text-brand-textHigh placeholder:text-brand-textMuted text-right"
+                    class="w-full bg-[#0A0D14] border border-brand-border rounded-lg py-3.5 px-4 text-sm outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary text-brand-textHigh placeholder:text-brand-textMuted transition-all text-right"
                   />
                 </div>
               </div>
@@ -750,19 +819,19 @@
             >
               <!-- Quantity Selector -->
               <div
-                class="flex items-center gap-3 bg-brand-card border border-brand-border rounded-[10px] px-2 py-1.5"
+                class="flex items-center gap-3 bg-[#0A0D14] border border-brand-border rounded-xl px-3 py-2 shadow-inner"
               >
                 <button
                   onclick="changeModalQty(-1)"
-                  class="w-8 h-8 rounded-[30px] bg-brand-bg flex items-center justify-center font-bold text-lg hover:bg-brand-border"
+                  class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center font-bold text-lg hover:bg-brand-border hover:text-brand-primary transition-all"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
                     viewBox="0 0 24 24"
-                    stroke-width="1.5"
+                    stroke-width="2.5"
                     stroke="currentColor"
-                    class="size-6"
+                    class="w-4 h-4"
                   >
                     <path
                       stroke-linecap="round"
@@ -773,20 +842,20 @@
                 </button>
                 <span
                   id="modal-qty"
-                  class="text-sm font-black text-brand-textHigh w-6 text-center"
+                  class="text-base font-black text-brand-textHigh w-6 text-center"
                   >1</span
                 >
                 <button
                   onclick="changeModalQty(1)"
-                  class="w-8 h-8 rounded-[30px] bg-brand-bg flex items-center justify-center font-bold text-lg hover:bg-brand-border"
+                  class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center font-bold text-lg hover:bg-brand-border hover:text-brand-primary transition-all"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
                     viewBox="0 0 24 24"
-                    stroke-width="1.5"
+                    stroke-width="2.5"
                     stroke="currentColor"
-                    class="size-6"
+                    class="w-4 h-4"
                   >
                     <path
                       stroke-linecap="round"
@@ -801,7 +870,7 @@
               <button
                 id="add-to-cart-btn"
                 onclick="confirmAddToCart()"
-                class="flex-grow bg-brand-primary hover:bg-brand-primaryHover text-white py-3.5 rounded-[10px] text-xs font-bold shadow-md transition-all"
+                class="flex-grow bg-brand-primary hover:bg-brand-primaryHover text-[#0A0D14] py-3.5 rounded-xl text-sm font-black shadow-lg transition-all transform active:scale-95 duration-200"
               >
                 افزودن به سبد خرید
               </button>
@@ -815,28 +884,28 @@
           class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-xs transition-opacity duration-300"
         >
           <div
-            class="w-full max-w-[560px] bg-brand-card rounded-t-xl overflow-hidden shadow-modal flex flex-col justify-between max-h-[85vh] slide-up"
+            class="w-full max-w-[560px] bg-brand-card rounded-t-2xl overflow-hidden shadow-modal flex flex-col justify-between max-h-[85vh] slide-up"
           >
             <!-- Header -->
             <div
-              class="p-4 border-b border-brand-border flex items-center justify-between bg-brand-bg"
+              class="p-5 border-b border-brand-border flex items-center justify-between bg-[#0A0D14]"
             >
               <div class="text-right">
                 <h3
-                  class="text-sm font-black text-brand-textHigh"
+                  class="text-base font-black text-brand-textHigh"
                   id="cart-modal-title"
                 >
                   سبد خرید شما
                 </h3>
                 <span
-                  class="text-[10px] text-brand-primary font-bold"
+                  class="text-xs text-brand-primary font-bold"
                   id="cart-modal-table"
                   >میز شماره ۱۲ (تأیید شده)</span
                 >
               </div>
               <button
                 onclick="closeCartModal()"
-                class="text-brand-textMuted hover:text-brand-primary font-bold text-sm"
+                class="text-brand-textMuted hover:text-brand-primary font-black text-sm bg-brand-bg/50 px-3 py-1.5 rounded-lg border border-brand-border"
                 id="cart-modal-close"
               >
                 بستن
@@ -845,22 +914,22 @@
 
             <!-- Items List -->
             <div
-              class="p-4 overflow-y-auto space-y-3 flex-grow text-right"
+              class="p-5 overflow-y-auto space-y-4 flex-grow text-right"
               id="cart-items-container"
             >
               <!-- Populated dynamically via JS -->
             </div>
 
             <!-- Summary & Checkout -->
-            <div class="p-4 bg-brand-bg border-t border-brand-border space-y-4">
-              <div class="space-y-1.5 text-xs">
+            <div class="p-5 bg-[#0A0D14] border-t border-brand-border space-y-5">
+              <div class="space-y-2.5 text-xs">
                 <div
                   class="flex justify-between items-center text-brand-textMuted"
                 >
                   <span id="cart-lbl-prep-est">مدت زمان تخمینی آماده‌سازی</span>
                   <span
                     id="cart-val-prep-est"
-                    class="font-bold text-brand-textHigh"
+                    class="font-extrabold text-brand-textHigh"
                     >۱۵ الی ۲۵ دقیقه</span
                   >
                 </div>
@@ -868,10 +937,10 @@
                   class="flex justify-between items-center text-brand-textMuted"
                 >
                   <span id="cart-lbl-table-confirmed">میز شماره سفارش</span>
-                  <span class="font-bold text-brand-primary">۱۲</span>
+                  <span class="font-extrabold text-brand-primary">۱۲</span>
                 </div>
                 <div
-                  class="flex justify-between items-center text-brand-textHigh border-t border-brand-border/40 pt-2 text-sm font-black"
+                  class="flex justify-between items-center text-brand-textHigh border-t border-brand-border/40 pt-3 text-base font-black"
                 >
                   <span id="cart-lbl-total">مجموع سبد خرید</span>
                   <span id="cart-val-total">۰ تومان</span>
@@ -880,7 +949,7 @@
 
               <button
                 onclick="submitOrder()"
-                class="w-full bg-brand-primary hover:bg-brand-primaryHover text-white py-3.5 rounded-lg text-xs font-bold shadow-md transition-all"
+                class="w-full bg-brand-primary hover:bg-brand-primaryHover text-[#0A0D14] py-4 rounded-xl text-sm font-black shadow-lg transition-all"
                 id="cart-submit-btn"
               >
                 ثبت نهایی و ارسال سفارش به آشپزخانه
@@ -962,32 +1031,32 @@
     >
       <button
         onclick="switchTab('menu')"
-        class="flex flex-col items-center justify-center gap-1 text-brand-textMuted hover:text-brand-primary"
+        class="flex flex-col items-center justify-center gap-1 text-brand-textMuted hover:text-brand-primary transition-all"
         id="nav-btn-menu"
       >
         <span class="text-xl">📋</span>
-        <span class="text-[10px] font-bold" id="nav-lbl-menu">منو</span>
+        <span class="text-xs font-bold" id="nav-lbl-menu">منو</span>
       </button>
       <button
         onclick="switchTab('orders')"
-        class="flex flex-col items-center justify-center gap-1 text-brand-textMuted hover:text-brand-primary relative"
+        class="flex flex-col items-center justify-center gap-1 text-brand-textMuted hover:text-brand-primary relative transition-all"
         id="nav-btn-orders"
       >
         <span class="text-xl">🛎️</span>
-        <span class="text-[10px] font-bold" id="nav-lbl-orders">سفارشات</span>
+        <span class="text-xs font-bold" id="nav-lbl-orders">سفارشات</span>
         <span
-          class="absolute top-1 right-2 bg-brand-primary text-white text-[8px] font-bold w-4 h-4 rounded-full flex items-center justify-center hidden"
+          class="absolute top-1 right-2 bg-brand-primary text-[#0A0D14] text-[9px] font-black w-4.5 h-4.5 px-1 rounded-full flex items-center justify-center hidden shadow-sm"
           id="orders-badge-count"
           >0</span
         >
       </button>
       <button
         onclick="switchTab('profile')"
-        class="flex flex-col items-center justify-center gap-1 text-brand-textMuted hover:text-brand-primary"
+        class="flex flex-col items-center justify-center gap-1 text-brand-textMuted hover:text-brand-primary transition-all"
         id="nav-btn-profile"
       >
         <span class="text-xl">👤</span>
-        <span class="text-[10px] font-bold" id="nav-lbl-profile">پروفایل</span>
+        <span class="text-xs font-bold" id="nav-lbl-profile">پروفایل</span>
       </button>
     </nav>
 
@@ -1523,7 +1592,70 @@
         initPullToRefresh();
         setupLangSwitcher();
         applyLanguageStyle();
+        loadLoyaltyProfile();
       });
+
+      // LOYALTY PROFILE LOGIC
+      function saveLoyaltyProfile() {
+        const nameInput = document.getElementById("cust-name-input");
+        const phoneInput = document.getElementById("cust-phone-input");
+
+        const name = nameInput.value.trim();
+        const phone = phoneInput.value.trim();
+
+        if (!name) {
+          alert(currentLang === "fa" ? "لطفاً نام خود را وارد کنید." : "Please enter your name.");
+          return;
+        }
+        if (!phone) {
+          alert(currentLang === "fa" ? "لطفاً شماره تلفن همراه خود را وارد کنید." : "Please enter your phone number.");
+          return;
+        }
+
+        const profileData = { name, phone };
+        localStorage.setItem("atlas_loyalty_profile", JSON.stringify(profileData));
+
+        applyLoyaltyData(name);
+        alert(currentLang === "fa" ? "ثبت‌نام شما با موفقیت انجام شد! شما اکنون عضو باشگاه طلایی هستید." : "Registration successful! You are now a Golden Club member.");
+      }
+
+      function loadLoyaltyProfile() {
+        const stored = localStorage.getItem("atlas_loyalty_profile");
+        if (stored) {
+          try {
+            const data = JSON.parse(stored);
+            document.getElementById("cust-name-input").value = data.name || "";
+            document.getElementById("cust-phone-input").value = data.phone || "";
+            applyLoyaltyData(data.name);
+          } catch (e) {
+            console.error("Error reading loyalty profile", e);
+          }
+        }
+      }
+
+      function applyLoyaltyData(name) {
+        const titleEl = document.getElementById("profile-user-title");
+        const badgeEl = document.getElementById("loyalty-badge");
+        const welcomeDescEl = document.getElementById("profile-welcome-desc");
+
+        if (currentLang === "fa") {
+          titleEl.textContent = name;
+          badgeEl.textContent = "🏆 عضو VIP طلایی اطلس";
+          welcomeDescEl.textContent = "از همراهی همیشگی شما سپاسگزاریم";
+        } else if (currentLang === "en") {
+          titleEl.textContent = name;
+          badgeEl.textContent = "🏆 Atlas Golden VIP Member";
+          welcomeDescEl.textContent = "Thank you for being our guest";
+        } else if (currentLang === "ar") {
+          titleEl.textContent = name;
+          badgeEl.textContent = "🏆 عضو VIP الذهبي لأطلس";
+          welcomeDescEl.textContent = "نشكرك على مرافقتك الدائمة لنا";
+        } else {
+          titleEl.textContent = name;
+          badgeEl.textContent = "🏆 Atlas Altın VIP Üyesi";
+          welcomeDescEl.textContent = "Her zaman bizimle olduğunuz için teşekkür ederiz";
+        }
+      }
 
       // LANGUAGE MANAGER
       function setupLangSwitcher() {
@@ -1560,7 +1692,6 @@
           dict.menuTitle;
 
         // Nav Labels
-        document.getElementById("nav-lbl-home").textContent = dict.navHome;
         document.getElementById("nav-lbl-menu").textContent = dict.navMenu;
         document.getElementById("nav-lbl-orders").textContent = dict.navOrders;
         document.getElementById("nav-lbl-profile").textContent =
@@ -1576,16 +1707,12 @@
         // Profile View
         document.getElementById("view-profile-title").textContent =
           dict.profileTitle;
-        document.getElementById("profile-user-title").textContent =
-          dict.profileUser;
         document.getElementById("profile-lbl-lang").textContent =
           dict.profileLang;
         document.getElementById("profile-lbl-table").textContent =
           dict.profileTable;
         document.getElementById("profile-lbl-kds").textContent =
           dict.profileKds;
-        document.getElementById("profile-val-kds").textContent =
-          dict.profileKdsVal;
         document.getElementById("profile-val-lang").textContent =
           currentLang === "fa"
             ? "فارسی (RTL)"
@@ -1595,6 +1722,81 @@
             ? "العربية (RTL)"
             : "Türkçe (LTR)";
 
+        // Reload the user card/membership texts correctly
+        const stored = localStorage.getItem("atlas_loyalty_profile");
+        if (stored) {
+          try {
+            const data = JSON.parse(stored);
+            applyLoyaltyData(data.name);
+          } catch (e) {
+            document.getElementById("profile-user-title").textContent = dict.profileUser;
+          }
+        } else {
+          document.getElementById("profile-user-title").textContent = dict.profileUser;
+          document.getElementById("loyalty-badge").textContent =
+            currentLang === "fa"
+              ? "کاربر موقت QR"
+              : currentLang === "en"
+              ? "Temporary QR Guest"
+              : currentLang === "ar"
+              ? "ضيف مؤقت QR"
+              : "Geçici QR Misafiri";
+          document.getElementById("profile-welcome-desc").textContent =
+            currentLang === "fa"
+              ? "عضو باشگاه مشتریان وفادار اطلس"
+              : currentLang === "en"
+              ? "Atlas Loyalty Club Member"
+              : currentLang === "ar"
+              ? "عضو نادي ولاء أطلس"
+              : "Atlas Sadakat Kulübü Üyesi";
+        }
+
+        // Localize Loyalty form texts
+        document.getElementById("form-title").innerHTML =
+          currentLang === "fa"
+            ? "<span>✨</span> ثبت‌نام در باشگاه مشتریان وفادار"
+            : currentLang === "en"
+            ? "<span>✨</span> Subscribe to Loyalty Club"
+            : currentLang === "ar"
+            ? "<span>✨</span> الاشتراك في نادي الولاء"
+            : "<span>✨</span> Sadakat Kulübüne Katılın";
+
+        document.getElementById("form-desc").textContent =
+          currentLang === "fa"
+            ? "با وارد کردن اطلاعات خود، عضو خانواده مشتریان ثابت رستوران لوکس آتلاس شوید و از تخفیف‌های طلایی و پیشنهادات ویژه ما بهره‌مند گردید."
+            : currentLang === "en"
+            ? "By entering your details, join our family of regular guests and enjoy gold discounts and fine culinary recommendations."
+            : currentLang === "ar"
+            ? "بإدخال بياناتك، انضم إلى عائلة ضيوفنا الدائمين واستمتع بخصومات ذهبية وتوصيات طهي ممتازة."
+            : "Bilgilerinizi girerek daimi misafir ailemize katılın ve altın indirimler ile mükemmel mutfak önerilerinin tadını çıkarın.";
+
+        document.getElementById("lbl-cust-name").textContent =
+          currentLang === "fa"
+            ? "نام و نام خانوادگی"
+            : currentLang === "en"
+            ? "Full Name"
+            : currentLang === "ar"
+            ? "الاسم الكامل"
+            : "Adı Soyadı";
+
+        document.getElementById("lbl-cust-phone").textContent =
+          currentLang === "fa"
+            ? "شماره تلفن همراه"
+            : currentLang === "en"
+            ? "Mobile Number"
+            : currentLang === "ar"
+            ? "رقم الهاتف المحمول"
+            : "Cep Telefonu Numarası";
+
+        document.getElementById("btn-save-profile").textContent =
+          currentLang === "fa"
+            ? "عضویت در باشگاه طلایی آتلاس"
+            : currentLang === "en"
+            ? "Join Atlas Golden Club"
+            : currentLang === "ar"
+            ? "الانضمام إلى نادي أطلس الذهبي"
+            : "Atlas Altın Kulübüne Katıl";
+
         // Orders View
         document.getElementById("view-orders-title").textContent =
           dict.ordersTitle;
@@ -1602,6 +1804,16 @@
           dict.ordersEmptyTitle;
         document.getElementById("orders-empty-desc").textContent =
           dict.ordersEmptyDesc;
+
+        // Localize empty state CTA
+        document.getElementById("empty-cta-btn").textContent =
+          currentLang === "fa"
+            ? "مشاهده منوی مجلل آتلاس"
+            : currentLang === "en"
+            ? "Browse Atlas Fine Menu"
+            : currentLang === "ar"
+            ? "تصفح قائمة أطباق أطلس"
+            : "Atlas Seçkin Menüsüne Göz Atın";
 
         // Success View
         document.getElementById("success-title").textContent =
@@ -1625,11 +1837,11 @@
           dict.lblIngredients;
         document.getElementById("lbl-customizations").textContent =
           dict.lblCustomizations;
-        document.getElementById("lbl-extra-cheese").textContent =
+        document.getElementById("lbl-opt-cheese").textContent =
           dict.lblExtraCheese;
-        document.getElementById("lbl-extra-sauce").textContent =
+        document.getElementById("lbl-opt-sauce").textContent =
           dict.lblExtraSauce;
-        document.getElementById("lbl-remove-onion").textContent =
+        document.getElementById("lbl-opt-onion").textContent =
           dict.lblRemoveOnion;
         document.getElementById("lbl-opt-spicy").textContent =
           dict.lblSpicyLevel;
@@ -1666,9 +1878,14 @@
 
       // TAB NAVIGATION
       function switchTab(tabId) {
+        // Map 'home' to 'menu' since we want them to show the menu
+        if (tabId === "home") tabId = "menu";
         currentTab = tabId;
 
         // Hide/Show screens
+        document
+          .getElementById("view-menu")
+          .classList.toggle("hidden", tabId !== "menu");
         document
           .getElementById("view-orders")
           .classList.toggle("hidden", tabId !== "orders");
@@ -1676,15 +1893,24 @@
           .getElementById("view-profile")
           .classList.toggle("hidden", tabId !== "profile");
 
+        // Hide or show the floating cart button wrapper based on tab and actual items count
+        const wrapper = document.getElementById("floating-cart-wrapper");
+        const count = cart.reduce((total, item) => total + item.qty, 0);
+        if (tabId === "menu" && count > 0) {
+          wrapper.classList.remove("hidden");
+        } else {
+          wrapper.classList.add("hidden");
+        }
+
+        // Scroll gracefully to top
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
         // Toggle active styles on buttons
-        const buttons = ["home", "menu", "orders", "profile"];
+        const buttons = ["menu", "orders", "profile"];
         buttons.forEach((btn) => {
           const element = document.getElementById(`nav-btn-${btn}`);
-          if (
-            btn === tabId ||
-            (tabId === "menu" && btn === "menu") ||
-            (tabId === "home" && btn === "home")
-          ) {
+          if (!element) return;
+          if (btn === tabId) {
             element.classList.add("text-brand-primary");
             element.classList.remove("text-brand-textMuted");
           } else {
@@ -1715,10 +1941,10 @@
           button.type = "button";
           button.onclick = () => filterCategory(cat);
           const isActive = activeCategory === cat;
-          button.className = `px-4 py-2 rounded-lg text-xs font-medium transition-all ${
+          button.className = `px-4 py-2.5 rounded-lg text-xs font-bold transition-all duration-300 ${
             isActive
-              ? "bg-brand-primary text-white shadow-md"
-              : "bg-brand-card text-brand-textMuted border border-brand-border hover:bg-brand-cardHover"
+              ? "bg-brand-primary text-[#0A0D14] font-black shadow-md"
+              : "bg-brand-card text-brand-textMuted border border-brand-border hover:bg-brand-cardHover hover:text-brand-textHigh"
           }`;
           button.textContent = dict.categories[cat];
           container.appendChild(button);
@@ -1771,14 +1997,14 @@
 
           const promoCard = document.createElement("div");
           promoCard.className =
-            "min-w-[280px] max-w-[280px] bg-brand-card border border-brand-border rounded-lg overflow-hidden flex flex-col justify-between p-3 gap-2 relative shadow-md";
+            "min-w-[300px] max-w-[300px] bg-brand-card border border-brand-border rounded-xl overflow-hidden flex flex-col justify-between p-4 gap-3 relative shadow-premium hover:border-brand-primary/30 transition-all duration-300";
           promoCard.innerHTML = `
-                    <div class="flex gap-3 text-right">
+                    <div class="flex gap-4 text-right">
                         <img src="${
                           item.image
-                        }" alt="${name}" class="w-20 h-20 object-cover rounded-md flex-shrink-0">
-                        <div class="space-y-1 overflow-hidden">
-                            <span class="badge bg-brand-primary/20 text-brand-primary text-[8px] font-bold px-1.5 py-0.5 rounded-sm">
+                        }" alt="${name}" class="w-24 h-24 object-cover rounded-lg flex-shrink-0">
+                        <div class="space-y-2 overflow-hidden">
+                            <span class="inline-block bg-brand-primary/10 text-brand-primary text-xs font-black px-2.5 py-1 rounded-md border border-brand-primary/20">
                                 ${
                                   item.isChef
                                     ? "👨‍🍳 " + dict.badgeChef
@@ -1789,19 +2015,19 @@
                                       "%"
                                 }
                             </span>
-                            <h3 class="text-xs font-bold text-brand-textHigh truncate">${name}</h3>
-                            <p class="text-[10px] text-brand-textMuted line-clamp-2 leading-tight">${desc}</p>
+                            <h3 class="text-sm font-bold text-brand-textHigh truncate">${name}</h3>
+                            <p class="text-xs text-brand-textMuted line-clamp-2 leading-relaxed">${desc}</p>
                         </div>
                     </div>
-                    <div class="flex items-center justify-between border-t border-brand-border/40 pt-2">
+                    <div class="flex items-center justify-between border-t border-brand-border/40 pt-3">
                         <div class="text-right">
-                            <span class="block text-[10px] text-brand-primary font-black">${item.price.toLocaleString()} ${
+                            <span class="block text-sm text-brand-primary font-black">${item.price.toLocaleString()} ${
             dict.cartFloatTotal
           }</span>
                         </div>
                         <button onclick="openProductModal('${
                           item.id
-                        }')" class="w-7 h-7 bg-brand-primary hover:bg-brand-primaryHover text-white rounded-full flex items-center justify-center font-bold text-md transition-all"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4">
+                        }')" class="w-8 h-8 bg-brand-primary hover:bg-brand-primaryHover text-[#0A0D14] rounded-lg flex items-center justify-center font-bold text-lg transition-all active:scale-90"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
 </svg>
 </button>
@@ -1883,37 +2109,36 @@
 
           const card = document.createElement("div");
           card.className =
-            "bg-brand-card border border-brand-border p-3 rounded-md flex gap-3 hover:border-brand-primary/40 transition-all duration-300 relative fade-in";
+            "bg-brand-card border border-brand-border p-4 rounded-xl flex gap-4 hover:border-brand-primary/40 transition-all duration-300 relative fade-in shadow-sm";
           card.innerHTML = `
                     <div onclick="openProductModal('${
                       item.id
-                    }')" class="relative w-36 h-36 flex-shrink-0 rounded-md overflow-hidden bg-brand-bg">
+                    }')" class="relative w-28 h-28 sm:w-32 sm:h-32 flex-shrink-0 rounded-lg overflow-hidden bg-brand-bg cursor-pointer">
                         <img src="${
                           item.image
-                        }" alt="${name}" class="w-full h-full object-cover">
+                        }" alt="${name}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
                         ${
                           item.isChef
-                            ? `<span class="absolute top-1 right-1 bg-brand-primary text-white text-[8px] font-bold px-1 rounded-sm">${dict.badgeChef}</span>`
+                            ? `<span class="absolute top-1 right-1 bg-brand-primary text-[#0A0D14] text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm">${dict.badgeChef}</span>`
                             : ""
                         }
                     </div>
                     <div class="flex-grow flex flex-col justify-between text-right overflow-hidden">
-                        <div class="space-y-1">
+                        <div class="space-y-1.5">
                             <h4 onclick="openProductModal('${
                               item.id
-                            }')" class="text-[18px] font-[700] truncate">${name}</h4>
-                            <p  class="text-[14px] text-brand-textMuted line-clamp-3 leading-relaxed">${desc}</p>
+                            }')" class="text-base font-extrabold text-brand-textHigh hover:text-brand-primary cursor-pointer transition-colors leading-snug truncate">${name}</h4>
+                            <p class="text-xs text-brand-textMuted line-clamp-2 leading-relaxed">${desc}</p>
                         </div>
-                        <div class="flex items-center justify-between pt-1">
-                            <span class="text-x font-bolf text-brand-primary">${item.price.toLocaleString()} ${
+                        <div class="flex items-center justify-between pt-2">
+                            <span class="text-sm font-black text-brand-primary">${item.price.toLocaleString()} ${
             dict.cartFloatTotal
           }</span>
-
                         </div>
                     </div>
                     <button onclick="openProductModal('${
                       item.id
-                    }')" class="absolute bottom-3 left-3 w-8 h-8 bg-brand-primary hover:bg-brand-primaryHover text-white rounded-full flex items-center justify-center font-bold text-lg shadow transition-all active:scale-95"><svg class="w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                    }')" class="absolute bottom-4 left-4 w-9 h-9 bg-brand-primary hover:bg-brand-primaryHover text-[#0A0D14] rounded-lg flex items-center justify-center font-bold shadow-md transition-all active:scale-95"><svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
 </svg>
 </button>
@@ -2217,38 +2442,38 @@
 
           const itemRow = document.createElement("div");
           itemRow.className =
-            "bg-brand-bg/60 p-3 rounded-md border border-brand-border flex items-center justify-between gap-3 text-right";
+            "bg-[#0A0D14]/80 p-4 rounded-xl border border-brand-border flex items-center justify-between gap-4 text-right shadow-sm";
           itemRow.innerHTML = `
-                    <div class="space-y-1 overflow-hidden flex-grow">
-                        <h4 class="text-xs font-black text-brand-textHigh truncate">${name}</h4>
+                    <div class="space-y-1.5 overflow-hidden flex-grow">
+                        <h4 class="text-sm font-black text-brand-textHigh truncate">${name}</h4>
                         ${
                           item.extras.length > 0
-                            ? `<p class="text-[9px] text-brand-primary">${item.extras.join(
+                            ? `<p class="text-xs font-bold text-brand-primary">${item.extras.join(
                                 " ، "
                               )}</p>`
                             : ""
                         }
                         ${
                           item.note
-                            ? `<p class="text-[9px] text-brand-textMuted italic">📝 ${item.note}</p>`
+                            ? `<p class="text-xs text-brand-textMuted italic">📝 ${item.note}</p>`
                             : ""
                         }
-                        <span class="block text-xs font-bold text-brand-primary">${(
+                        <span class="block text-sm font-extrabold text-brand-primary">${(
                           item.unitPrice * item.qty
                         ).toLocaleString()} ${dict.cartFloatTotal}</span>
                     </div>
 
                     <!-- Qty adjuster -->
-                    <div class="flex items-center gap-2 bg-brand-card border border-brand-border rounded px-1.5 py-1 flex-shrink-0">
+                    <div class="flex items-center gap-2.5 bg-brand-card border border-brand-border rounded-lg px-2 py-1.5 flex-shrink-0">
                         <button onclick="changeCartItemQty('${
                           item.id
-                        }', -1)" class="w-5 h-5 rounded bg-brand-bg flex items-center justify-center font-bold text-xs hover:bg-brand-border">-</button>
-                        <span class="text-xs font-bold text-brand-textHigh">${
+                        }', -1)" class="w-6 h-6 rounded bg-[#0A0D14] flex items-center justify-center font-black text-sm text-brand-textMuted hover:text-brand-primary transition-colors">-</button>
+                        <span class="text-sm font-black text-brand-textHigh">${
                           item.qty
                         }</span>
                         <button onclick="changeCartItemQty('${
                           item.id
-                        }', 1)" class="w-5 h-5 rounded bg-brand-bg flex items-center justify-center font-bold text-xs hover:bg-brand-border">+</button>
+                        }', 1)" class="w-6 h-6 rounded bg-[#0A0D14] flex items-center justify-center font-black text-sm text-brand-textMuted hover:text-brand-primary transition-colors">+</button>
                     </div>
                 `;
           container.appendChild(itemRow);
@@ -2302,7 +2527,7 @@
 
         const orderBlock = document.createElement("div");
         orderBlock.className =
-          "bg-brand-card border border-brand-border p-4 rounded-lg space-y-3 slide-up text-right";
+          "bg-brand-card border border-brand-border p-5 rounded-2xl space-y-4 slide-up text-right shadow-sm";
 
         let itemsHtml = "";
         const dict = i18n[currentLang];
@@ -2317,8 +2542,8 @@
               : currentLang === "ar"
               ? food.nameAr
               : food.nameTr;
-          itemsHtml += `<li class="text-xs text-brand-textHigh flex justify-between">
-                    <span>${name} (${item.qty}x)</span>
+          itemsHtml += `<li class="text-xs text-brand-textHigh flex justify-between py-2">
+                    <span class="font-bold">${name} (${item.qty}x)</span>
                     <span class="text-brand-textMuted">${(
                       item.unitPrice * item.qty
                     ).toLocaleString()} ${dict.cartFloatTotal}</span>
@@ -2331,20 +2556,23 @@
         );
 
         orderBlock.innerHTML = `
-                <div class="flex justify-between items-center border-b border-brand-border/40 pb-2">
-                    <span class="text-[10px] text-brand-primary font-black">#ORD-${Math.floor(
+                <div class="flex justify-between items-center border-b border-brand-border/40 pb-3">
+                    <span class="text-xs text-brand-primary font-black bg-brand-primary/10 px-2 py-1 rounded border border-brand-primary/20">#ORD-${Math.floor(
                       Math.random() * 9000 + 1000
                     )}</span>
-                    <span class="badge bg-brand-successSubtle text-brand-success text-[8px] font-bold px-1.5 py-0.5 rounded-sm">Cooking (KDS Live)</span>
+                    <span class="inline-flex items-center gap-1.5 bg-brand-successSubtle text-brand-success text-xs font-black px-2.5 py-1 rounded-md border border-brand-success/20">
+                      <span class="w-1.5 h-1.5 rounded-full bg-brand-success animate-pulse"></span>
+                      Cooking (KDS Live)
+                    </span>
                 </div>
-                <ul class="space-y-1.5 divide-y divide-brand-border/20">
+                <ul class="space-y-1 divide-y divide-brand-border/20">
                     ${itemsHtml}
                 </ul>
-                <div class="border-t border-brand-border/40 pt-2 flex justify-between items-center text-xs">
+                <div class="border-t border-brand-border/40 pt-3 flex justify-between items-center text-xs font-bold">
                     <span class="text-brand-textMuted">${
                       dict.cartLblTotal
                     }</span>
-                    <span class="font-black text-brand-primary">${total.toLocaleString()} ${
+                    <span class="font-black text-sm text-brand-primary">${total.toLocaleString()} ${
           dict.cartFloatTotal
         }</span>
                 </div>
