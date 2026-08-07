@@ -197,6 +197,7 @@
               <!-- Logo & Restaurant Name -->
               <div class="flex items-center gap-3">
                 <div
+            id="rest-logo"
                   class="w-10 h-10 bg-brand-primary/10 border border-brand-primary/40 text-brand-primary font-bold rounded-lg flex items-center justify-center text-xl shadow-md"
                 >
                   ⚜️
@@ -1354,8 +1355,8 @@
         },
       };
 
-      // MOCK FOOD DATA
-      const foodsData = [
+      // DEFAULT FOOD DATA
+      const defaultFoodsData = [
         {
           id: "food-1",
           nameFa: "همبرگر سلطنتی آتلاس",
@@ -1570,6 +1571,13 @@
         },
       ];
 
+      // Retrieve foodsData from localStorage or fallback
+      let foodsData = JSON.parse(localStorage.getItem("atlas_menu_items"));
+      if (!foodsData || foodsData.length === 0) {
+        foodsData = defaultFoodsData;
+        localStorage.setItem("atlas_menu_items", JSON.stringify(foodsData));
+      }
+
       // DYNAMIC STATE SYSTEM
       let currentLang = "fa";
       let currentTab = "home";
@@ -1585,6 +1593,7 @@
 
       // INITIALIZATION
       document.addEventListener("DOMContentLoaded", () => {
+        loadRestaurantSettings();
         renderCategories();
         renderPromos();
         renderFoods();
@@ -1593,7 +1602,30 @@
         setupLangSwitcher();
         applyLanguageStyle();
         loadLoyaltyProfile();
+        // Periodically refresh menu data to keep in sync with admin
+        setInterval(() => {
+          const freshData = JSON.parse(localStorage.getItem("atlas_menu_items"));
+          if (freshData && JSON.stringify(freshData) !== JSON.stringify(foodsData)) {
+            foodsData = freshData;
+            renderPromos();
+            renderFoods();
+          }
+          loadRestaurantSettings();
+        }, 3000);
       });
+
+      function loadRestaurantSettings() {
+        const settings = JSON.parse(localStorage.getItem("atlas_restaurant_settings"));
+        if (settings) {
+          if (settings.name) {
+            document.getElementById("rest-name").textContent = settings.name;
+            i18n.fa.restName = settings.name;
+          }
+          if (settings.logo) {
+            document.getElementById("rest-logo").textContent = settings.logo;
+          }
+        }
+      }
 
       // LOYALTY PROFILE LOGIC
       function saveLoyaltyProfile() {
@@ -2521,11 +2553,45 @@
           .getElementById("order-success-modal")
           .classList.remove("hidden");
 
+        const orderId = `ORD-${Math.floor(Math.random() * 9000 + 1000)}`;
+        const total = cart.reduce(
+          (total, item) => total + item.unitPrice * item.qty,
+          0
+        );
+
+        // Save to Live Orders array in localStorage
+        const storedOrders = JSON.parse(localStorage.getItem("atlas_live_orders")) || [];
+        const orderItems = cart.map(item => {
+          const food = foodsData.find(f => f.id === item.foodId);
+          return {
+            foodId: item.foodId,
+            qty: item.qty,
+            name: food ? food.nameFa : "غذای نامشخص",
+            unitPrice: item.unitPrice,
+            note: item.note,
+            extras: item.extras
+          };
+        });
+
+        const newOrder = {
+          id: orderId,
+          table: "۱۲",
+          time: new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }),
+          rawTime: new Date().toISOString(),
+          status: "pending", // pending, preparing, ready, delivered
+          items: orderItems,
+          total: total
+        };
+
+        storedOrders.push(newOrder);
+        localStorage.setItem("atlas_live_orders", JSON.stringify(storedOrders));
+
         // Render inside Live orders view
         const liveOrdersList = document.getElementById("live-orders-list");
         document.getElementById("orders-empty-state").classList.add("hidden");
 
         const orderBlock = document.createElement("div");
+        orderBlock.id = `order-card-${orderId}`;
         orderBlock.className =
           "bg-brand-card border border-brand-border p-5 rounded-2xl space-y-4 slide-up text-right shadow-sm";
 
@@ -2550,19 +2616,12 @@
                 </li>`;
         });
 
-        const total = cart.reduce(
-          (total, item) => total + item.unitPrice * item.qty,
-          0
-        );
-
         orderBlock.innerHTML = `
                 <div class="flex justify-between items-center border-b border-brand-border/40 pb-3">
-                    <span class="text-xs text-brand-primary font-black bg-brand-primary/10 px-2 py-1 rounded border border-brand-primary/20">#ORD-${Math.floor(
-                      Math.random() * 9000 + 1000
-                    )}</span>
-                    <span class="inline-flex items-center gap-1.5 bg-brand-successSubtle text-brand-success text-xs font-black px-2.5 py-1 rounded-md border border-brand-success/20">
+                    <span class="text-xs text-brand-primary font-black bg-brand-primary/10 px-2 py-1 rounded border border-brand-primary/20">#${orderId}</span>
+                    <span id="order-status-badge-${orderId}" class="inline-flex items-center gap-1.5 bg-brand-successSubtle text-brand-success text-xs font-black px-2.5 py-1 rounded-md border border-brand-success/20">
                       <span class="w-1.5 h-1.5 rounded-full bg-brand-success animate-pulse"></span>
-                      Cooking (KDS Live)
+                      در انتظار تایید (KDS Live)
                     </span>
                 </div>
                 <ul class="space-y-1 divide-y divide-brand-border/20">
@@ -2579,6 +2638,49 @@
             `;
 
         liveOrdersList.appendChild(orderBlock);
+
+        // Periodically check for order status updates from admin
+        setInterval(() => {
+          const freshOrders = JSON.parse(localStorage.getItem("atlas_live_orders")) || [];
+          const currentVersion = freshOrders.find(o => o.id === orderId);
+          if (currentVersion) {
+            const badge = document.getElementById(`order-status-badge-${orderId}`);
+            if (badge) {
+              if (currentVersion.status === "preparing") {
+                badge.className = "inline-flex items-center gap-1.5 bg-brand-warning/10 text-brand-warning text-xs font-black px-2.5 py-1 rounded-md border border-brand-warning/20";
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-brand-warning animate-pulse"></span>درحال آماده‌سازی`;
+              } else if (currentVersion.status === "ready") {
+                badge.className = "inline-flex items-center gap-1.5 bg-brand-primary/10 text-brand-primary text-xs font-black px-2.5 py-1 rounded-md border border-brand-primary/20";
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-brand-primary animate-pulse"></span>آماده تحویل`;
+              } else if (currentVersion.status === "delivered") {
+                badge.className = "inline-flex items-center gap-1.5 bg-brand-success/10 text-brand-success text-xs font-black px-2.5 py-1 rounded-md border border-brand-success/20";
+                badge.innerHTML = `✓ تحویل داده شده`;
+              } else {
+                badge.className = "inline-flex items-center gap-1.5 bg-brand-successSubtle text-brand-success text-xs font-black px-2.5 py-1 rounded-md border border-brand-success/20";
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-brand-success animate-pulse"></span>در انتظار تایید`;
+              }
+            }
+
+            // Sync card contents if edited by admin
+            const ul = document.querySelector(`#order-card-${orderId} ul`);
+            if (ul && currentVersion.items) {
+              let updatedItemsHtml = "";
+              currentVersion.items.forEach(it => {
+                updatedItemsHtml += `<li class="text-xs text-brand-textHigh flex justify-between py-2">
+                  <span class="font-bold">${it.name} (${it.qty}x)</span>
+                  <span class="text-brand-textMuted">${(it.unitPrice * it.qty).toLocaleString()} ${dict.cartFloatTotal}</span>
+                </li>`;
+              });
+              ul.innerHTML = updatedItemsHtml;
+
+              // Update total
+              const totalSpan = document.querySelector(`#order-card-${orderId} .font-black.text-sm`);
+              if (totalSpan) {
+                totalSpan.textContent = `${currentVersion.total.toLocaleString()} ${dict.cartFloatTotal}`;
+              }
+            }
+          }
+        }, 3000);
 
         // Empty local cart
         cart = [];
