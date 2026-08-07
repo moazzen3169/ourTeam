@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>نوا لبز | استودیو توسعه نرم‌افزار و طراحی محصول</title>
+<meta name="description" content="نوا لبز تیمی از متخصصان ارشد است که وب‌اپلیکیشن‌های پرسرعت، API، داشبورد و سیستم‌های طراحی حرفه‌ای برای برندهای بلندپرواز می‌سازد." />
+<meta name="theme-color" content="#000000" />
+<link rel="canonical" href="/site/index.html" />
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:title" content="نوا لبز | ما تجربه دیجیتال می‌سازیم" />
+<meta property="og:description" content="فرانت‌اند، بک‌اند، طراحی رابط کاربری، سئو و زیرساخت ابری برای محصولاتی که باید حرفه‌ای به نظر برسند و سریع اجرا شوند." />
+<meta property="og:image" content="/assets/image/home/4.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="نوا لبز | ما تجربه دیجیتال می‌سازیم" />
+<meta name="twitter:description" content="استودیو نرم‌افزاری ارشد برای ساخت محصولات دیجیتال حرفه‌ای." />
+<meta name="twitter:image" content="/assets/image/home/4.jpg" />
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"نوا لبز","alternateName":"Nova Labs","url":"https://novalabs.studio","description":"استودیو توسعه نرم‌افزار و طراحی محصول.","email":"hello@novalabs.studio","telephone":"+98-21-8800-1234","sameAs":["https://github.com","https://www.linkedin.com","https://x.com"]}
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="/assets/css/home-page.css" />
+</head>
+
+<body>
+<a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+
+<!-- لایه‌های پس‌زمینه -->
+<div class="bg-layers" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="bg-noise" aria-hidden="true"></div>
+<div id="mouse-glow" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ============ ناوبری ============ -->
+<header id="nav" class="nav">
+  <div class="mx-auto w-full max-w-[1400px] px-6 flex items-center justify-between">
+    <a href="#hero" class="flex items-center gap-3" aria-label="صفحه اصلی نوا لبز">
+      <span class="logo-mark latin">N</span>
+      <span class="font-semibold text-lg">نوا<span class="brand-text">لبز</span></span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8" aria-label="ناوبری اصلی">
+      <a class="nav-link" data-section="about" href="#about">درباره ما</a>
+      <a class="nav-link" data-section="services" href="#services">خدمات</a>
+      <a class="nav-link" data-section="portfolio" href="#portfolio">نمونه‌کارها</a>
+      <a class="nav-link" data-section="team" href="#team">تیم</a>
+      <a class="nav-link" data-section="testimonials" href="#testimonials">مشتریان</a>
+      <a class="nav-link" data-section="faq" href="#faq">سؤالات متداول</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#request" class="btn btn--primary btn--sm hidden sm:inline-flex"><span>شروع پروژه</span></a>
+      <button id="nav-toggle" class="lg:hidden btn btn--ghost btn--sm" aria-expanded="false" aria-controls="mobile-menu" aria-label="باز و بسته کردن منو">منو</button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-menu" class="lg:hidden">
+  <nav class="flex flex-col gap-2 p-8 text-2xl" aria-label="منوی موبایل">
+    <a href="#about" class="py-3 border-b border-white/10">درباره ما</a>
+    <a href="#services" class="py-3 border-b border-white/10">خدمات</a>
+    <a href="#portfolio" class="py-3 border-b border-white/10">نمونه‌کارها</a>
+    <a href="#team" class="py-3 border-b border-white/10">تیم</a>
+    <a href="#testimonials" class="py-3 border-b border-white/10">مشتریان</a>
+    <a href="#request" class="py-3">شروع پروژه</a>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- ============ هیرو ============ -->
+<section id="hero" class="hero">
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="shape shape-cube hidden md:block" style="top:16%;left:9%;" aria-hidden="true" data-parallax="0.18">
+    <div class="f1"></div><div class="f2"></div><div class="f3"></div><div class="f4"></div><div class="f5"></div><div class="f6"></div>
+  </div>
+  <div class="shape shape-ring hidden md:block" style="bottom:14%;right:6%;animation-delay:-3s" aria-hidden="true" data-parallax="0.1"></div>
+  <div class="shape shape-orb hidden lg:block" style="top:26%;right:14%;animation-delay:-5s" aria-hidden="true" data-parallax="0.24"></div>
+  <div class="blob blob--violet blob-anim" style="width:520px;height:520px;top:-12%;left:-8%;" aria-hidden="true"></div>
+  <div class="blob blob--cyan blob-anim" style="width:420px;height:420px;bottom:-16%;right:-6%;animation-delay:-7s" aria-hidden="true"></div>
+
+  <div class="relative mx-auto w-full max-w-[1400px] px-6 py-24 grid justify-center">
+    <span class="eyebrow"><i class="dot"></i> استودیو نرم‌افزاری · از سال ۱۳۹۳</span>
+
+    <h1 class="hero-title mt-8">
+      <span class="hero-line"><span class="grad-text">ما تجربه</span></span>
+      <span class="hero-line"><span class="grad-text">دیجیتال</span></span>
+      <span class="hero-line"><span class="giant-outline">می‌سازیم</span></span>
+    </h1>
+
+    <p class="mt-8 max-w-xl text-lg text-[color:var(--muted)]" data-reveal data-delay="500">
+      مجموعه‌ای از مهندسان و طراحان ارشد که محصولات سریع و دقیق می‌سازند —
+      از معماری و API تا آخرین پیکسل رابط کاربری.
+    </p>
+
+    <div class="mt-10 flex flex-wrap gap-4" data-reveal data-delay="650">
+      <a href="#request" class="btn btn--primary"><span>شروع پروژه شما</span><span aria-hidden="true">←</span></a>
+      <a href="#portfolio" class="btn btn--ghost">مشاهده نمونه‌کارها</a>
+    </div>
+
+    <div class="mt-16 flex items-center gap-4 text-xs text-[color:var(--muted-dim)]" data-reveal data-delay="800">
+      <span class="scroll-indicator" aria-hidden="true"><i></i></span> برای کاوش اسکرول کنید
+    </div>
+  </div>
+</section>
+
+<!-- نوار تکنولوژی‌ها -->
+<div class="marquee py-6 border-y border-white/5" aria-hidden="true">
+  <div class="marquee__track text-[color:var(--muted-dim)] text-sm latin tracking-[0.25em]">
+    <span>React</span><span>TypeScript</span><span>Node.js</span><span>Go</span><span>PostgreSQL</span><span>AWS</span><span>Figma</span><span>Kubernetes</span><span>GraphQL</span><span>Rust</span>
+    <span>React</span><span>TypeScript</span><span>Node.js</span><span>Go</span><span>PostgreSQL</span><span>AWS</span><span>Figma</span><span>Kubernetes</span><span>GraphQL</span><span>Rust</span>
+  </div>
+</div>
+
+<!-- ============ درباره ما ============ -->
+<section id="about" class="section">
+  <div class="mx-auto w-full max-w-[1400px] px-6">
+    <div class="grid lg:grid-cols-[0.9fr_1.1fr] gap-14 items-start">
+      <div data-reveal="left">
+        <span class="eyebrow"><i class="dot"></i> درباره تیم</span>
+        <h2 class="section-title mt-6">مهندسانی که <span class="brand-text">طراحی</span> می‌کنند، طراحانی که کد می‌نویسند.</h2>
+
+        <div class="mt-8 divider"></div>
+        <div class="mt-8 grid grid-cols-3 gap-6 text-center">
+          <div><div class="text-3xl font-bold brand-text">۹۸٪</div><div class="text-xs text-[color:var(--muted-dim)] mt-1">حفظ مشتری</div></div>
+          <div><div class="text-3xl font-bold brand-text">۴٫۹</div><div class="text-xs text-[color:var(--muted-dim)] mt-1">میانگین رضایت</div></div>
+          <div><div class="text-3xl font-bold brand-text">۱۲ روز</div><div class="text-xs text-[color:var(--muted-dim)] mt-1">میانگین شروع</div></div>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5">
+        <article class="glass edge-light glow-border sheen tilt skill-card" data-reveal data-delay="0"><span class="sheen-layer"></span><div class="icon-badge">◈</div><h3 class="mt-4 font-semibold">توسعه فرانت‌اند</h3><p class="mt-2 text-sm text-[color:var(--muted)]">رابط‌های دقیق، دسترس‌پذیر و با انیمیشن روان.</p></article>
+        <article class="glass edge-light glow-border sheen tilt skill-card" data-reveal data-delay="70"><span class="sheen-layer"></span><div class="icon-badge">⛁</div><h3 class="mt-4 font-semibold">توسعه بک‌اند</h3><p class="mt-2 text-sm text-[color:var(--muted)]">سرویس‌های تایپ‌شده با منطق تجاری تست‌شده.</p></article>
+        <article class="glass edge-light glow-border sheen tilt skill-card" data-reveal data-delay="140"><span class="sheen-layer"></span><div class="icon-badge">✦</div><h3 class="mt-4 font-semibold">طراحی رابط و تجربه کاربری</h3><p class="mt-2 text-sm text-[color:var(--muted)]">طراحی مبتنی بر پژوهش و سیستم‌های طراحی مقیاس‌پذیر.</p></article>
+        <article class="glass edge-light glow-border sheen tilt skill-card" data-reveal data-delay="210"><span class="sheen-layer"></span><div class="icon-badge">↗</div><h3 class="mt-4 font-semibold">بهینه‌سازی سئو</h3><p class="mt-2 text-sm text-[color:var(--muted)]">سئوی فنی، داده ساختاریافته و شاخص‌های حیاتی وب.</p></article>
+        <article class="glass edge-light glow-border sheen tilt skill-card" data-reveal data-delay="280"><span class="sheen-layer"></span><div class="icon-badge">◇</div><h3 class="mt-4 font-semibold">معماری نرم‌افزار</h3><p class="mt-2 text-sm text-[color:var(--muted)]">سیستم‌هایی که سال سوم رشد را هم دوام می‌آورند.</p></article>
+        <article class="glass edge-light glow-border sheen tilt skill-card" data-reveal data-delay="350"><span class="sheen-layer"></span><div class="icon-badge">▦</div><h3 class="mt-4 font-semibold">وب‌اپلیکیشن</h3><p class="mt-2 text-sm text-[color:var(--muted)]">پلتفرم‌های پیچیده، پرتال‌ها و ابزارهای سازمانی.</p></article>
+        <article class="glass edge-light glow-border sheen tilt skill-card" data-reveal data-delay="420"><span class="sheen-layer"></span><div class="icon-badge">⌁</div><h3 class="mt-4 font-semibold">API موبایل</h3><p class="mt-2 text-sm text-[color:var(--muted)]">APIهای نسخه‌بندی‌شده و مستند برای اپ‌های موبایل.</p></article>
+        <article class="glass edge-light glow-border sheen tilt skill-card" data-reveal data-delay="490"><span class="sheen-layer"></span><div class="icon-badge">⚡</div><h3 class="mt-4 font-semibold">بهینه‌سازی کارایی</h3><p class="mt-2 text-sm text-[color:var(--muted)]">تبدیل محصولات سنگین به تجربه‌های آنی.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ تایپوگرافی غول‌پیکر ۱ ============ -->
+<section class="relative" aria-label="ما آینده را می‌سازیم">
+  <div class="sticky-stage">
+    <div class="blob blob--blue blob-anim" style="width:620px;height:620px;top:12%;left:22%;opacity:.3" aria-hidden="true"></div>
+    <div class="relative w-full max-w-[1400px] px-6 text-center">
+      <h2 class="giant">
+        <span class="giant-word grad-text">ما آینده را</span>
+        <span class="giant-word giant-outline">می‌سازیم</span>
+      </h2>
+      <p class="mt-10 text-[color:var(--muted-dim)] text-xs tracking-[0.2em]" data-reveal>استراتژی · طراحی · مهندسی · رشد</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ خدمات ============ -->
+<section id="services" class="section">
+  <div class="mx-auto w-full max-w-[1400px] px-6">
+    <div class="max-w-2xl" data-reveal>
+      <span class="eyebrow"><i class="dot"></i> خدمات</span>
+      <h2 class="section-title mt-6">هر آنچه یک محصول مدرن نیاز دارد، <span class="brand-text">یک‌جا</span>.</h2>
+    </div>
+
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+      <article class="glass edge-light glow-border sheen tilt service-card" data-reveal="scale" data-delay="0"><span class="sheen-layer"></span><div class="icon-badge">◈</div><h3 class="mt-4 font-semibold">فرانت‌اند</h3><p class="mt-2 text-sm text-[color:var(--muted)]">معماری کامپوننتی که در مقیاس بزرگ هم تمیز می‌ماند.</p></article>
+      <article class="glass edge-light glow-border sheen tilt service-card" data-reveal="scale" data-delay="60"><span class="sheen-layer"></span><div class="icon-badge">⛁</div><h3 class="mt-4 font-semibold">بک‌اند</h3><p class="mt-2 text-sm text-[color:var(--muted)]">سرویس‌ها و مدل‌های داده امن و قابل پایش.</p></article>
+      <article class="glass edge-light glow-border sheen tilt service-card" data-reveal="scale" data-delay="120"><span class="sheen-layer"></span><div class="icon-badge">✦</div><h3 class="mt-4 font-semibold">رابط و تجربه کاربری</h3><p class="mt-2 text-sm text-[color:var(--muted)]">رابط‌هایی که بدیهی به نظر می‌رسند و گران دیده می‌شوند.</p></article>
+      <article class="glass edge-light glow-border sheen tilt service-card" data-reveal="scale" data-delay="180"><span class="sheen-layer"></span><div class="icon-badge">↗</div><h3 class="mt-4 font-semibold">سئو</h3><p class="mt-2 text-sm text-[color:var(--muted)]">دیده‌شدن، از همان ساختار کد آغاز می‌شود.</p></article>
+      <article class="glass edge-light glow-border sheen tilt service-card" data-reveal="scale" data-delay="240"><span class="sheen-layer"></span><div class="icon-badge">⌁</div><h3 class="mt-4 font-semibold">توسعه API</h3><p class="mt-2 text-sm text-[color:var(--muted)]">قراردادهای REST و GraphQL که تیم شما دوستشان دارد.</p></article>
+      <article class="glass edge-light glow-border sheen tilt service-card" data-reveal="scale" data-delay="300"><span class="sheen-layer"></span><div class="icon-badge">▤</div><h3 class="mt-4 font-semibold">پنل مدیریت</h3><p class="mt-2 text-sm text-[color:var(--muted)]">ابزارهای عملیاتی ساخته‌شده برای استفاده روزمره.</p></article>
+      <article class="glass edge-light glow-border sheen tilt service-card" data-reveal="scale" data-delay="360"><span class="sheen-layer"></span><div class="icon-badge">▦</div><h3 class="mt-4 font-semibold">داشبورد</h3><p class="mt-2 text-sm text-[color:var(--muted)]">داده‌های متراکم، خوانا و سریع.</p></article>
+      <article class="glass edge-light glow-border sheen tilt service-card" data-reveal="scale" data-delay="420"><span class="sheen-layer"></span><div class="icon-badge">⚡</div><h3 class="mt-4 font-semibold">بهینه‌سازی</h3><p class="mt-2 text-sm text-[color:var(--muted)]">بهبود سرعت در سطح باندل، رندر و کوئری.</p></article>
+      <article class="glass edge-light glow-border sheen tilt service-card" data-reveal="scale" data-delay="480"><span class="sheen-layer"></span><div class="icon-badge">☁</div><h3 class="mt-4 font-semibold">استقرار ابری</h3><p class="mt-2 text-sm text-[color:var(--muted)]">CI/CD، زیرساخت به‌صورت کد و انتشار بی‌دردسر.</p></article>
+      <article class="glass edge-light glow-border sheen tilt service-card" data-reveal="scale" data-delay="540"><span class="sheen-layer"></span><div class="icon-badge">◷</div><h3 class="mt-4 font-semibold">پشتیبانی</h3><p class="mt-2 text-sm text-[color:var(--muted)]">نگهداری بلندمدت با تعهد زمانی مشخص.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ نمونه‌کارها ============ -->
+<section id="portfolio" class="section">
+  <div class="mx-auto w-full max-w-[1400px] px-6">
+    <div class="flex flex-wrap items-end justify-between gap-8" data-reveal>
+      <div class="max-w-2xl">
+        <span class="eyebrow"><i class="dot"></i> نمونه‌کارهای منتخب</span>
+        <h2 class="section-title mt-6">محصولاتی که با <span class="brand-text">افتخار</span> امضا می‌کنیم.</h2>
+      </div>
+      <p class="text-[color:var(--muted-dim)] max-w-sm text-sm">بر اساس تخصص فیلتر کنید. تمام پروژه‌های زیر روی محیط عملیاتی منتشر شده‌اند و توسط همان تیم سازنده نگهداری می‌شوند.</p>
+    </div>
+
+    <div class="mt-10 flex flex-wrap gap-3" role="group" aria-label="فیلتر پروژه‌ها">
+      <button class="filter-btn is-active" data-filter="all" aria-pressed="true">همه</button>
+      <button class="filter-btn" data-filter="frontend" aria-pressed="false">فرانت‌اند</button>
+      <button class="filter-btn" data-filter="backend" aria-pressed="false">بک‌اند</button>
+      <button class="filter-btn" data-filter="ui" aria-pressed="false">طراحی رابط</button>
+      <button class="filter-btn" data-filter="seo" aria-pressed="false">سئو</button>
+      <button class="filter-btn" data-filter="fullstack" aria-pressed="false">فول‌استک</button>
+      <button class="filter-btn" data-filter="dashboard" aria-pressed="false">داشبورد</button>
+      <button class="filter-btn" data-filter="landing" aria-pressed="false">لندینگ</button>
+      <button class="filter-btn" data-filter="ecommerce" aria-pressed="false">فروشگاهی</button>
+    </div>
+
+    <div class="mt-10 grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+      <article class="glass edge-light glow-border sheen tilt project-card p-4" data-category="dashboard,frontend,fullstack" data-reveal>
+        <span class="sheen-layer"></span>
+        <div class="project-media"><img src="/assets/image/home/1.jpg" alt="داشبورد تحلیلی اوربیت" width="1200" height="800" loading="lazy" decoding="async" /></div>
+        <div class="p-3">
+          <div class="flex items-center justify-between gap-3"><h3 class="text-xl font-semibold">تحلیل‌گر اوربیت</h3><span class="tag">داشبورد</span></div>
+          <p class="mt-2 text-sm text-[color:var(--muted)]">تحلیل لحظه‌ای محصول برای ۴۰ هزار کاربر روزانه.<br />کوئری‌های زیر یک ثانیه روی دو میلیارد رویداد.</p>
+          <div class="mt-4 flex flex-wrap gap-2"><span class="tag latin">React</span><span class="tag latin">Go</span><span class="tag latin">ClickHouse</span></div>
+          <div class="mt-5 flex gap-3"><a href="#" class="btn btn--primary btn--sm"><span>مشاهده دمو</span></a><a href="#" class="btn btn--ghost btn--sm">گیت‌هاب</a></div>
+        </div>
+      </article>
+
+      <article class="glass edge-light glow-border sheen tilt project-card p-4" data-category="ecommerce,frontend,seo" data-reveal data-delay="80">
+        <span class="sheen-layer"></span>
+        <div class="project-media"><img src="/assets/image/home/2.jpg" alt="فروشگاه اینترنتی آلپه" width="1200" height="800" loading="lazy" decoding="async" /></div>
+        <div class="p-3">
+          <div class="flex items-center justify-between gap-3"><h3 class="text-xl font-semibold">فروشگاه آلپه</h3><span class="tag">فروشگاهی</span></div>
+          <p class="mt-2 text-sm text-[color:var(--muted)]">فروشگاه هدلس برای یک برند پوشاک اروپایی.<br />۳۸٪ رشد ترافیک ارگانیک تنها در یک فصل.</p>
+          <div class="mt-4 flex flex-wrap gap-2"><span class="tag latin">Next.js</span><span class="tag latin">Shopify</span><span class="tag latin">Edge</span></div>
+          <div class="mt-5 flex gap-3"><a href="#" class="btn btn--primary btn--sm"><span>مشاهده دمو</span></a><a href="#" class="btn btn--ghost btn--sm">گیت‌هاب</a></div>
+        </div>
+      </article>
+
+      <article class="glass edge-light glow-border sheen tilt project-card p-4" data-category="ui,frontend,fullstack" data-reveal data-delay="160">
+        <span class="sheen-layer"></span>
+        <div class="project-media"><img src="/assets/image/home/3.jpg" alt="اپلیکیشن موبایل فین‌تک لومن" width="1200" height="800" loading="lazy" decoding="async" /></div>
+        <div class="p-3">
+          <div class="flex items-center justify-between gap-3"><h3 class="text-xl font-semibold">لومن پی</h3><span class="tag">طراحی رابط</span></div>
+          <p class="mt-2 text-sm text-[color:var(--muted)]">اپلیکیشن مالی مصرفی به همراه سیستم طراحی.<br />از اولین طرح تا انتشار در ۱۴ هفته.</p>
+          <div class="mt-4 flex flex-wrap gap-2"><span class="tag latin">Figma</span><span class="tag latin">React Native</span><span class="tag latin">Node</span></div>
+          <div class="mt-5 flex gap-3"><a href="#" class="btn btn--primary btn--sm"><span>مشاهده دمو</span></a><a href="#" class="btn btn--ghost btn--sm">گیت‌هاب</a></div>
+        </div>
+      </article>
+
+      <article class="glass edge-light glow-border sheen tilt project-card p-4" data-category="landing,seo,frontend" data-reveal>
+        <span class="sheen-layer"></span>
+        <div class="project-media"><img src="/assets/image/home/4.jpg" alt="صفحه فرود محصول نرم‌افزاری" width="1200" height="800" loading="lazy" decoding="async" /></div>
+        <div class="p-3">
+          <div class="flex items-center justify-between gap-3"><h3 class="text-xl font-semibold">پیرتیوب</h3><span class="tag">لندینگ</span></div>
+          <p class="mt-2 text-sm text-[color:var(--muted)]">صفحه فرود تمرکز بر تبدیل برای یک سرویس سازمانی.<br />نمره ۱۰۰ در هر چهار شاخص لایت‌هاوس.</p>
+          <div class="mt-4 flex flex-wrap gap-2"><span class="tag latin">Astro</span><span class="tag latin">Tailwind</span><span class="tag latin">Schema.org</span></div>
+          <div class="mt-5 flex gap-3"><a href="#" class="btn btn--primary btn--sm"><span>مشاهده دمو</span></a><a href="#" class="btn btn--ghost btn--sm">گیت‌هاب</a></div>
+        </div>
+      </article>
+
+      <article class="glass edge-light glow-border sheen tilt project-card p-4" data-category="backend,dashboard,fullstack" data-reveal data-delay="80">
+        <span class="sheen-layer"></span>
+        <div class="project-media"><img src="/assets/image/home/5.jpg" alt="پنل مدیریت زیرساخت ابری" width="1200" height="800" loading="lazy" decoding="async" /></div>
+        <div class="p-3">
+          <div class="flex items-center justify-between gap-3"><h3 class="text-xl font-semibold">استراتوس کلاد</h3><span class="tag">بک‌اند</span></div>
+          <p class="mt-2 text-sm text-[color:var(--muted)]">سامانه کنترل زیرساخت چندمستأجری.<br />۹۹٫۹۹٪ در دسترس‌بودن در سه منطقه.</p>
+          <div class="mt-4 flex flex-wrap gap-2"><span class="tag latin">Rust</span><span class="tag latin">Kubernetes</span><span class="tag latin">gRPC</span></div>
+          <div class="mt-5 flex gap-3"><a href="#" class="btn btn--primary btn--sm"><span>مشاهده دمو</span></a><a href="#" class="btn btn--ghost btn--sm">گیت‌هاب</a></div>
+        </div>
+      </article>
+
+      <article class="glass edge-light glow-border sheen tilt project-card p-4" data-category="ui,landing" data-reveal data-delay="160">
+        <span class="sheen-layer"></span>
+        <div class="project-media"><img src="/assets/image/home/6.jpg" alt="هویت بصری و تایپوگرافی برند بیرک" width="1200" height="800" loading="lazy" decoding="async" /></div>
+        <div class="p-3">
+          <div class="flex items-center justify-between gap-3"><h3 class="text-xl font-semibold">هویت بصری بیرک</h3><span class="tag">طراحی رابط</span></div>
+          <p class="mt-2 text-sm text-[color:var(--muted)]">زبان بصری و رابط کاربری برای بازطراحی یک استودیو.<br />مقیاس تایپوگرافی، قواعد حرکت و کیت کامپوننت زنده.</p>
+          <div class="mt-4 flex flex-wrap gap-2"><span class="tag latin">Figma</span><span class="tag">سیستم طراحی</span><span class="tag">موشن</span></div>
+          <div class="mt-5 flex gap-3"><a href="#" class="btn btn--primary btn--sm"><span>مشاهده دمو</span></a><a href="#" class="btn btn--ghost btn--sm">گیت‌هاب</a></div>
+        </div>
+      </article>
+    </div>
+
+    <p id="portfolio-empty" hidden class="mt-10 text-center text-[color:var(--muted-dim)]">هنوز پروژه‌ای در این دسته نداریم — شما می‌توانید اولین نفر باشید.</p>
+  </div>
+</section>
+
+<!-- ============ تایپوگرافی غول‌پیکر ۲ ============ -->
+<section class="relative" aria-label="ایده شما از اینجا آغاز می‌شود">
+  <div class="sticky-stage">
+    <div class="blob blob--violet blob-anim" style="width:560px;height:560px;bottom:4%;left:14%;opacity:.28" aria-hidden="true"></div>
+    <div class="relative w-full max-w-[1400px] px-6">
+      <h2 class="giant">
+        <span class="giant-word grad-text">ایده</span>
+        <span class="giant-word giant-outline">شما</span>
+        <span class="giant-word grad-text">از اینجا</span>
+        <span class="giant-word giant-outline">آغاز می‌شود</span>
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- ============ تیم ============ -->
+<section id="team" class="section">
+  <div class="mx-auto w-full max-w-[1400px] px-6">
+    <div class="max-w-2xl" data-reveal>
+      <span class="eyebrow"><i class="dot"></i> افراد</span>
+      <h2 class="section-title mt-6">هشت متخصص. <span class="brand-text">صفر</span> واسطه.</h2>
+      <p class="mt-5 text-[color:var(--muted)]">روی نام هر نفر در تصویر نگه دارید تا با او آشنا شوید.</p>
+    </div>
+
+    <div class="relative mt-12 glass p-2" data-reveal="scale">
+      <img src="/assets/image/home/4.jpg" alt="تیم نوا لبز در استودیو" width="1600" height="900" loading="lazy" decoding="async" class="rounded-[16px] w-full" />
+
+      <div class="hotspot" style="right:27%; top:62%;">
+        <button class="hotspot__tag" aria-label="امیر راد، بنیان‌گذار">امیر راد</button>
+        <div class="hotspot__card glass"><h3 class="font-semibold">امیر راد</h3><p class="text-xs text-[color:var(--muted)]">بنیان‌گذار و معمار نرم‌افزار</p><p class="mt-2 text-xs text-[color:var(--muted-dim)]">۱۴ سال تجربه</p><p class="mt-2 text-xs text-[color:var(--muted)]"><span class="latin">Go · Rust</span> · طراحی سیستم</p><div class="mt-3 flex gap-3 text-xs text-[color:var(--muted)] latin"><a href="#">in</a><a href="#">gh</a><a href="#">x</a></div></div>
+      </div>
+      <div class="hotspot" style="right:41%; top:60%;">
+        <button class="hotspot__tag" aria-label="مهسا سالاری، مدیر طراحی">مهسا سالاری</button>
+        <div class="hotspot__card glass"><h3 class="font-semibold">مهسا سالاری</h3><p class="text-xs text-[color:var(--muted)]">مدیر طراحی</p><p class="mt-2 text-xs text-[color:var(--muted-dim)]">۱۱ سال تجربه</p><p class="mt-2 text-xs text-[color:var(--muted)]">طراحی محصول · سیستم طراحی</p><div class="mt-3 flex gap-3 text-xs text-[color:var(--muted)] latin"><a href="#">in</a><a href="#">dr</a><a href="#">x</a></div></div>
+      </div>
+      <div class="hotspot" style="right:56%; top:66%;">
+        <button class="hotspot__tag" aria-label="سامان کیانی، سرپرست فرانت‌اند">سامان کیانی</button>
+        <div class="hotspot__card glass"><h3 class="font-semibold">سامان کیانی</h3><p class="text-xs text-[color:var(--muted)]">سرپرست تیم فرانت‌اند</p><p class="mt-2 text-xs text-[color:var(--muted-dim)]">۹ سال تجربه</p><p class="mt-2 text-xs text-[color:var(--muted)] latin">TypeScript · React · WebGL</p><div class="mt-3 flex gap-3 text-xs text-[color:var(--muted)] latin"><a href="#">in</a><a href="#">gh</a><a href="#">x</a></div></div>
+      </div>
+      <div class="hotspot" style="right:70%; top:60%;">
+        <button class="hotspot__tag" aria-label="نگار فرهی، مهندس بک‌اند">نگار فرهی</button>
+        <div class="hotspot__card glass"><h3 class="font-semibold">نگار فرهی</h3><p class="text-xs text-[color:var(--muted)]">مهندس بک‌اند</p><p class="mt-2 text-xs text-[color:var(--muted-dim)]">۸ سال تجربه</p><p class="mt-2 text-xs text-[color:var(--muted)] latin">Node · PostgreSQL</p><div class="mt-3 flex gap-3 text-xs text-[color:var(--muted)] latin"><a href="#">in</a><a href="#">gh</a><a href="#">x</a></div></div>
+      </div>
+      <div class="hotspot" style="right:84%; top:62%;">
+        <button class="hotspot__tag" aria-label="پویا مرادی، سرپرست ابر و سئو">پویا مرادی</button>
+        <div class="hotspot__card glass"><h3 class="font-semibold">پویا مرادی</h3><p class="text-xs text-[color:var(--muted)]">سرپرست زیرساخت ابری و سئو</p><p class="mt-2 text-xs text-[color:var(--muted-dim)]">۱۰ سال تجربه</p><p class="mt-2 text-xs text-[color:var(--muted)]"><span class="latin">AWS · Terraform</span> · سئوی فنی</p><div class="mt-3 flex gap-3 text-xs text-[color:var(--muted)] latin"><a href="#">in</a><a href="#">gh</a><a href="#">x</a></div></div>
+      </div>
+    </div>
+
+    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+      <article class="glass edge-light glow-border sheen tilt p-5" data-reveal data-delay="0"><span class="sheen-layer"></span><div class="icon-badge latin">AR</div><h3 class="mt-4 font-semibold">امیر راد</h3><p class="text-xs text-[color:var(--muted)] mt-1">بنیان‌گذار و معمار</p><p class="mt-3 text-xs text-[color:var(--muted-dim)]"><span class="latin">Go · Rust</span> · سیستم‌های توزیع‌شده</p></article>
+      <article class="glass edge-light glow-border sheen tilt p-5" data-reveal data-delay="70"><span class="sheen-layer"></span><div class="icon-badge latin">MS</div><h3 class="mt-4 font-semibold">مهسا سالاری</h3><p class="text-xs text-[color:var(--muted)] mt-1">مدیر طراحی</p><p class="mt-3 text-xs text-[color:var(--muted-dim)]">تجربه کاربری · سیستم · موشن</p></article>
+      <article class="glass edge-light glow-border sheen tilt p-5" data-reveal data-delay="140"><span class="sheen-layer"></span><div class="icon-badge latin">SK</div><h3 class="mt-4 font-semibold">سامان کیانی</h3><p class="text-xs text-[color:var(--muted)] mt-1">سرپرست فرانت‌اند</p><p class="mt-3 text-xs text-[color:var(--muted-dim)] latin">TypeScript · React · WebGL</p></article>
+      <article class="glass edge-light glow-border sheen tilt p-5" data-reveal data-delay="210"><span class="sheen-layer"></span><div class="icon-badge latin">NF</div><h3 class="mt-4 font-semibold">نگار فرهی</h3><p class="text-xs text-[color:var(--muted)] mt-1">مهندس بک‌اند</p><p class="mt-3 text-xs text-[color:var(--muted-dim)] latin">Node · SQL · API</p></article>
+      <article class="glass edge-light glow-border sheen tilt p-5" data-reveal data-delay="280"><span class="sheen-layer"></span><div class="icon-badge latin">PM</div><h3 class="mt-4 font-semibold">پویا مرادی</h3><p class="text-xs text-[color:var(--muted)] mt-1">ابر و سئو</p><p class="mt-3 text-xs text-[color:var(--muted-dim)] latin">AWS · Terraform · CWV</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ آمار ============ -->
+<section class="section pt-0">
+  <div class="mx-auto w-full max-w-[1400px] px-6">
+    <div class="glass edge-light p-10 md:p-14 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-10 text-center" data-reveal="rotate">
+      <div><div class="text-4xl font-bold brand-text"><span data-count="248">۰</span>+</div><div class="mt-2 text-xs text-[color:var(--muted-dim)]">پروژه تکمیل‌شده</div></div>
+      <div><div class="text-4xl font-bold brand-text"><span data-count="176">۰</span></div><div class="mt-2 text-xs text-[color:var(--muted-dim)]">مشتری راضی</div></div>
+      <div><div class="text-4xl font-bold brand-text"><span data-count="12">۰</span></div><div class="mt-2 text-xs text-[color:var(--muted-dim)]">سال تجربه</div></div>
+      <div><div class="text-4xl font-bold brand-text"><span data-count="9840">۰</span></div><div class="mt-2 text-xs text-[color:var(--muted-dim)]">فنجان قهوه</div></div>
+      <div><div class="text-4xl font-bold brand-text"><span data-count="27">۰</span></div><div class="mt-2 text-xs text-[color:var(--muted-dim)]">کشور</div></div>
+      <div><div class="text-4xl font-bold brand-text"><span data-count="14">۰</span></div><div class="mt-2 text-xs text-[color:var(--muted-dim)]">جایزه</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ فرم درخواست پروژه ============ -->
+<section id="request" class="section pt-0">
+  <div class="mx-auto w-full max-w-[1100px] px-6">
+    <div class="text-center max-w-2xl mx-auto" data-reveal>
+      <span class="eyebrow"><i class="dot"></i> شروع پروژه</span>
+      <h2 class="section-title mt-6">بگویید چه چیزی <span class="brand-text">می‌سازید</span>.</h2>
+      <p class="mt-5 text-[color:var(--muted)]">تنها چند اطلاعات کوتاه کافی است. حداکثر یک روز کاری پاسخ می‌دهیم.</p>
+    </div>
+
+    <form id="project-form" class="glass edge-light mt-12 p-6 md:p-10 grid md:grid-cols-2 gap-5" novalidate data-reveal>
+      <div class="field"><input id="name" name="name" type="text" placeholder=" " autocomplete="name" required /><label for="name">نام و نام خانوادگی</label><span class="error"></span></div>
+      <div class="field"><input id="company" name="company" type="text" placeholder=" " autocomplete="organization" /><label for="company">نام شرکت</label><span class="error"></span></div>
+      <div class="field"><input id="email" name="email" type="email" placeholder=" " autocomplete="email" required dir="ltr" style="text-align:right" /><label for="email">ایمیل</label><span class="error"></span></div>
+      <div class="field"><input id="phone" name="phone" type="tel" placeholder=" " autocomplete="tel" dir="ltr" style="text-align:right" /><label for="phone">شماره تماس</label><span class="error"></span></div>
+      <div class="field"><input id="country" name="country" type="text" placeholder=" " autocomplete="country-name" /><label for="country">کشور</label><span class="error"></span></div>
+
+      <div class="field">
+        <select id="projectType" name="projectType" required>
+          <option value=""></option><option>وب‌اپلیکیشن</option><option>فروشگاه اینترنتی</option><option>داشبورد</option><option>صفحه فرود</option><option>API و بک‌اند</option><option>فقط طراحی</option>
+        </select><label for="projectType">نوع پروژه</label><span class="error"></span>
+      </div>
+      <div class="field">
+        <select id="budget" name="budget" required>
+          <option value=""></option><option>تا ۱۵۰ میلیون تومان</option><option>۱۵۰ تا ۴۰۰ میلیون تومان</option><option>۴۰۰ میلیون تا ۱ میلیارد تومان</option><option>بیش از ۱ میلیارد تومان</option>
+        </select><label for="budget">بودجه</label><span class="error"></span>
+      </div>
+      <div class="field"><input id="deadline" name="deadline" type="date" placeholder=" " /><label for="deadline" class="is-float">مهلت تحویل</label><span class="error"></span></div>
+
+      <div class="field md:col-span-2"><textarea id="description" name="description" placeholder=" " required></textarea><label for="description">توضیح پروژه</label><span class="error"></span></div>
+
+      <div class="md:col-span-2">
+        <p class="text-xs text-[color:var(--muted-dim)] mb-3">تکنولوژی‌های مورد نظر</p>
+        <div id="tech-chips" class="flex flex-wrap gap-2">
+          <button type="button" class="chip latin" aria-pressed="false">React</button>
+          <button type="button" class="chip latin" aria-pressed="false">Next.js</button>
+          <button type="button" class="chip latin" aria-pressed="false">Node.js</button>
+          <button type="button" class="chip latin" aria-pressed="false">Go</button>
+          <button type="button" class="chip latin" aria-pressed="false">PostgreSQL</button>
+          <button type="button" class="chip latin" aria-pressed="false">AWS</button>
+          <button type="button" class="chip latin" aria-pressed="false">Figma</button>
+        </div>
+      </div>
+
+      <div class="md:col-span-2">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="بارگذاری فایل بریف">
+          <p class="text-sm">فایل بریف را اینجا رها کنید یا <span class="brand-text font-semibold">انتخاب کنید</span></p>
+          <p id="file-name" class="mt-2 text-xs text-[color:var(--muted-dim)]">فایلی انتخاب نشده است</p>
+        </div>
+        <input id="file" name="file" type="file" class="hidden" accept=".pdf,.doc,.docx,.png,.jpg,.zip" />
+      </div>
+
+      <div class="field md:col-span-2">
+        <select id="priority" name="priority"><option value=""></option><option>عادی</option><option>بالا</option><option>فوری — شروع در همین ماه</option></select>
+        <label for="priority">اولویت</label><span class="error"></span>
+      </div>
+
+      <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-4">
+        <p class="text-xs text-[color:var(--muted-dim)]">حداکثر یک روز کاری پاسخ می‌دهیم. اطلاعات شما محرمانه می‌ماند.</p>
+        <button type="submit" class="btn btn--primary"><span>ارسال درخواست</span><span aria-hidden="true">←</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ نظرات مشتریان ============ -->
+<section id="testimonials" class="section pt-0">
+  <div class="mx-auto w-full max-w-[1400px] px-6">
+    <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+      <div><span class="eyebrow"><i class="dot"></i> مشتریان</span><h2 class="section-title mt-6">حرف‌های خوب از تیم‌های <span class="brand-text">جدی</span>.</h2></div>
+      <div class="flex gap-3">
+        <button id="t-prev" class="btn btn--ghost btn--sm" aria-label="نظر قبلی">→</button>
+        <button id="t-next" class="btn btn--ghost btn--sm" aria-label="نظر بعدی">←</button>
+      </div>
+    </div>
+
+    <div class="mt-10 overflow-hidden">
+      <div id="t-track" class="slider-track">
+        <div class="slider-slide"><figure class="glass edge-light p-8 h-full"><div class="flex items-center gap-4"><div class="icon-badge latin">SH</div><figcaption><div class="font-semibold">سارا حسینی</div><div class="text-xs text-[color:var(--muted)]">مدیر فنی، نورویند</div></figcaption></div><div class="mt-4 text-sm stars-row" aria-label="۵ از ۵">★★★★★</div><blockquote class="mt-4 text-[color:#cfcfd6]">«یک نقشه راه شش‌ماهه را با یک پلتفرم آماده در ده هفته جایگزین کردند. فرهنگ بازبینی کد تیمشان به‌تنهایی ارزش همکاری را داشت.»</blockquote><div class="mt-5 flex items-center justify-between"><span class="tag">داشبورد</span><span class="text-xs text-[color:var(--muted-dim)]">اسفند ۱۴۰۴</span></div></figure></div>
+        <div class="slider-slide"><figure class="glass edge-light p-8 h-full"><div class="flex items-center gap-4"><div class="icon-badge latin">DM</div><figcaption><div class="font-semibold">دیگو مارین</div><div class="text-xs text-[color:var(--muted)]">بنیان‌گذار، آلپه</div></figcaption></div><div class="mt-4 text-sm stars-row" aria-label="۵ از ۵">★★★★★</div><blockquote class="mt-4 text-[color:#cfcfd6]">«فروشگاه ما از کند به آنی تبدیل شد و ترافیک ارگانیک در یک فصل ۳۸٪ رشد کرد. کم پیش می‌آید طراحی و کارایی را از یک تیم بگیرید.»</blockquote><div class="mt-5 flex items-center justify-between"><span class="tag">فروشگاهی</span><span class="text-xs text-[color:var(--muted-dim)]">دی ۱۴۰۴</span></div></figure></div>
+        <div class="slider-slide"><figure class="glass edge-light p-8 h-full"><div class="flex items-center gap-4"><div class="icon-badge latin">AK</div><figcaption><div class="font-semibold">آمارا کوفی</div><div class="text-xs text-[color:var(--muted)]">مدیر محصول، لومن</div></figcaption></div><div class="mt-4 text-sm stars-row" aria-label="۵ از ۵">★★★★★</div><blockquote class="mt-4 text-[color:#cfcfd6]">«سیستم طراحی که برای ما ساختند هنوز ستون فقرات همه چیزی است که منتشر می‌کنیم. تفکر واقعاً حرفه‌ای در هر مرحله.»</blockquote><div class="mt-5 flex items-center justify-between"><span class="tag">طراحی رابط</span><span class="text-xs text-[color:var(--muted-dim)]">آبان ۱۴۰۴</span></div></figure></div>
+        <div class="slider-slide"><figure class="glass edge-light p-8 h-full"><div class="flex items-center gap-4"><div class="icon-badge latin">RB</div><figcaption><div class="font-semibold">رایان بل</div><div class="text-xs text-[color:var(--muted)]">معاون مهندسی، استراتوس</div></figcaption></div><div class="mt-4 text-sm stars-row" aria-label="۵ از ۵">★★★★★</div><blockquote class="mt-4 text-[color:#cfcfd6]">«سه منطقه، ۹۹٫۹۹٪ در دسترس‌بودن و سامانه‌ای که مهندسان خودمان از کار با آن لذت می‌برند. زیرساخت را بهتر از ما فهمیدند.»</blockquote><div class="mt-5 flex items-center justify-between"><span class="tag">بک‌اند</span><span class="text-xs text-[color:var(--muted-dim)]">مرداد ۱۴۰۴</span></div></figure></div>
+      </div>
+    </div>
+
+    <div id="t-dots" class="mt-8 flex justify-center gap-2">
+      <button class="dot-btn is-active" aria-label="نظر ۱"></button>
+      <button class="dot-btn" aria-label="نظر ۲"></button>
+      <button class="dot-btn" aria-label="نظر ۳"></button>
+      <button class="dot-btn" aria-label="نظر ۴"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ سؤالات متداول ============ -->
+<section id="faq" class="section pt-0">
+  <div class="mx-auto w-full max-w-[900px] px-6">
+    <div class="text-center" data-reveal>
+      <span class="eyebrow"><i class="dot"></i> سؤالات متداول</span>
+      <h2 class="section-title mt-6">پرسش‌ها، <span class="brand-text">پاسخ داده شد</span>.</h2>
+    </div>
+
+    <div class="mt-10 grid gap-4">
+      <details class="faq-item glass edge-light p-6" data-reveal>
+        <summary class="flex items-center justify-between gap-4 font-semibold" aria-expanded="false">چقدر زود می‌توانید شروع کنید؟ <span class="faq-icon text-2xl brand-text">+</span></summary>
+        <div class="faq-body"><div><p class="pt-4 text-sm text-[color:var(--muted)]">بیشتر همکاری‌ها ظرف ۱۰ تا ۱۴ روز آغاز می‌شوند. کارهای فوری در صورت شفاف بودن دامنه، اغلب در همان هفته شروع می‌شوند.</p></div></div>
+      </details>
+      <details class="faq-item glass edge-light p-6" data-reveal>
+        <summary class="flex items-center justify-between gap-4 font-semibold" aria-expanded="false">قیمت‌گذاری چگونه انجام می‌شود؟ <span class="faq-icon text-2xl brand-text">+</span></summary>
+        <div class="faq-body"><div><p class="pt-4 text-sm text-[color:var(--muted)]">برای کارهای مشخص، فازهای با دامنه ثابت و برای تیم‌های محصول، قرارداد ماهانه. برآورد همیشه پیش از شروع به شما ارائه می‌شود.</p></div></div>
+      </details>
+      <details class="faq-item glass edge-light p-6" data-reveal>
+        <summary class="flex items-center justify-between gap-4 font-semibold" aria-expanded="false">مالکیت کد با ماست؟ <span class="faq-icon text-2xl brand-text">+</span></summary>
+        <div class="faq-body"><div><p class="pt-4 text-sm text-[color:var(--muted)]">کاملاً. مخازن کد، زیرساخت و فایل‌های طراحی از روز اول و به‌صورت مستندشده به شما منتقل می‌شوند.</p></div></div>
+      </details>
+      <details class="faq-item glass edge-light p-6" data-reveal>
+        <summary class="flex items-center justify-between gap-4 font-semibold" aria-expanded="false">می‌توانید با تیم داخلی ما کار کنید؟ <span class="faq-icon text-2xl brand-text">+</span></summary>
+        <div class="faq-body"><div><p class="pt-4 text-sm text-[color:var(--muted)]">بله — بارها در کنار تیم‌های داخلی کار کرده‌ایم؛ با جلسات روزانه، بازبینی مشترک کد و برد مشترک.</p></div></div>
+      </details>
+      <details class="faq-item glass edge-light p-6" data-reveal>
+        <summary class="flex items-center justify-between gap-4 font-semibold" aria-expanded="false">بعد از انتشار چه اتفاقی می‌افتد؟ <span class="faq-icon text-2xl brand-text">+</span></summary>
+        <div class="faq-body"><div><p class="pt-4 text-sm text-[color:var(--muted)]">پشتیبانی اختیاری با تعهد زمانی مشخص: پایش، به‌روزرسانی وابستگی‌ها، بازبینی کارایی و اسپرینت‌های توسعه.</p></div></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ فراخوان پایانی ============ -->
+<section class="section pt-0">
+  <div class="mx-auto w-full max-w-[1400px] px-6">
+    <div class="glass edge-light relative overflow-hidden p-12 md:p-20 text-center" data-reveal="scale">
+      <div class="blob blob--violet blob-anim" style="width:420px;height:420px;top:-34%;right:10%;opacity:.32" aria-hidden="true"></div>
+      <div class="blob blob--cyan blob-anim" style="width:380px;height:380px;bottom:-34%;left:10%;opacity:.26;animation-delay:-6s" aria-hidden="true"></div>
+      <div class="relative">
+        <h2 class="text-[clamp(1.8rem,5vw,4rem)] font-bold leading-[1.4] grad-text">بیایید با هم چیزی<br />فوق‌العاده بسازیم</h2>
+        <div class="mt-10 flex flex-wrap justify-center gap-4">
+          <a href="#request" class="btn btn--primary"><span>شروع پروژه</span></a>
+          <a href="mailto:hello@novalabs.studio" class="btn btn--ghost">رزرو جلسه</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ فوتر ============ -->
+<footer class="border-t border-white/10 py-16">
+  <div class="mx-auto w-full max-w-[1400px] px-6 grid gap-12 md:grid-cols-4">
+    <div>
+      <a href="#hero" class="flex items-center gap-3"><span class="logo-mark latin">N</span><span class="font-semibold text-lg">نوا<span class="brand-text">لبز</span></span></a>
+      <p class="mt-4 text-sm text-[color:var(--muted-dim)] max-w-xs">استودیو نرم‌افزاری ارشد؛ سازنده محصولات دیجیتال حرفه‌ای از سال ۱۳۹۳.</p>
+    </div>
+    <nav aria-label="دسترسی سریع">
+      <h2 class="text-xs text-[color:var(--muted-dim)]">دسترسی سریع</h2>
+      <ul class="mt-4 space-y-2 text-sm text-[color:var(--muted)]">
+        <li><a href="#about" class="hover:text-white transition">درباره ما</a></li>
+        <li><a href="#portfolio" class="hover:text-white transition">نمونه‌کارها</a></li>
+        <li><a href="#team" class="hover:text-white transition">تیم</a></li>
+        <li><a href="#faq" class="hover:text-white transition">سؤالات متداول</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="خدمات">
+      <h2 class="text-xs text-[color:var(--muted-dim)]">خدمات</h2>
+      <ul class="mt-4 space-y-2 text-sm text-[color:var(--muted)]">
+        <li><a href="#services" class="hover:text-white transition">فرانت‌اند و بک‌اند</a></li>
+        <li><a href="#services" class="hover:text-white transition">طراحی رابط کاربری</a></li>
+        <li><a href="#services" class="hover:text-white transition">سئو و کارایی</a></li>
+        <li><a href="#services" class="hover:text-white transition">استقرار ابری</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2 class="text-xs text-[color:var(--muted-dim)]">تماس</h2>
+      <ul class="mt-4 space-y-2 text-sm text-[color:var(--muted)]">
+        <li><a href="mailto:hello@novalabs.studio" class="hover:text-white transition latin">hello@novalabs.studio</a></li>
+        <li><a href="tel:+982188001234" class="hover:text-white transition latin">+98 21 8800 1234</a></li>
+      </ul>
+      <div class="mt-5 flex gap-3">
+        <a href="#" class="icon-badge !w-10 !h-10 text-sm latin" aria-label="لینکدین">in</a>
+        <a href="#" class="icon-badge !w-10 !h-10 text-sm latin" aria-label="گیت‌هاب">gh</a>
+        <a href="#" class="icon-badge !w-10 !h-10 text-sm latin" aria-label="ایکس">x</a>
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto w-full max-w-[1400px] px-6 mt-12 pt-6 border-t border-white/10 text-xs text-[color:var(--muted-dim)] flex flex-wrap justify-between gap-3">
+    <p>© <span id="year">۱۴۰۵</span> نوا لبز. تمامی حقوق محفوظ است.</p>
+    <p>ساخته‌شده با <span class="latin">HTML، Tailwind</span> و جاوااسکریپت خالص.</p>
+  </div>
+</footer>
+
+<button id="to-top" aria-label="بازگشت به بالا">↑</button>
+
+<!-- پیام موفقیت -->
+<div id="success-pop" class="success-pop" role="dialog" aria-modal="true" aria-labelledby="success-title">
+  <div class="success-pop__inner glass max-w-md mx-6">
+    <div class="check-ring text-3xl">✓</div>
+    <h2 id="success-title" class="text-2xl font-bold">درخواست شما ثبت شد</h2>
+    <p class="mt-3 text-sm text-[color:var(--muted)]">ممنون — بریف شما را دریافت کردیم. حداکثر ظرف یک روز کاری یکی از مهندسان ارشد با شما تماس می‌گیرد.</p>
+    <button id="success-close" class="btn btn--primary mt-7"><span>بستن</span></button>
+  </div>
+</div>
+
+<script src="/assets/js/script.js" defer></script>
+</body>
+</html>
